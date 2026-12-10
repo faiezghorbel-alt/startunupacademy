@@ -46,7 +46,7 @@ const FormationCard = ({
         >
           {/* Top accent for default */}
           {variant === "default" && (
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-gold opacity-0 group-hover:opacity-100 transition-opacity" />
           )}
 
           {/* Icon */}

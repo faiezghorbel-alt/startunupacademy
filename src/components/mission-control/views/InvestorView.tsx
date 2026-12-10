@@ -12,7 +12,7 @@ const InvestorView = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="bg-gradient-to-br from-primary/10 to-accent/10 border-primary/30">
+      <Card className="bg-gradient-to-br from-primary/10 to-gold/10 border-primary/30">
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Briefcase className="h-5 w-5 text-primary" /> Mode Investisseur</CardTitle>
           <CardDescription>Accès rapide à votre pipeline et aux startups en levée.</CardDescription>

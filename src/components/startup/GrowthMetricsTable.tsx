@@ -413,7 +413,7 @@ const GrowthMetricsTable = () => {
                     selectedMetric.benchmarkStatus === 'good' 
                       ? 'bg-primary/10 text-primary' 
                       : selectedMetric.benchmarkStatus === 'mid'
-                      ? 'bg-accent/10 text-accent-foreground'
+                      ? 'bg-gold/10 text-foreground'
                       : 'bg-destructive/10 text-destructive'
                   }`}>
                     <CheckCircle2 className="h-4 w-4" />
@@ -422,7 +422,7 @@ const GrowthMetricsTable = () => {
                 </div>
 
                 {/* Pro Tip */}
-                <div className="bg-gradient-to-r from-primary/10 to-accent/10 rounded-xl p-5 border border-primary/20">
+                <div className="bg-gradient-to-r from-primary/10 to-gold/10 rounded-xl p-5 border border-primary/20">
                   <h3 className="font-semibold mb-2 flex items-center gap-2">
                     <Lightbulb className="h-4 w-4 text-primary" />
                     💡 Conseil Pro

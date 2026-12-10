@@ -139,7 +139,7 @@ const MarketIntelligencePage = () => {
             <Sparkles className="h-4 w-4 text-primary" />
             Résultat de l'analyse
           </h4>
-          <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+          <Card className="bg-gradient-to-br from-primary/5 to-gold/5 border-primary/20">
             <CardContent className="pt-4">
               <div className="prose prose-sm max-w-none dark:prose-invert max-h-96 overflow-y-auto">
                 <ReactMarkdown>{analysisResult}</ReactMarkdown>

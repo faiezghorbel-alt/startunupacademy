@@ -159,7 +159,7 @@ const DataRightsCenter = () => {
             {/* Rétention */}
             <Card className="md:col-span-2">
               <CardHeader>
-                <div className="flex items-center gap-2"><Clock className="h-5 w-5 text-accent" /><CardTitle>Durée de conservation</CardTitle></div>
+                <div className="flex items-center gap-2"><Clock className="h-5 w-5 text-gold" /><CardTitle>Durée de conservation</CardTitle></div>
               </CardHeader>
               <CardContent className="text-sm space-y-2 text-muted-foreground">
                 <p>• <strong>Données de profil</strong> : conservées tant que votre compte est actif.</p>

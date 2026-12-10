@@ -55,7 +55,7 @@ const FormationsPage = () => {
         <section className="gradient-hero py-20 lg:py-28 relative overflow-hidden">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 w-60 h-60 bg-accent/10 rounded-full blur-3xl" />
+            <div className="absolute -bottom-20 -left-20 w-60 h-60 bg-gold/10 rounded-full blur-3xl" />
           </div>
           <div className="container relative z-10">
             <Link to="/" className="inline-flex items-center gap-2 text-white/60 hover:text-white mb-10 transition-colors text-sm">

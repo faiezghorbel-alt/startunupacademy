@@ -42,10 +42,10 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-semibold text-foreground">{t("footer.resources")}</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link to="/ecosysteme" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent/50" />{t("footer.ecosystem")}</Link></li>
-              <li><Link to="/startups" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent/50" />{t("footer.startups")}</Link></li>
-              <li><Link to="/marketplace" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent/50" />Marketplace</Link></li>
-              <li><Link to="/a-propos" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent/50" />{t("footer.about")}</Link></li>
+              <li><Link to="/ecosysteme" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />{t("footer.ecosystem")}</Link></li>
+              <li><Link to="/startups" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />{t("footer.startups")}</Link></li>
+              <li><Link to="/marketplace" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />Marketplace</Link></li>
+              <li><Link to="/a-propos" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />{t("footer.about")}</Link></li>
             </ul>
           </div>
 

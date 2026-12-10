@@ -20,7 +20,7 @@ const EcosystemPreview = () => {
     <section className="py-20 bg-muted/30">
       <div className="container">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-medium mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-gold/20 text-foreground text-sm font-medium mb-4">
             {t("ecosystem.badge")}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("ecosystem.dynamicEcosystem")}</h2>

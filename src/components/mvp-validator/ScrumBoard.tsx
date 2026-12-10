@@ -294,7 +294,7 @@ const ScrumBoard = ({ projectId, projectName, sector }: ScrumBoardProps) => {
                 <div className="flex items-center gap-2 p-2 rounded-lg bg-muted/50">
                   <col.icon className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm font-medium">{col.label}</span>
-                  <Badge variant="secondary" className="ml-auto text-xs">
+                  <Badge variant="secondary" className="ms-auto text-xs">
                     {backlog.filter(s => s.status === col.key).length}
                   </Badge>
                 </div>
@@ -387,12 +387,12 @@ const ScrumBoard = ({ projectId, projectName, sector }: ScrumBoardProps) => {
               {backlog.map(story => (
                 <AccordionItem key={story.id} value={story.id} className="border rounded-lg px-4">
                   <AccordionTrigger className="hover:no-underline py-3">
-                    <div className="flex items-center gap-3 flex-1 text-left">
+                    <div className="flex items-center gap-3 flex-1 text-start">
                       <Badge className={`text-xs ${PRIORITY_CONFIG[story.priority].color}`}>
                         {story.storyPoints} pts
                       </Badge>
                       <span className="font-medium text-sm">{story.title}</span>
-                      <Badge variant="outline" className="ml-auto text-xs">{story.status}</Badge>
+                      <Badge variant="outline" className="ms-auto text-xs">{story.status}</Badge>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="space-y-4 pb-4">
@@ -600,7 +600,7 @@ const ScrumBoard = ({ projectId, projectName, sector }: ScrumBoardProps) => {
                         <div key={story.id} className="flex items-center gap-2 text-sm p-2 bg-muted/30 rounded">
                           <Badge className={`text-[10px] ${PRIORITY_CONFIG[story.priority].color}`}>{story.storyPoints}pt</Badge>
                           <span>{story.title}</span>
-                          <Badge variant="outline" className="text-[10px] ml-auto">{story.status}</Badge>
+                          <Badge variant="outline" className="text-[10px] ms-auto">{story.status}</Badge>
                         </div>
                       ))}
                       {backlog.filter(s => s.sprintId === sprint.id).length === 0 && (

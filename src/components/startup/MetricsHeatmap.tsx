@@ -293,16 +293,17 @@ const getCorrelationData = (m1: string, m2: string): CorrelationData | null => {
 };
 
 const getCorrelationColor = (value: number): string => {
-  if (value === 1) return "bg-blue-500";
-  if (value >= 0.8) return "bg-emerald-500";
-  if (value >= 0.6) return "bg-emerald-400";
-  if (value >= 0.3) return "bg-emerald-300";
-  if (value > 0) return "bg-emerald-200";
-  if (value === 0) return "bg-muted";
-  if (value >= -0.3) return "bg-red-200";
-  if (value >= -0.6) return "bg-red-300";
-  if (value >= -0.8) return "bg-red-400";
-  return "bg-red-500";
+  // Each fill is paired with a text colour giving at least 4.5:1 (WCAG AA) in both themes.
+  if (value === 1) return "bg-indigo-700 text-white";
+  if (value >= 0.8) return "bg-emerald-800 text-white";
+  if (value >= 0.6) return "bg-emerald-700 text-white";
+  if (value >= 0.3) return "bg-emerald-300 text-slate-950";
+  if (value > 0) return "bg-emerald-100 text-slate-950";
+  if (value === 0) return "bg-muted text-muted-foreground";
+  if (value >= -0.3) return "bg-red-100 text-slate-950";
+  if (value >= -0.6) return "bg-red-300 text-slate-950";
+  if (value >= -0.8) return "bg-red-700 text-white";
+  return "bg-red-800 text-white";
 };
 
 // Get metric name from code
@@ -360,12 +361,12 @@ const MetricsHeatmap = () => {
       {/* Search */}
       <div className="max-w-md mx-auto">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Rechercher une métrique (ex: LTV, Churn, MRR...)"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10"
+            className="ps-10"
           />
         </div>
       </div>
@@ -395,7 +396,7 @@ const MetricsHeatmap = () => {
       {/* Legend */}
       <div className="flex flex-wrap justify-center gap-4 text-sm">
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded bg-emerald-500" />
+          <div className="w-4 h-4 rounded bg-emerald-800" />
           <span>Forte corrélation positive (+0.8 à +1)</span>
         </div>
         <div className="flex items-center gap-2">
@@ -411,7 +412,7 @@ const MetricsHeatmap = () => {
           <span>Corrélation négative (-0.3 à -0.8)</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded bg-red-500" />
+          <div className="w-4 h-4 rounded bg-red-800" />
           <span>Forte corrélation négative (-0.8 à -1)</span>
         </div>
       </div>
@@ -441,7 +442,7 @@ const MetricsHeatmap = () => {
               {filteredMetrics.map((rowMetric) => (
                 <div key={rowMetric} className="flex items-center">
                   <div 
-                    className="w-20 flex-shrink-0 text-[10px] font-bold text-right pr-2"
+                    className="w-20 flex-shrink-0 text-[10px] font-bold text-end pe-2"
                     title={getMetricName(rowMetric)}
                   >
                     {rowMetric}
@@ -457,7 +458,7 @@ const MetricsHeatmap = () => {
                         onClick={() => handleCellClick(rowMetric, colMetric)}
                         title={`${rowMetric} ↔ ${colMetric}`}
                       >
-                        <span className={`text-[10px] font-bold ${Math.abs(correlation) > 0.5 ? 'text-white' : 'text-foreground'}`}>
+                        <span className="text-[10px] font-bold">
                           {correlation === 0 ? '-' : correlation.toFixed(2)}
                         </span>
                       </motion.div>
@@ -493,7 +494,7 @@ const MetricsHeatmap = () => {
                       <Badge variant="outline" className="font-mono">{corr.metric2}</Badge>
                     </div>
                     <Badge 
-                      className={corr.correlation > 0 ? 'bg-emerald-500' : corr.correlation < 0 ? 'bg-red-500' : 'bg-muted'}
+                      className={corr.correlation > 0 ? 'bg-emerald-700 text-white hover:bg-emerald-700' : corr.correlation < 0 ? 'bg-red-700 text-white hover:bg-red-700' : 'bg-muted text-muted-foreground hover:bg-muted'}
                     >
                       {corr.correlation > 0 ? '+' : ''}{corr.correlation.toFixed(2)}
                     </Badge>
@@ -540,7 +541,7 @@ const MetricsHeatmap = () => {
                     {selectedCorrelation.metric2}
                   </Badge>
                   <Badge 
-                    className={`ml-auto ${selectedCorrelation.correlation > 0 ? 'bg-emerald-500' : 'bg-red-500'}`}
+                    className={`ms-auto ${selectedCorrelation.correlation > 0 ? 'bg-emerald-700 hover:bg-emerald-700' : 'bg-red-700 hover:bg-red-700'} text-white`}
                   >
                     Corrélation: {selectedCorrelation.correlation > 0 ? '+' : ''}{selectedCorrelation.correlation.toFixed(2)}
                   </Badge>

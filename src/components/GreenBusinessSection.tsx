@@ -52,7 +52,7 @@ const GreenBusinessSection = () => {
                 <p className="text-sm text-primary-foreground/80 mt-1">{t("green.globalMarket")}</p>
               </motion.div>
               <motion.div whileHover={{ scale: 1.03 }} className="p-6 rounded-2xl bg-card border border-border shadow-card">
-                <p className="text-4xl font-bold text-accent">45%</p>
+                <p className="text-4xl font-bold text-gold">45%</p>
                 <p className="text-sm text-muted-foreground mt-1">{t("green.co2Reduction")}</p>
               </motion.div>
               <motion.div whileHover={{ scale: 1.03 }} className="p-6 rounded-2xl bg-card border border-border shadow-card">
@@ -60,8 +60,8 @@ const GreenBusinessSection = () => {
                 <p className="text-sm text-muted-foreground mt-1">{t("green.sunshineHours")}</p>
               </motion.div>
               <motion.div whileHover={{ scale: 1.03 }} className="p-6 rounded-2xl gradient-gold">
-                <p className="text-4xl font-bold text-accent-foreground">+1.1°C</p>
-                <p className="text-sm text-accent-foreground/80 mt-1">{t("green.tempRise")}</p>
+                <p className="text-4xl font-bold text-gold-foreground">+1.1°C</p>
+                <p className="text-sm text-gold-foreground/80 mt-1">{t("green.tempRise")}</p>
               </motion.div>
             </div>
             <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />

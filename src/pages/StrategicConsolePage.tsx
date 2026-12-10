@@ -331,7 +331,7 @@ const StrategicConsolePage = () => {
           </Link>
 
           {/* Project Header */}
-          <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/5 via-background to-accent/5 p-6 md:p-8 mb-8">
+          <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/5 via-background to-gold/5 p-6 md:p-8 mb-8">
             <div className="absolute inset-0 bg-grid-pattern opacity-5" />
             <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>

@@ -91,7 +91,7 @@ const BMCvsLeanCanvas = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
+        <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary via-gold to-primary bg-clip-text text-transparent">
           Business Model Canvas vs. Lean Canvas
         </h1>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
@@ -345,7 +345,7 @@ const BMCvsLeanCanvas = () => {
         className="space-y-6"
       >
         <div className="text-center">
-          <Badge className="bg-gradient-to-r from-primary to-accent text-white mb-4">Guide Décisionnel</Badge>
+          <Badge className="bg-gradient-to-r from-primary to-gold text-white mb-4">Guide Décisionnel</Badge>
           <h2 className="text-2xl font-bold mb-2">Quel Canvas Choisir ?</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Suivez ce parcours pour identifier l'outil le plus adapté à votre situation actuelle.
@@ -505,7 +505,7 @@ const BMCvsLeanCanvas = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
       >
-        <Card className="bg-gradient-to-br from-primary/5 via-background to-accent/5 border-2">
+        <Card className="bg-gradient-to-br from-primary/5 via-background to-gold/5 border-2">
           <CardContent className="p-8">
             <div className="text-center max-w-3xl mx-auto">
               <h3 className="text-2xl font-bold mb-4">L'Essentiel à Retenir</h3>

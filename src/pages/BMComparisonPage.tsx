@@ -126,10 +126,10 @@ const BMComparisonPage = () => {
                   </Card>
 
                   {/* BM Innovation */}
-                  <Card className="border-2 border-accent/20 hover:border-accent/40 transition-colors group">
+                  <Card className="border-2 border-gold/20 hover:border-gold/40 transition-colors group">
                     <CardContent className="p-6">
-                      <div className="p-4 rounded-xl bg-accent/10 inline-flex mb-4 group-hover:scale-110 transition-transform">
-                        <BookOpen className="h-8 w-8 text-accent" />
+                      <div className="p-4 rounded-xl bg-gold/10 inline-flex mb-4 group-hover:scale-110 transition-transform">
+                        <BookOpen className="h-8 w-8 text-gold" />
                       </div>
                       <h3 className="text-xl font-bold mb-2">BM Innovation</h3>
                       <p className="text-sm text-muted-foreground mb-4">

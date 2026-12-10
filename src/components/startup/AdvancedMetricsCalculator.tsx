@@ -307,7 +307,7 @@ export const AdvancedMetricsCalculator = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-4 border border-accent/20">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/10 text-gold text-sm font-medium mb-4 border border-gold/20">
           <Calculator className="h-4 w-4" />
           Calculateur Avancé
         </div>
@@ -381,7 +381,7 @@ export const AdvancedMetricsCalculator = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <BarChart3 className="h-5 w-5 text-accent" />
+            <BarChart3 className="h-5 w-5 text-gold" />
             2. Choisissez la métrique à calculer
           </CardTitle>
         </CardHeader>

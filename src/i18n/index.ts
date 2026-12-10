@@ -34,7 +34,7 @@ i18n
 /** Apply <html dir> + <html lang> + body font class based on current language. */
 export function applyDirection(lang: string) {
   if (typeof document === 'undefined') return;
-  const isRTL = lang === 'ar';
+  const isRTL = (lang || '').toLowerCase().startsWith('ar');
   document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
   document.documentElement.classList.toggle('font-arabic', isRTL);

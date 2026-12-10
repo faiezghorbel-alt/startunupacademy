@@ -488,7 +488,7 @@ const FondementsEntrepreneuriat = () => {
               <p className="text-white/70 max-w-3xl mx-auto">
                 Au-delà de la créativité, le cerveau entrepreneurial montre des caractéristiques uniques, 
                 optimisées pour la <strong className="text-primary">reconnaissance d'opportunités</strong> et 
-                la <strong className="text-accent">prise de décision en incertitude</strong>.
+                la <strong className="text-gold">prise de décision en incertitude</strong>.
               </p>
             </CardContent>
           </Card>
@@ -562,7 +562,7 @@ const FondementsEntrepreneuriat = () => {
                   Les entrepreneurs présentent une <strong>connectivité plus forte</strong> entre le Réseau de Saillance (SN) 
                   et le Réseau de Contrôle Exécutif (ECN). Cela leur permet de basculer plus agilement entre 
                   l'<span className="text-primary font-semibold">exploration</span> de nouvelles idées et 
-                  l'<span className="text-accent font-semibold">exploitation</span> des opérations existantes.
+                  l'<span className="text-gold font-semibold">exploitation</span> des opérations existantes.
                 </p>
               </CardContent>
             </Card>
@@ -619,9 +619,9 @@ const FondementsEntrepreneuriat = () => {
                 </p>
               </CardContent>
             </Card>
-            <Card className="bg-accent/5 border-accent/20">
+            <Card className="bg-gold/5 border-gold/20">
               <CardContent className="p-6 text-center">
-                <Scale className="h-8 w-8 text-accent mx-auto mb-3" />
+                <Scale className="h-8 w-8 text-gold mx-auto mb-3" />
                 <h4 className="font-bold mb-2">Tolérance à l'Ambiguïté</h4>
                 <p className="text-sm text-muted-foreground">
                   Capacité à décider et agir malgré l'incertitude et l'information incomplète
@@ -689,7 +689,7 @@ const FondementsEntrepreneuriat = () => {
           </div>
 
           {/* Summary */}
-          <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+          <Card className="bg-gradient-to-r from-primary/10 to-gold/10 border-primary/20">
             <CardContent className="p-8">
               <div className="flex items-start gap-4">
                 <div className="p-4 rounded-xl bg-primary/20">

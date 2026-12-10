@@ -531,7 +531,7 @@ const MetricsCombinations = () => {
                     selectedCombination.importance === 'critical' 
                       ? 'bg-destructive/10 text-destructive border-destructive/30'
                       : selectedCombination.importance === 'high'
-                      ? 'bg-accent/10 text-accent-foreground border-accent/30'
+                      ? 'bg-gold/10 text-foreground border-gold/30'
                       : 'bg-primary/10 text-primary border-primary/30'
                   }>
                     {selectedCombination.importance === 'critical' ? '🔴 Critique' : 

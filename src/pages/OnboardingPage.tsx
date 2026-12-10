@@ -225,8 +225,8 @@ const OnboardingPage = () => {
   return (
     <FormProvider {...methods}>
       <div className="min-h-screen gradient-hero relative overflow-hidden flex items-center justify-center p-4">
-        <motion.div animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.25, 0.15] }} transition={{ duration: 10, repeat: Infinity }} className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-gradient-to-br from-primary/30 to-accent/30 rounded-full blur-3xl" />
-        <motion.div animate={{ scale: [1.1, 1, 1.1], opacity: [0.1, 0.2, 0.1] }} transition={{ duration: 12, repeat: Infinity }} className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-gradient-to-tl from-accent/30 to-primary/20 rounded-full blur-3xl" />
+        <motion.div animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.25, 0.15] }} transition={{ duration: 10, repeat: Infinity }} className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-gradient-to-br from-primary/30 to-gold/30 rounded-full blur-3xl" />
+        <motion.div animate={{ scale: [1.1, 1, 1.1], opacity: [0.1, 0.2, 0.1] }} transition={{ duration: 12, repeat: Infinity }} className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-gradient-to-tl from-gold/30 to-primary/20 rounded-full blur-3xl" />
 
         <div className="relative z-10 w-full max-w-5xl">
           {/* Stepper */}
@@ -392,7 +392,7 @@ const OnboardingPage = () => {
                 <Card className="backdrop-blur-xl bg-background/95">
                   <CardContent className="p-6 md:p-8 space-y-6">
                     <div className="text-center">
-                      <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-3">
+                      <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-primary to-gold flex items-center justify-center mb-3">
                         <Sparkles className="h-8 w-8 text-white" />
                       </div>
                       <h2 className="text-2xl font-bold mb-1">Récapitulatif</h2>
@@ -442,7 +442,7 @@ const OnboardingPage = () => {
               {step < STEPS.length ? (
                 <Button onClick={next} className="gap-2" disabled={step === 1 && !role}>Continuer <ArrowRight className="h-4 w-4" /></Button>
               ) : (
-                <Button onClick={handleSubmit(onSubmit)} disabled={loading} className="gap-2 bg-gradient-to-r from-primary to-accent">
+                <Button onClick={handleSubmit(onSubmit)} disabled={loading} className="gap-2 bg-gradient-to-r from-primary to-gold">
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Activer Mission Control <Sparkles className="h-4 w-4" /></>}
                 </Button>
               )}

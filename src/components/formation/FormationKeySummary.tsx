@@ -14,7 +14,7 @@ const FormationKeySummary = ({ points, title }: FormationKeySummaryProps) => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl border border-border bg-gradient-to-br from-primary/5 via-background to-accent/5 p-6 md:p-8"
+      className="rounded-2xl border border-border bg-gradient-to-br from-primary/5 via-background to-gold/5 p-6 md:p-8"
     >
       <div className="flex items-center gap-3 mb-6">
         <div className="p-2.5 rounded-xl bg-primary/10">

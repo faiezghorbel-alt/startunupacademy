@@ -3,41 +3,67 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * StarTunUp Academy design tokens — 60 / 30 / 10
+   *  60% neutral surfaces  : --background, --card, --muted, --secondary, --accent (hover surface)
+   *  30% institutional     : --primary (midnight blue / deep indigo) — navigation, key titles, structure
+   *  10% action            : --cta (Tunisian coral / terracotta) — primary CTA buttons and active progress only
+   *  Poles                 : --pole-* — badges and side accent lines only
+   */
   :root {
-    --background: 210 20% 98%;
+    /* 60% — neutral surfaces */
+    --background: 210 40% 98%; /* #F8FAFC */
     --foreground: 222 47% 11%;
 
-    --card: 0 0% 100%;
+    --card: 0 0% 100%; /* #FFFFFF */
     --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 215 80% 45%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 20%;
 
     --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted-foreground: 215 19% 35%; /* AA on background, card and muted */
 
-    --accent: 38 92% 50%;
-    --accent-foreground: 222 47% 11%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    /* shadcn hover / focus surface — neutral on purpose */
+    --accent: 214 32% 93%;
+    --accent-foreground: 222 47% 15%;
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 215 80% 45%;
+
+    /* 30% — institutional primary */
+    --primary: 222 47% 20%;
+    --primary-foreground: 210 40% 98%;
+    --ring: 222 47% 20%;
+
+    /* 10% — action accent (coral / terracotta) */
+    --cta: 14 82% 54%;
+    --cta-foreground: 222 47% 11%; /* 5.2:1 on coral (white would be 3.6:1) */
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
 
     --radius: 0.75rem;
 
-    /* StarTunUp Brand Colors */
-    --startunup-navy: 215 80% 25%;
-    --startunup-blue: 215 80% 45%;
-    --startunup-orange: 38 92% 50%;
+    /* Business poles — badges and side lines only (AA as text on card) */
+    --pole-academy: 243 75% 59%; /* indigo */
+    --pole-green: 163 94% 24%;   /* emerald */
+    --pole-legal: 26 90% 34%;    /* amber / gold */
+    --pole-ai: 193 82% 31%;      /* cyan */
+    --pole-ai-alt: 262 83% 58%;  /* violet */
+
+    /* Status colours for charts and gauges (AA as text on card) */
+    --status-success: 163 94% 24%;
+    --status-warning: 26 90% 34%;
+    --status-danger: 0 72% 45%;
+
+    /* Legacy brand aliases */
+    --startunup-navy: 222 47% 20%;
+    --startunup-blue: 222 47% 20%;
+    --startunup-orange: 14 82% 54%;
     --startunup-gold: 43 96% 56%;
     --startunup-light: 210 40% 98%;
 
@@ -45,69 +71,88 @@
     --emerald-glow: 160 84% 45%;
     --gold: 43 96% 56%;
     --gold-light: 45 93% 65%;
+    --gold-foreground: 222 47% 11%;
     --slate-dark: 222 47% 11%;
-    --gradient-primary: linear-gradient(135deg, hsl(215 80% 45%) 0%, hsl(215 80% 35%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(222 47% 20%) 0%, hsl(222 47% 14%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(43 96% 56%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(215 80% 20%) 0%, hsl(215 60% 12%) 100%);
-    --shadow-glow: 0 4px 30px -5px hsl(215 80% 45% / 0.3);
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 18%) 0%, hsl(223 49% 9%) 100%);
+    --shadow-glow: 0 4px 30px -5px hsl(222 47% 20% / 0.25);
     --shadow-card: 0 4px 20px -2px hsl(222 47% 11% / 0.08);
     --shadow-elevated: 0 20px 40px -10px hsl(222 47% 11% / 0.15);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 215 80% 45%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 20%;
+    --sidebar-primary: 222 47% 20%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 214 32% 93%;
+    --sidebar-accent-foreground: 222 47% 15%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 222 47% 20%;
   }
 
   .dark {
-    --background: 222 47% 6%;
+    /* 60% — neutral surfaces */
+    --background: 223 49% 8%; /* #0B1120 */
     --foreground: 210 40% 98%;
 
-    --card: 222 47% 9%;
+    --card: 221 39% 11%; /* #111827 */
     --card-foreground: 210 40% 98%;
 
-    --popover: 222 47% 9%;
+    --popover: 221 39% 11%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 215 80% 55%;
-    --primary-foreground: 222 47% 8%;
-
-    --secondary: 217 33% 14%;
+    --secondary: 217 33% 17%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 217 33% 14%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 68%;
 
-    --accent: 38 92% 55%;
-    --accent-foreground: 222 47% 8%;
+    --accent: 217 33% 19%;
+    --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --border: 217 28% 20%;
+    --input: 217 28% 20%;
 
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 215 80% 55%;
+    /* 30% — institutional primary */
+    --primary: 217 91% 60%;
+    --primary-foreground: 223 49% 8%;
+    --ring: 217 91% 60%;
 
-    /* StarTunUp Dark Mode */
-    --startunup-navy: 215 80% 60%;
-    --startunup-blue: 215 80% 55%;
-    --startunup-orange: 38 92% 55%;
-    --gradient-hero: linear-gradient(135deg, hsl(215 80% 8%) 0%, hsl(222 47% 4%) 100%);
-    --shadow-glow: 0 4px 30px -5px hsl(215 80% 55% / 0.4);
+    /* 10% — action accent */
+    --cta: 14 82% 54%;
+    --cta-foreground: 223 49% 8%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Business poles */
+    --pole-academy: 234 89% 74%;
+    --pole-green: 158 64% 52%;
+    --pole-legal: 43 96% 56%;
+    --pole-ai: 188 86% 53%;
+    --pole-ai-alt: 255 92% 76%;
+
+    --status-success: 158 64% 52%;
+    --status-warning: 43 96% 56%;
+    --status-danger: 0 91% 71%;
+
+    /* Legacy brand aliases */
+    --startunup-navy: 217 91% 60%;
+    --startunup-blue: 217 91% 60%;
+    --startunup-orange: 14 82% 54%;
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(222 70% 45%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(223 49% 11%) 0%, hsl(223 49% 5%) 100%);
+    --shadow-glow: 0 4px 30px -5px hsl(217 91% 60% / 0.35);
     --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
 
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 215 80% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 222 47% 12%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 217 33% 18%;
-    --sidebar-ring: 215 80% 55%;
+    --sidebar-background: 221 39% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 223 49% 8%;
+    --sidebar-accent: 217 33% 19%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 28% 20%;
+    --sidebar-ring: 217 91% 60%;
   }
 }
 
@@ -127,7 +172,7 @@
   }
 
   .dark ::-webkit-scrollbar-track {
-    background: hsl(222 47% 9%);
+    background: hsl(var(--card));
   }
 
   .dark ::-webkit-scrollbar-thumb {
@@ -138,6 +183,22 @@
   .dark ::-webkit-scrollbar-thumb:hover {
     background: hsl(217 33% 35%);
   }
+}
+
+@layer components {
+  /* Pole badges and side accent lines (RTL-safe: inline-start border) */
+  .pole-badge {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .pole-badge-academy { @apply pole-badge border-pole-academy/30 bg-pole-academy/10 text-pole-academy; }
+  .pole-badge-green { @apply pole-badge border-pole-green/30 bg-pole-green/10 text-pole-green; }
+  .pole-badge-legal { @apply pole-badge border-pole-legal/30 bg-pole-legal/10 text-pole-legal; }
+  .pole-badge-ai { @apply pole-badge border-pole-ai/30 bg-pole-ai/10 text-pole-ai; }
+
+  .pole-line-academy { @apply border-s-4 border-s-pole-academy; }
+  .pole-line-green { @apply border-s-4 border-s-pole-green; }
+  .pole-line-legal { @apply border-s-4 border-s-pole-legal; }
+  .pole-line-ai { @apply border-s-4 border-s-pole-ai; }
 }
 
 @layer utilities {
@@ -167,7 +228,7 @@
 
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(215 80% 55%) 0%, hsl(38 92% 50%) 100%);
+    background-image: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(var(--cta)) 100%);
   }
 
   .text-gradient-gold {
@@ -247,14 +308,14 @@
   }
 
   .tab-pill-active {
-    @apply bg-primary text-primary-foreground shadow-glow;
+    @apply bg-cta text-cta-foreground shadow-glow;
   }
 
   /* Gradient borders */
   .border-gradient {
     position: relative;
-    background: linear-gradient(var(--background), var(--background)) padding-box,
-                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))) border-box;
+    background: linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--cta))) border-box;
     border: 2px solid transparent;
   }
 }

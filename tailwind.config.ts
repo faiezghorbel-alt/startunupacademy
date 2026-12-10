@@ -39,6 +39,22 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        cta: {
+          DEFAULT: "hsl(var(--cta))",
+          foreground: "hsl(var(--cta-foreground))",
+        },
+        pole: {
+          academy: "hsl(var(--pole-academy))",
+          green: "hsl(var(--pole-green))",
+          legal: "hsl(var(--pole-legal))",
+          ai: "hsl(var(--pole-ai))",
+          "ai-alt": "hsl(var(--pole-ai-alt))",
+        },
+        status: {
+          success: "hsl(var(--status-success))",
+          warning: "hsl(var(--status-warning))",
+          danger: "hsl(var(--status-danger))",
+        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
@@ -54,6 +70,7 @@ export default {
         gold: {
           DEFAULT: "hsl(var(--gold))",
           light: "hsl(var(--gold-light))",
+          foreground: "hsl(var(--gold-foreground))",
         },
         slate: {
           dark: "hsl(var(--slate-dark))",

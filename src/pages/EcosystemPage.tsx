@@ -21,7 +21,7 @@ const EcosystemPage = () => {
           <div className="container">
             <Link to="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors"><ArrowLeft className="h-4 w-4" />{t("common.backToHome")}</Link>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 text-accent text-sm font-medium mb-6"><Users2 className="h-4 w-4" /><span>{t("ecosystem.badge")}</span></div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 text-gold text-sm font-medium mb-6"><Users2 className="h-4 w-4" /><span>{t("ecosystem.badge")}</span></div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">{t("ecosystem.title")}</h1>
               <p className="text-lg text-white/70 mb-8">{t("ecosystem.desc")}</p>
             </motion.div>

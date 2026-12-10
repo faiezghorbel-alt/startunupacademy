@@ -62,7 +62,7 @@ const CommunitySidebar = () => {
         <CardHeader className="pb-3"><CardTitle className="text-sm flex items-center gap-2"><Hash className="h-4 w-4 text-primary" /> Tendances</CardTitle></CardHeader>
         <CardContent className="flex flex-wrap gap-1.5">
           {tags.length === 0 && <p className="text-xs text-muted-foreground">Aucun hashtag pour l'instant.</p>}
-          {tags.map(t => <Badge key={t.tag} variant="outline" className="text-xs">{t.tag} <span className="ml-1 opacity-60">{t.count}</span></Badge>)}
+          {tags.map(t => <Badge key={t.tag} variant="outline" className="text-xs">{t.tag} <span className="ms-1 opacity-60">{t.count}</span></Badge>)}
         </CardContent>
       </Card>
 
@@ -79,7 +79,7 @@ const CommunitySidebar = () => {
         </CardContent>
       </Card>
 
-      <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+      <Card className="bg-gradient-to-br from-primary/5 to-gold/5 border-primary/20">
         <CardContent className="p-4 text-center space-y-2">
           <Sparkles className="h-6 w-6 mx-auto text-primary" />
           <p className="text-sm font-medium">Cherche un cofondateur ?</p>

@@ -16,23 +16,16 @@ const ValidationGauge = ({ label, sublabel, value, icon: Icon, large }: Props) =
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (value / 100) * circumference;
 
-  const color = value <= 30
-    ? "hsl(0, 72%, 51%)"     // red
-    : value <= 60
-    ? "hsl(38, 92%, 50%)"    // amber
-    : "hsl(152, 69%, 41%)";  // emerald
-
-  const bgColor = value <= 30
-    ? "hsl(0, 72%, 91%)"
-    : value <= 60
-    ? "hsl(38, 92%, 90%)"
-    : "hsl(152, 69%, 88%)";
+  // Theme-aware status tokens: AA (4.5:1) as text on the card in light and dark mode.
+  const token = value <= 30 ? "--status-danger" : value <= 60 ? "--status-warning" : "--status-success";
+  const color = `hsl(var(${token}))`;
+  const bgColor = `hsl(var(${token}) / 0.18)`;
 
   return (
     <Card className={large ? "border-2 border-primary/30 bg-primary/5" : ""}>
       <CardContent className="flex flex-col items-center justify-center py-4">
         <div className="relative" style={{ width: size, height: size }}>
-          <svg width={size} height={size} className="-rotate-90">
+          <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
             <circle cx={size/2} cy={size/2} r={radius} fill="none"
               stroke={bgColor} strokeWidth={stroke} />
             <circle cx={size/2} cy={size/2} r={radius} fill="none"

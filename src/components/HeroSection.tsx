@@ -15,12 +15,12 @@ const HeroSection = () => {
         <motion.div 
           animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.3, 0.2] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-1/2 -right-1/4 w-[600px] h-[600px] bg-gradient-to-br from-primary/30 to-accent/20 rounded-full blur-3xl" 
+          className="absolute -top-1/2 -right-1/4 w-[600px] h-[600px] bg-gradient-to-br from-primary/30 to-gold/20 rounded-full blur-3xl" 
         />
         <motion.div 
           animate={{ scale: [1.2, 1, 1.2], opacity: [0.15, 0.25, 0.15] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-1/2 -left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-accent/30 to-primary/20 rounded-full blur-3xl" 
+          className="absolute -bottom-1/2 -left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-gold/30 to-primary/20 rounded-full blur-3xl" 
         />
         <motion.div
           animate={{ y: [0, -20, 0] }}
@@ -52,7 +52,7 @@ const HeroSection = () => {
               transition={{ delay: 0.3 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm text-white/90 backdrop-blur-sm"
             >
-              <Sparkles className="h-4 w-4 text-accent animate-pulse" />
+              <Sparkles className="h-4 w-4 text-gold animate-pulse" />
               <span>{t("hero.badge")}</span>
             </motion.div>
 
@@ -121,10 +121,10 @@ const HeroSection = () => {
               <div className="grid grid-cols-2 gap-4">
                 <Link to="/formation/design-thinking">
                   <motion.div whileHover={{ scale: 1.03, y: -8 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 300 }} className="p-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 cursor-pointer group">
-                    <div className="p-3 rounded-xl bg-accent/20 group-hover:bg-accent/30 transition-colors w-fit mb-4">
-                      <Lightbulb className="h-6 w-6 text-accent" />
+                    <div className="p-3 rounded-xl bg-gold/20 group-hover:bg-gold/30 transition-colors w-fit mb-4">
+                      <Lightbulb className="h-6 w-6 text-gold" />
                     </div>
-                    <h3 className="font-semibold text-white group-hover:text-accent transition-colors">{t("hero.designThinking")}</h3>
+                    <h3 className="font-semibold text-white group-hover:text-gold transition-colors">{t("hero.designThinking")}</h3>
                     <p className="text-sm text-white/60 mt-1">{t("hero.designThinkingDesc")}</p>
                   </motion.div>
                 </Link>
@@ -141,14 +141,14 @@ const HeroSection = () => {
               </div>
 
               <Link to="/ecosysteme">
-                <motion.div whileHover={{ scale: 1.03, y: -8 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 300 }} className="p-6 rounded-2xl gradient-gold border border-accent/30 cursor-pointer group">
+                <motion.div whileHover={{ scale: 1.03, y: -8 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 300 }} className="p-6 rounded-2xl gradient-gold border border-gold/30 cursor-pointer group">
                   <div className="flex items-center gap-4">
                     <div className="p-3 rounded-xl bg-white/20 group-hover:bg-white/30 transition-colors">
-                      <Users className="h-6 w-6 text-accent-foreground" />
+                      <Users className="h-6 w-6 text-gold-foreground" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-accent-foreground">{t("hero.ecosystem")}</h3>
-                      <p className="text-sm text-accent-foreground/70">{t("hero.ecosystemDesc")}</p>
+                      <h3 className="font-semibold text-gold-foreground">{t("hero.ecosystem")}</h3>
+                      <p className="text-sm text-gold-foreground/70">{t("hero.ecosystemDesc")}</p>
                     </div>
                   </div>
                 </motion.div>

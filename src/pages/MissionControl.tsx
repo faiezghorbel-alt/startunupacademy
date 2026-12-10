@@ -537,7 +537,7 @@ const MissionControl = () => {
             <div className="grid md:grid-cols-2 gap-6">
               {/* Recommended actions */}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                <Card className="h-full bg-gradient-to-br from-primary/10 to-accent/10 border-primary/30">
+                <Card className="h-full bg-gradient-to-br from-primary/10 to-gold/10 border-primary/30">
                   <CardHeader>
                     <Badge className="w-fit mb-2 bg-primary">Actions recommandées</Badge>
                     <CardTitle>Prochaines étapes pour vous</CardTitle>
@@ -564,7 +564,7 @@ const MissionControl = () => {
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                 <Card className="h-full">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Calendar className="h-5 w-5 text-accent" /> Prochaines sessions</CardTitle>
+                    <CardTitle className="flex items-center gap-2"><Calendar className="h-5 w-5 text-gold" /> Prochaines sessions</CardTitle>
                     <CardDescription>Mentorat et rendez-vous à venir</CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -622,7 +622,7 @@ const MissionControl = () => {
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
                 <Card className="h-full">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-accent" /> Ressources recommandées</CardTitle>
+                    <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-gold" /> Ressources recommandées</CardTitle>
                     <CardDescription>Sélection pour le stade « {profile?.startup_stage} »</CardDescription>
                   </CardHeader>
                   <CardContent>

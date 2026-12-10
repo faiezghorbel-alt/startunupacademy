@@ -29,7 +29,7 @@ export interface SlideData {
 const typeStylesBase: Record<string, {
   bg: string; icon: typeof Rocket; labelKey: string; textWhite: boolean;
 }> = {
-  intro: { bg: "bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500", icon: Rocket, labelKey: "slides.intro", textWhite: true },
+  intro: { bg: "bg-gradient-to-br from-indigo-800 via-indigo-700 to-violet-700", icon: Rocket, labelKey: "slides.intro", textWhite: true },
   content: { bg: "bg-card border border-border/50", icon: BookOpen, labelKey: "slides.content", textWhite: false },
   concept: { bg: "bg-card border border-border/50", icon: Lightbulb, labelKey: "slides.concept", textWhite: false },
   "case-study": { bg: "bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30 border border-amber-200/50 dark:border-amber-800/30", icon: Globe, labelKey: "slides.caseStudy", textWhite: false },
@@ -126,7 +126,7 @@ const EnhancedSlidePresentation = ({ slides, title, onBack }: Props) => {
             key={mod}
             variant={i === currentModuleIndex ? "default" : "outline"}
             className={`cursor-pointer text-xs whitespace-nowrap shrink-0 transition-all duration-200 hover:scale-105 ${
-              i < currentModuleIndex ? "opacity-60" : ""
+              i < currentModuleIndex ? "opacity-80" : ""
             }`}
             onClick={() => goToModule(i)}
           >
@@ -160,7 +160,7 @@ const EnhancedSlidePresentation = ({ slides, title, onBack }: Props) => {
                   {slide.title}
                 </h2>
                 {slide.subtitle && (
-                  <p className={`text-base md:text-lg ${isWhite ? "text-white/60" : "text-muted-foreground"}`}>
+                  <p className={`text-base md:text-lg ${isWhite ? "text-white/85" : "text-muted-foreground"}`}>
                     {slide.subtitle}
                   </p>
                 )}
@@ -215,7 +215,7 @@ const EnhancedSlidePresentation = ({ slides, title, onBack }: Props) => {
                   transition={{ delay: 0.3 }}
                   className="relative rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 overflow-hidden"
                 >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+                  <div className="absolute top-0 end-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
                   <div className="relative z-10 flex gap-4">
                     <Quote className="h-6 w-6 text-primary/40 shrink-0 mt-1" />
                     <div>
@@ -239,7 +239,7 @@ const EnhancedSlidePresentation = ({ slides, title, onBack }: Props) => {
                         isWhite ? "bg-white/8" : "bg-muted/40"
                       }`}
                     >
-                      <ChevronRight className={`h-4 w-4 mt-1 shrink-0 ${isWhite ? "text-white/50" : "text-primary"}`} />
+                      <ChevronRight className={`h-4 w-4 mt-1 shrink-0 ${isWhite ? "text-white/75" : "text-primary"}`} />
                       <span className="text-sm leading-relaxed">{point}</span>
                     </motion.li>
                   ))}
@@ -279,7 +279,7 @@ const EnhancedSlidePresentation = ({ slides, title, onBack }: Props) => {
                   transition={{ delay: 0.3 }}
                   className="flex flex-wrap gap-2"
                 >
-                  <span className="text-xs font-semibold text-muted-foreground mr-1 flex items-center gap-1">
+                  <span className="text-xs font-semibold text-muted-foreground me-1 flex items-center gap-1">
                     <BookOpen className="h-3 w-3" /> {t("slides.tools")}:
                   </span>
                   {slide.tools.map((tool, i) => (
@@ -345,7 +345,7 @@ const EnhancedSlidePresentation = ({ slides, title, onBack }: Props) => {
                   </h4>
                   <div className="space-y-1.5">
                     {slide.tunisianContext.map((tc, i) => (
-                      <p key={i} className={`text-sm ${isWhite ? "text-white/80" : "text-foreground"}`}>• {tc}</p>
+                      <p key={i} className={`text-sm ${isWhite ? "text-white/90" : "text-foreground"}`}>• {tc}</p>
                     ))}
                   </div>
                 </motion.div>

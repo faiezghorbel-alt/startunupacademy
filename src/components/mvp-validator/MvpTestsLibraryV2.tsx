@@ -444,7 +444,7 @@ const MvpTestsLibraryV2 = ({ project }: Props) => {
   return (
     <div className="space-y-6">
       {/* Header with mentor intro */}
-      <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-accent/5">
+      <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-gold/5">
         <CardContent className="pt-6">
           <div className="flex items-start gap-4">
             <div className="p-3 rounded-full bg-primary/10">

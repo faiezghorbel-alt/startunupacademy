@@ -141,7 +141,7 @@ const StartupMontage = () => {
     <div className="space-y-8">
       {/* Header */}
       <div className="text-center space-y-4">
-        <Badge className="bg-gradient-to-r from-primary to-accent text-white px-4 py-1">
+        <Badge className="bg-gradient-to-r from-primary to-gold text-white px-4 py-1">
           Montage de Startup
         </Badge>
         <h2 className="text-3xl md:text-4xl font-bold">

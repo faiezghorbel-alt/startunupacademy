@@ -9,3 +9,5 @@
 - Use pole colors only for badges and accent lines: indigo for Academy, emerald for Green Business and validated states, amber/gold for Startup Act and legal, cyan/violet for AI and Market Intelligence; keep the main visual hierarchy consistent.
 - Use logical Tailwind direction utilities (ms/me/ps/pe/start/end), never ml/mr/left/right, and verify Arabic dir="rtl" through LanguageSync.tsx, so layouts support RTL.
 - Use only src/assets/logo_startunup_new.png for the logo; never import logo_startunup.png, so branding remains consistent.
+- Style primary CTAs and active progress with the `cta` token (Button `variant="default"`, Progress); keep shadcn `accent` as the neutral hover/focus surface and use `gold` for decorative highlights, so coral stays within the 10% action budget.
+- Style pole badges and side lines with the `pole-*` tokens (Badge variants `academy`/`green`/`legal`/`ai`, `.pole-line-*`) and chart/gauge states with `status-*` tokens, so they stay AA-contrast in both themes.

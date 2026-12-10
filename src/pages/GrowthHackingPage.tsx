@@ -316,7 +316,7 @@ const slides = [
             </motion.div>
           ))}
         </div>
-        <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+        <Card className="bg-gradient-to-r from-primary/5 to-gold/5 border-primary/20">
           <CardContent className="pt-6">
             <h4 className="font-semibold mb-4 text-center">La synergie des trois piliers</h4>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">

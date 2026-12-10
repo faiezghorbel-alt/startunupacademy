@@ -44,7 +44,7 @@ export const BMNavigator = () => {
         className="relative text-center space-y-4 py-12 px-6 rounded-3xl bg-gradient-to-br from-violet-500/10 via-background to-indigo-500/10 border border-violet-500/20 overflow-hidden"
       >
         <motion.div 
-          className="absolute top-0 right-0 w-64 h-64 bg-violet-500/10 rounded-full blur-3xl"
+          className="absolute top-0 end-0 w-64 h-64 bg-violet-500/10 rounded-full blur-3xl"
           animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
           transition={{ duration: 8, repeat: Infinity }}
         />
@@ -85,12 +85,12 @@ export const BMNavigator = () => {
         <TabsContent value="patterns" className="space-y-6">
           {/* Search */}
           <div className="relative max-w-md mx-auto">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Search className="absolute start-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               placeholder="Rechercher un pattern..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-12 h-12 rounded-full border-2 focus:border-violet-500 transition-all"
+              className="ps-12 h-12 rounded-full border-2 focus:border-violet-500 transition-all"
             />
           </div>
 
@@ -129,7 +129,7 @@ export const BMNavigator = () => {
               >
                 <motion.button
                   onClick={() => setSelectedPattern(null)}
-                  className="absolute top-4 right-4 p-3 rounded-full bg-background/80 hover:bg-background shadow-lg transition-all hover:scale-110"
+                  className="absolute top-4 end-4 p-3 rounded-full bg-background/80 hover:bg-background shadow-lg transition-all hover:scale-110"
                   whileHover={{ rotate: 90 }}
                 >
                   <X className="h-5 w-5 text-muted-foreground" />
@@ -203,12 +203,12 @@ export const BMNavigator = () => {
                       : 'border-border/50 hover:border-transparent bg-background/50'
                 }`}
               >
-                <span className={`absolute top-1 left-1.5 text-[8px] font-mono font-bold transition-colors ${
+                <span className={`absolute top-1 start-1.5 text-[8px] font-mono font-bold transition-colors ${
                   hoveredPattern === pattern.number || selectedPattern?.number === pattern.number ? 'text-white' : 'text-muted-foreground'
                 }`}>
                   {pattern.number}
                 </span>
-                <div className={`absolute top-1 right-1.5 w-2.5 h-2.5 rounded-full ${getPatternCategory(pattern.number)} ${
+                <div className={`absolute top-1 end-1.5 w-2.5 h-2.5 rounded-full ${getPatternCategory(pattern.number)} ${
                   hoveredPattern === pattern.number ? 'ring-2 ring-white' : ''
                 }`}></div>
                 <span className={`text-lg font-black transition-all duration-300 ${

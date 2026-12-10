@@ -89,7 +89,7 @@ const MarketplacePage = () => {
         <section className="relative overflow-hidden bg-gradient-to-br from-[hsl(var(--startunup-navy))] via-[hsl(215,60%,15%)] to-[hsl(215,70%,10%)]">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/8 rounded-full blur-[120px]" />
-            <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-accent/8 rounded-full blur-[100px]" />
+            <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-gold/8 rounded-full blur-[100px]" />
             {/* Grid pattern */}
             <div className="absolute inset-0 opacity-[0.03]" style={{
               backgroundImage: 'linear-gradient(hsl(var(--primary-foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary-foreground)) 1px, transparent 1px)',
@@ -163,7 +163,7 @@ const MarketplacePage = () => {
                           onClick={() => setSector(sector === s ? "all" : s)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                             sector === s
-                              ? "bg-accent text-accent-foreground"
+                              ? "bg-cta text-cta-foreground"
                               : "bg-white/5 text-primary-foreground/50 hover:bg-white/10 hover:text-primary-foreground/80"
                           }`}
                         >
@@ -239,7 +239,7 @@ const MarketplacePage = () => {
                                   {/* Content */}
                                   <div className="flex-1 flex items-center gap-3 p-3 sm:p-4 min-w-0">
                                     {/* Logo */}
-                                    <div className="w-11 h-11 rounded-lg bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-lg font-bold shrink-0 border border-border/50">
+                                    <div className="w-11 h-11 rounded-lg bg-gradient-to-br from-primary/10 to-gold/10 flex items-center justify-center text-lg font-bold shrink-0 border border-border/50">
                                       {startup.logo_url
                                         ? <img src={startup.logo_url} alt={startup.name} className="w-full h-full rounded-lg object-cover" />
                                         : <span className="text-primary/70">{startup.name.charAt(0)}</span>

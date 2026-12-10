@@ -284,7 +284,7 @@ const V1TestSpace = ({ projectId, incubationProjectData, incubationSteps }: Prop
   if (mode === "choose" && hypotheses.length === 0 && features.length === 0 && personas.length === 0) {
     return (
       <div className="space-y-6">
-        <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+        <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-gold/5">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl flex items-center justify-center gap-2">
               <Rocket className="h-6 w-6 text-primary" /> V1 TEST — Validation Initiale
@@ -308,9 +308,9 @@ const V1TestSpace = ({ projectId, incubationProjectData, incubationSteps }: Prop
                 </Card>
               </motion.div>
               <motion.div whileHover={{ scale: 1.02 }}>
-                <Card className="cursor-pointer hover:border-accent/50 transition-all h-full" onClick={() => setMode("working")}>
+                <Card className="cursor-pointer hover:border-gold/50 transition-all h-full" onClick={() => setMode("working")}>
                   <CardContent className="py-8 text-center space-y-3">
-                    <div className="p-4 rounded-2xl bg-accent/10 w-fit mx-auto"><Plus className="h-8 w-8 text-accent-foreground" /></div>
+                    <div className="p-4 rounded-2xl bg-gold/10 w-fit mx-auto"><Plus className="h-8 w-8 text-foreground" /></div>
                     <h3 className="font-bold text-lg">Ajouter manuellement</h3>
                     <p className="text-sm text-muted-foreground">Définissez vos données à la main pour un contrôle total.</p>
                   </CardContent>
@@ -326,7 +326,7 @@ const V1TestSpace = ({ projectId, incubationProjectData, incubationSteps }: Prop
   return (
     <div className="space-y-6">
       {/* Header with gauges */}
-      <Card className="border-primary/20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
+      <Card className="border-primary/20 bg-gradient-to-br from-primary/5 via-background to-gold/5">
         <CardContent className="py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>

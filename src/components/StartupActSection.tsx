@@ -842,10 +842,10 @@ const StartupActSection = () => {
         {/* Processus Tab */}
         <TabsContent value="processus" className="space-y-8">
           {/* Eligibility Criteria */}
-          <Card className="bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20">
+          <Card className="bg-gradient-to-br from-gold/5 to-gold/10 border-gold/20">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Target className="h-5 w-5 text-accent" />
+                <Target className="h-5 w-5 text-gold" />
                 Critères d'éligibilité
               </CardTitle>
             </CardHeader>
@@ -860,7 +860,7 @@ const StartupActSection = () => {
                     transition={{ delay: index * 0.05 }}
                     className="flex items-start gap-3"
                   >
-                    <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
+                    <CheckCircle2 className="h-5 w-5 text-gold mt-0.5 shrink-0" />
                     <span className="text-foreground">{criteria}</span>
                   </motion.div>
                 ))}

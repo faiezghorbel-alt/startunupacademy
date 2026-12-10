@@ -651,7 +651,7 @@ const ForumPage = () => {
                         <Card className="hover:shadow-md transition-all hover:border-primary/30">
                           <CardContent className="pt-4 pb-4">
                             <div className="flex items-start gap-4">
-                              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shrink-0">
+                              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary/20 to-gold/20 flex items-center justify-center shrink-0">
                                 <BookOpen className="h-5 w-5 text-primary" />
                               </div>
                               <div className="flex-1 min-w-0">

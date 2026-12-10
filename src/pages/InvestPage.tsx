@@ -231,7 +231,7 @@ const InvestPage = () => {
           <motion.div key={msg.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
             className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
             {msg.role === "assistant" && (
-              <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
+              <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-primary to-gold flex items-center justify-center shadow-lg">
                 <Bot className="h-3.5 w-3.5 text-primary-foreground" />
               </div>
             )}
@@ -295,9 +295,9 @@ const InvestPage = () => {
 
         {/* Hero */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/10 via-background to-accent/10 p-8 mb-8">
+          className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/10 via-background to-gold/10 p-8 mb-8">
           <div className="relative z-10 text-center max-w-3xl mx-auto">
-            <Badge className="mb-4 bg-gradient-to-r from-primary to-accent text-primary-foreground border-0 text-sm px-4 py-1.5">
+            <Badge className="mb-4 bg-gradient-to-r from-primary to-gold text-primary-foreground border-0 text-sm px-4 py-1.5">
               <Wallet className="h-3.5 w-3.5 mr-1.5" /> Espace Invest Unifié
             </Badge>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">Conseil, Coaching & Aide à la Décision</h1>
@@ -569,7 +569,7 @@ const InvestPage = () => {
             </div>
 
             {/* How it works */}
-            <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+            <Card className="bg-gradient-to-r from-primary/5 to-gold/5 border-primary/20">
               <CardContent className="py-6">
                 <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
                   <Rocket className="h-4 w-4 text-primary" /> Flux de travail unifié

@@ -12,6 +12,10 @@ const badgeVariants = cva(
         secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
         outline: "text-foreground",
+        academy: "border-pole-academy/30 bg-pole-academy/10 text-pole-academy",
+        green: "border-pole-green/30 bg-pole-green/10 text-pole-green",
+        legal: "border-pole-legal/30 bg-pole-legal/10 text-pole-legal",
+        ai: "border-pole-ai/30 bg-pole-ai/10 text-pole-ai",
       },
     },
     defaultVariants: {

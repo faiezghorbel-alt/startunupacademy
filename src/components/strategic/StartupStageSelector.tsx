@@ -31,7 +31,7 @@ const StartupStageSelector = ({ stage, hasIdea, onStageChange, onHasIdeaChange }
 
   return (
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-accent/5">
+      <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-gold/5">
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             🎯 Profil & Stade de la Startup

@@ -81,7 +81,7 @@ const Header = () => {
             {/* Apprendre */}
             <NavigationMenuItem>
               <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                <BookOpen className="h-4 w-4 mr-1.5" /> Apprendre
+                <BookOpen className="h-4 w-4 me-1.5" /> Apprendre
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[600px] gap-2 p-4 md:grid-cols-2">
@@ -105,7 +105,7 @@ const Header = () => {
             {/* Construire */}
             <NavigationMenuItem>
               <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                <Rocket className="h-4 w-4 mr-1.5" /> Construire
+                <Rocket className="h-4 w-4 me-1.5" /> Construire
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <div className="w-[460px] p-4 space-y-4">
@@ -151,7 +151,7 @@ const Header = () => {
             {/* Communauté */}
             <NavigationMenuItem>
               <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                <Users className="h-4 w-4 mr-1.5" /> Communauté
+                <Users className="h-4 w-4 me-1.5" /> Communauté
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[420px] gap-2 p-4">
@@ -182,7 +182,7 @@ const Header = () => {
             {user && (
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                  <Brain className="h-4 w-4 mr-1.5" /> Mon Compte
+                  <Brain className="h-4 w-4 me-1.5" /> Mon Compte
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[340px] gap-2 p-4">
@@ -233,7 +233,7 @@ const Header = () => {
             </>
           ) : (
             <Button variant="default" size="sm" className="rounded-full h-9 px-4" asChild>
-              <Link to="/auth"><LogIn className="mr-1.5 h-4 w-4" />{t("nav.login")}</Link>
+              <Link to="/auth"><LogIn className="me-1.5 h-4 w-4" />{t("nav.login")}</Link>
             </Button>
           )}
           {isAdmin && (
@@ -337,14 +337,14 @@ const Header = () => {
                   <>
                     <p className="text-sm text-muted-foreground text-center truncate">{user.email}</p>
                     <Button variant="outline" className="w-full rounded-full h-12 font-medium" onClick={() => { signOut(); setMobileMenuOpen(false); }}>
-                      <LogIn className="mr-2 h-4 w-4" />
+                      <LogIn className="me-2 h-4 w-4" />
                       {t("nav.logout")}
                     </Button>
                   </>
                 ) : (
                   <Button variant="default" className="w-full rounded-full h-12 font-medium" asChild>
                     <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
-                      <LogIn className="mr-2 h-4 w-4" />
+                      <LogIn className="me-2 h-4 w-4" />
                       {t("nav.login")}
                     </Link>
                   </Button>
@@ -352,7 +352,7 @@ const Header = () => {
                 {isAdmin && (
                   <Button variant="default" className="w-full rounded-full h-12 font-bold bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-500/25 border-0" asChild>
                     <Link to="/admin" onClick={() => setMobileMenuOpen(false)}>
-                      <Shield className="mr-2 h-4 w-4" />
+                      <Shield className="me-2 h-4 w-4" />
                       Admin
                     </Link>
                   </Button>

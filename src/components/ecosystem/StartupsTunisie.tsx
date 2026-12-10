@@ -120,7 +120,7 @@ const StartupsTunisie = () => {
   return (
     <div className="space-y-8">
       {/* Stats Section */}
-      <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+      <Card className="bg-gradient-to-r from-primary/10 to-gold/10 border-primary/20">
         <CardContent className="pt-6">
           <h4 className="font-semibold mb-4 text-lg">L'écosystème startup tunisien en chiffres (2026)</h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -217,7 +217,7 @@ const StartupsTunisie = () => {
                 <Card className="overflow-hidden border-2 hover:border-primary/30 transition-all">
                   <CardContent className="p-0">
                     <div className="flex flex-col md:flex-row">
-                      <div className="bg-gradient-to-br from-primary/20 to-accent/20 p-8 flex items-center justify-center md:w-48">
+                      <div className="bg-gradient-to-br from-primary/20 to-gold/20 p-8 flex items-center justify-center md:w-48">
                         <div className="text-center">
                           <Award className="h-12 w-12 text-primary mx-auto mb-2" />
                           <p className="font-bold text-primary">{story.year}</p>

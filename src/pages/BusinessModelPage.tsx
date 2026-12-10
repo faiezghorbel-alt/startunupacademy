@@ -86,7 +86,7 @@ const BusinessModelPage = () => {
           {/* Background decorations */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/20 rounded-full blur-3xl" />
-            <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-accent/20 rounded-full blur-3xl" />
+            <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gold/20 rounded-full blur-3xl" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
           </div>
 
@@ -105,7 +105,7 @@ const BusinessModelPage = () => {
               className="max-w-4xl"
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/10 border border-background/20 text-sm text-background/90 mb-6 backdrop-blur-sm">
-                <Sparkles className="h-4 w-4 text-accent" />
+                <Sparkles className="h-4 w-4 text-gold" />
                 <span>Business Model & Entrepreneuriat Vert</span>
               </div>
 
@@ -136,7 +136,7 @@ const BusinessModelPage = () => {
                 </TabsTrigger>
                 <TabsTrigger 
                   value="patterns" 
-                  className="gap-2 text-sm font-semibold rounded-lg data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-lg transition-all"
+                  className="gap-2 text-sm font-semibold rounded-lg data-[state=active]:bg-cta data-[state=active]:text-cta-foreground data-[state=active]:shadow-lg transition-all"
                 >
                   <Grid3X3 className="h-4 w-4" />
                   <span className="hidden sm:inline">Patterns</span>
@@ -243,17 +243,17 @@ const BusinessModelPage = () => {
                       viewport={{ once: true }}
                       transition={{ delay: 0.2 }}
                     >
-                      <Card className="h-full border-2 border-accent/20 bg-gradient-to-br from-accent/5 to-transparent hover:shadow-elevated hover:border-accent/40 transition-all group">
+                      <Card className="h-full border-2 border-gold/20 bg-gradient-to-br from-gold/5 to-transparent hover:shadow-elevated hover:border-gold/40 transition-all group">
                         <CardContent className="p-6 flex flex-col h-full">
                           <div className="flex items-start gap-4 mb-4">
-                            <div className="p-3 rounded-xl bg-accent/10 border border-accent/20 group-hover:scale-110 transition-transform">
-                              <Sparkles className="h-7 w-7 text-accent" />
+                            <div className="p-3 rounded-xl bg-gold/10 border border-gold/20 group-hover:scale-110 transition-transform">
+                              <Sparkles className="h-7 w-7 text-gold" />
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-1">
                                 <h3 className="text-xl font-bold">BM Innovation</h3>
                               </div>
-                              <Badge variant="outline" className="text-xs bg-accent/10 border-accent/20">
+                              <Badge variant="outline" className="text-xs bg-gold/10 border-gold/20">
                                 78 slides
                               </Badge>
                             </div>
@@ -265,11 +265,11 @@ const BusinessModelPage = () => {
 
                           <div className="space-y-2 mb-6">
                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                              <Layers className="h-3.5 w-3.5 text-accent" />
+                              <Layers className="h-3.5 w-3.5 text-gold" />
                               <span>10 Modules : Introduction → Mise en œuvre</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                              <Lightbulb className="h-3.5 w-3.5 text-accent" />
+                              <Lightbulb className="h-3.5 w-3.5 text-gold" />
                               <span>Études de cas : Netflix, Amazon, Hilti...</span>
                             </div>
                           </div>
@@ -277,7 +277,7 @@ const BusinessModelPage = () => {
                           <Button 
                             size="lg" 
                             variant="outline"
-                            className="w-full gap-2 mt-auto border-accent/30 hover:bg-accent/10" 
+                            className="w-full gap-2 mt-auto border-gold/30 hover:bg-gold/10" 
                             onClick={() => handleStartCourse("bm-innovation")}
                           >
                             <PlayCircle className="h-5 w-5" />

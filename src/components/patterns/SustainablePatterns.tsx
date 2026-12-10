@@ -131,7 +131,7 @@ export const SustainablePatterns = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: -30 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="relative bg-gradient-to-br from-primary/5 via-background to-accent/5 border-2 border-primary/30 rounded-3xl p-8 md:p-10 shadow-2xl"
+            className="relative bg-gradient-to-br from-primary/5 via-background to-gold/5 border-2 border-primary/30 rounded-3xl p-8 md:p-10 shadow-2xl"
           >
             <motion.button
               onClick={() => setSelectedPattern(null)}
@@ -274,10 +274,10 @@ export const SustainablePatterns = () => {
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="bg-accent/10 p-6 rounded-2xl border-2 border-accent/20"
+          className="bg-gold/10 p-6 rounded-2xl border-2 border-gold/20"
         >
-          <h3 className="text-accent-foreground font-black text-lg mb-4 flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-accent/20">
+          <h3 className="text-foreground font-black text-lg mb-4 flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-gold/20">
               <Target className="h-5 w-5" />
             </div>
             Triple Bottom Line

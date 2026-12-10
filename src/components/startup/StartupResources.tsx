@@ -395,7 +395,7 @@ const StartupResources = () => {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header */}
-      <Card className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-primary/20">
+      <Card className="bg-gradient-to-br from-primary/10 via-background to-gold/10 border-primary/20">
         <CardContent className="p-8 text-center">
           <div className="flex justify-center mb-4">
             <div className="p-3 rounded-full bg-primary/10">

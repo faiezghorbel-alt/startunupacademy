@@ -36,7 +36,7 @@ export default function StageStepper({ stages, activeStage, stageProgress, stage
                       isActive ? "ring-primary scale-110" : isDone ? "ring-emerald-500/60" : "ring-transparent"
                     } bg-gradient-to-br ${s.gradient} text-white relative`}
                   >
-                    {!unlocked && <Lock className="absolute w-4 h-4 right-0 top-0 bg-background text-foreground rounded-full p-0.5" />}
+                    {!unlocked && <Lock className="absolute w-4 h-4 end-0 top-0 bg-background text-foreground rounded-full p-0.5" />}
                     {isDone ? <CheckCircle2 className="w-6 h-6" /> : <span>{s.emoji}</span>}
                   </div>
                   <div className="space-y-0.5">
@@ -48,7 +48,7 @@ export default function StageStepper({ stages, activeStage, stageProgress, stage
                 {idx < stages.length - 1 && (
                   <div className="h-1 w-6 sm:w-10 rounded-full bg-muted relative -mt-8 mx-1 overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-primary to-emerald-500 transition-all"
+                      className="h-full bg-cta transition-all"
                       style={{ width: `${stageProgress(s.id)}%` }}
                     />
                   </div>
