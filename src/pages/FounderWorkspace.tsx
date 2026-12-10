@@ -9,6 +9,8 @@ import { WORKSPACE_TABS, type WorkspaceTab } from "@/lib/founderWorkspace";
 import WorkspaceBanner from "@/components/founder-workspace/WorkspaceBanner";
 import WorkspaceKpis from "@/components/founder-workspace/WorkspaceKpis";
 import WorkspaceTabs from "@/components/founder-workspace/WorkspaceTabs";
+import Foldable from "@/components/shared/Foldable";
+import SavedRecommendations from "@/components/copilot/SavedRecommendations";
 
 /** Single founder cockpit: status banner, four indicators, then the tools by tab. */
 const FounderWorkspace = () => {
@@ -60,6 +62,11 @@ const FounderWorkspace = () => {
             )}
             <WorkspaceKpis data={data} onOpenTab={openTab} />
             {user && <WorkspaceTabs data={data} tab={tab} onTabChange={setTab} />}
+            {user && (
+              <Foldable id="ai-recommendations" title="Recommandations du Copilote IA enregistrées">
+                <SavedRecommendations />
+              </Foldable>
+            )}
           </>
         )}
       </main>

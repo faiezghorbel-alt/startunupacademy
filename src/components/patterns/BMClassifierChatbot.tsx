@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useCopilotPageTool } from "@/lib/copilotStore";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, Loader2, MessageSquare, Send, User, X } from "lucide-react";
 
@@ -73,6 +74,8 @@ const formatClassificationMessage = (result: ClassificationResult) => {
 
 export const BMClassifierChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
+  // No floating button of its own: the unified copilot lists this assistant.
+  useCopilotPageTool("bm-classifier", "Classifier mon business model", () => setIsOpen(true));
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
@@ -158,22 +161,6 @@ export const BMClassifierChatbot = () => {
 
   return (
     <>
-      <AnimatePresence>
-        {!isOpen && (
-          <motion.button
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"
-          >
-            <MessageSquare className="h-6 w-6" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-
       <AnimatePresence>
         {isOpen && (
           <motion.div

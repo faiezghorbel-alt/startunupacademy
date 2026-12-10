@@ -354,8 +354,21 @@ const SUGGESTIONS = [
 
 // ─── Deliverable Form Component ───
 const DeliverableForm = ({ deliverable, phaseGradient }: { deliverable: typeof PROTOCOL_PHASES[0]["deliverables"][0]; phaseGradient: string }) => {
-  const [formData, setFormData] = useState<Record<string, string>>({});
+  // The draft is kept on this device as it is typed, so the work continues without a connection.
+  const draftKey = `lean-canvas-lab:draft:${deliverable.name}`;
+  const [formData, setFormData] = useState<Record<string, string>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(draftKey) || "{}") || {};
+    } catch {
+      return {};
+    }
+  });
   const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    try {
+      localStorage.setItem(draftKey, JSON.stringify(formData));
+    } catch {}
+  }, [draftKey, formData]);
 
   const handleSave = () => {
     setSaved(true);

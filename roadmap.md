@@ -23,3 +23,15 @@
 - Not done: no cohort-membership data exists; the cohort filter uses funding-program applications, and non-admin incubators or investors only see their own or public records.
 - Not checked: with real saved data (database is empty); checked signed in with sample data, no write performed.
 - Not done: cockpit texts are French only.
+
+## Unified AI copilot, performance and offline
+- Completed: global UnifiedAICopilot (8 modes, 4 chosen from the page, 3 quick prompts, per-project history on the device, "Insérer dans mon projet" saved in Lovable Cloud and listed in the cockpit), legacy floating launchers replaced by entries in the copilot.
+- Completed: lazy routes and lazy search index (entry script 1.79 MB -> 1.0 MB, the 7 large data files out of it), single TunisiaMap, MvpTestsLibrary -> V2, offline indicator, Lean Canvas Lab drafts kept on the device.
+- Not checked: offline caching itself (the service worker only runs on the published site, never in preview); build output inspected only.
+- Not done: copilot texts are French only; conversation history is per device, not synced.
+
+## Tunisian ecosystem enrichment (owner said: yes, next turn)
+- Not started: weighted 100-point Startup Act label / pre-label simulator with verdict, supporting-documents checklist and PDF export.
+- Not started: "Étudiant-Entrepreneur / PFE" onboarding profile, student-startup-lab resource link, tripartite evaluation grid delivering FormationBadge.
+- Not started: funding matching by stage with Tunisian mechanisms; SUARL vs SARL vs SA comparator and RNE / TIA-APII checklist in StartupMontagePage.
+- Source brief: /mnt/user-uploads/projects/5e63dcca-d19d-44bd-89ba-6c9ac65521cc/Agis_comme_un_Expert_de_l_Écosystème_pasted.md

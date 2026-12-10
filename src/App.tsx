@@ -1,76 +1,82 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminAuthPage from "./pages/AdminAuthPage";
-import DesignThinkingPage from "./pages/DesignThinkingPage";
-import LeanCanvasPage from "./pages/LeanCanvasPage";
-import GrowthHackingPage from "./pages/GrowthHackingPage";
-import BusinessModelPage from "./pages/BusinessModelPage";
-import StartupMarketingPage from "./pages/StartupMarketingPage";
-import EcosystemPage from "./pages/EcosystemPage";
-import StartupsPage from "./pages/StartupsPage";
-import OperatingModelPage from "./pages/OperatingModelPage";
-import CChiefPage from "./pages/CChiefPage";
-import FormationsPage from "./pages/FormationsPage";
-import BMComparisonPage from "./pages/BMComparisonPage";
-import CroissancePage from "./pages/CroissancePage";
-import MentalModelsPage from "./pages/MentalModelsPage";
-import EffectuationPage from "./pages/EffectuationPage";
-import PlatformStrategyPage from "./pages/PlatformStrategyPage";
-import StartupMontagePage from "./pages/StartupMontagePage";
-import SearchPage from "./pages/SearchPage";
-// StrategicPolePage replaced by IncubationDashboard
-import CommunityPage from "./pages/CommunityPage";
-import ForumPage from "./pages/ForumPage";
-import NotFound from "./pages/NotFound";
-import AuthPage from "./pages/AuthPage";
 import WelcomeVideoModal from "./components/WelcomeVideoModal";
 import ProtectedFormation from "./components/ProtectedFormation";
-import IncubationDashboard from "./pages/IncubationDashboard";
-import NewIncubationProject from "./pages/NewIncubationProject";
-import IncubationProject from "./pages/IncubationProject";
-import TestDetail from "./pages/TestDetail";
-import KnowledgeBase from "./pages/KnowledgeBase";
 import StrategicAccessGate from "./components/strategic/StrategicAccessGate";
-import ResetPasswordPage from "./pages/ResetPasswordPage";
 
-import DisciplinedEntrepreneurshipPage from "./pages/DisciplinedEntrepreneurshipPage";
-import LeanCanvasLabPage from "./pages/LeanCanvasLabPage";
-import MarketIntelligencePage from "./pages/MarketIntelligencePage";
-import StrategicConsolePage from "./pages/StrategicConsolePage";
-import InvestPage from "./pages/InvestPage";
-import AIBusinessPage from "./pages/AIBusinessPage";
-import MarketplacePage from "./pages/MarketplacePage";
-import StartupDetailPage from "./pages/StartupDetailPage";
-import StartupPrivateSpace from "./pages/StartupPrivateSpace";
-import LegalPage from "./pages/LegalPage";
-import MyConsentPage from "./pages/MyConsentPage";
 import CookieConsentBanner from "./components/legal/CookieConsentBanner";
-import DataRightsCenter from "./pages/DataRightsCenter";
-import OnboardingPage from "./pages/OnboardingPage";
-import MissionControl from "./pages/MissionControl";
-import UserRolesPage from "./pages/UserRolesPage";
-import RoadmapPage from "./pages/RoadmapPage";
-import DealRoomPage from "./pages/DealRoomPage";
-import MentorsPage from "./pages/MentorsPage";
-import MentorProfilePage from "./pages/MentorProfilePage";
-import NotificationsPage from "./pages/NotificationsPage";
-import FundingPage from "./pages/FundingPage";
-import FundingApplicationsPage from "./pages/FundingApplicationsPage";
-import CommunityFeedPage from "./pages/CommunityFeedPage";
-import EventsPage from "./pages/EventsPage";
-import CofounderMatchingPage from "./pages/CofounderMatchingPage";
-import LegalCompliancePage from "./pages/LegalCompliancePage";
 import BottomNav from "./components/BottomNav";
 import LanguageSync from "./components/LanguageSync";
 import InstallPwaPrompt from "./components/InstallPwaPrompt";
-import PartnersDirectoryPage from "./pages/PartnersDirectoryPage";
-import DevenirFormateurPage from "./pages/DevenirFormateurPage";
-import FounderWorkspace from "./pages/FounderWorkspace";
+
+import RouteSkeleton from "./components/RouteSkeleton";
+import UnifiedAICopilot from "./components/copilot/UnifiedAICopilot";
+import OfflineIndicator from "./components/OfflineIndicator";
+
+// Pages load on demand, so their course and data files are only downloaded when the page opens.
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminAuthPage = lazy(() => import("./pages/AdminAuthPage"));
+const DesignThinkingPage = lazy(() => import("./pages/DesignThinkingPage"));
+const LeanCanvasPage = lazy(() => import("./pages/LeanCanvasPage"));
+const GrowthHackingPage = lazy(() => import("./pages/GrowthHackingPage"));
+const BusinessModelPage = lazy(() => import("./pages/BusinessModelPage"));
+const StartupMarketingPage = lazy(() => import("./pages/StartupMarketingPage"));
+const EcosystemPage = lazy(() => import("./pages/EcosystemPage"));
+const StartupsPage = lazy(() => import("./pages/StartupsPage"));
+const OperatingModelPage = lazy(() => import("./pages/OperatingModelPage"));
+const CChiefPage = lazy(() => import("./pages/CChiefPage"));
+const FormationsPage = lazy(() => import("./pages/FormationsPage"));
+const BMComparisonPage = lazy(() => import("./pages/BMComparisonPage"));
+const CroissancePage = lazy(() => import("./pages/CroissancePage"));
+const MentalModelsPage = lazy(() => import("./pages/MentalModelsPage"));
+const EffectuationPage = lazy(() => import("./pages/EffectuationPage"));
+const PlatformStrategyPage = lazy(() => import("./pages/PlatformStrategyPage"));
+const StartupMontagePage = lazy(() => import("./pages/StartupMontagePage"));
+const SearchPage = lazy(() => import("./pages/SearchPage"));
+const CommunityPage = lazy(() => import("./pages/CommunityPage"));
+const ForumPage = lazy(() => import("./pages/ForumPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const AuthPage = lazy(() => import("./pages/AuthPage"));
+const IncubationDashboard = lazy(() => import("./pages/IncubationDashboard"));
+const NewIncubationProject = lazy(() => import("./pages/NewIncubationProject"));
+const IncubationProject = lazy(() => import("./pages/IncubationProject"));
+const TestDetail = lazy(() => import("./pages/TestDetail"));
+const KnowledgeBase = lazy(() => import("./pages/KnowledgeBase"));
+const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
+const DisciplinedEntrepreneurshipPage = lazy(() => import("./pages/DisciplinedEntrepreneurshipPage"));
+const LeanCanvasLabPage = lazy(() => import("./pages/LeanCanvasLabPage"));
+const MarketIntelligencePage = lazy(() => import("./pages/MarketIntelligencePage"));
+const StrategicConsolePage = lazy(() => import("./pages/StrategicConsolePage"));
+const InvestPage = lazy(() => import("./pages/InvestPage"));
+const AIBusinessPage = lazy(() => import("./pages/AIBusinessPage"));
+const MarketplacePage = lazy(() => import("./pages/MarketplacePage"));
+const StartupDetailPage = lazy(() => import("./pages/StartupDetailPage"));
+const StartupPrivateSpace = lazy(() => import("./pages/StartupPrivateSpace"));
+const LegalPage = lazy(() => import("./pages/LegalPage"));
+const MyConsentPage = lazy(() => import("./pages/MyConsentPage"));
+const DataRightsCenter = lazy(() => import("./pages/DataRightsCenter"));
+const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
+const MissionControl = lazy(() => import("./pages/MissionControl"));
+const UserRolesPage = lazy(() => import("./pages/UserRolesPage"));
+const RoadmapPage = lazy(() => import("./pages/RoadmapPage"));
+const DealRoomPage = lazy(() => import("./pages/DealRoomPage"));
+const MentorsPage = lazy(() => import("./pages/MentorsPage"));
+const MentorProfilePage = lazy(() => import("./pages/MentorProfilePage"));
+const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
+const FundingPage = lazy(() => import("./pages/FundingPage"));
+const FundingApplicationsPage = lazy(() => import("./pages/FundingApplicationsPage"));
+const CommunityFeedPage = lazy(() => import("./pages/CommunityFeedPage"));
+const EventsPage = lazy(() => import("./pages/EventsPage"));
+const CofounderMatchingPage = lazy(() => import("./pages/CofounderMatchingPage"));
+const LegalCompliancePage = lazy(() => import("./pages/LegalCompliancePage"));
+const PartnersDirectoryPage = lazy(() => import("./pages/PartnersDirectoryPage"));
+const DevenirFormateurPage = lazy(() => import("./pages/DevenirFormateurPage"));
+const FounderWorkspace = lazy(() => import("./pages/FounderWorkspace"));
 
 const queryClient = new QueryClient();
 
@@ -83,6 +89,7 @@ const App = () => (
         <LanguageSync />
         <WelcomeVideoModal />
         <CookieConsentBanner />
+        <Suspense fallback={<RouteSkeleton />}>
         <Routes>
 
           <Route path="/" element={<Index />} />
@@ -154,7 +161,10 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
 
         </Routes>
+        </Suspense>
         <BottomNav />
+        <UnifiedAICopilot />
+        <OfflineIndicator />
         <InstallPwaPrompt />
       </BrowserRouter>
     </TooltipProvider>

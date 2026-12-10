@@ -93,7 +93,7 @@ export const RegionalEquityDashboard = () => {
           ) : (
             <div className="grid md:grid-cols-3 gap-4">
               <div className="md:col-span-2">
-                <TunisiaMap values={values} label={METRIC_LABEL[metric]} />
+                <TunisiaMap mode="ecosystem" values={values} label={METRIC_LABEL[metric]} />
               </div>
               <div className="space-y-3">
                 <Card className="bg-muted/30">

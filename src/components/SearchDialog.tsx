@@ -5,7 +5,8 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { searchContent, SearchResult } from "@/data/searchIndex";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { SearchResult } from "@/data/searchIndex";
 
 interface SearchDialogProps {
   open: boolean;
@@ -36,10 +37,23 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
   const [results, setResults] = useState<SearchResult[]>([]);
   const navigate = useNavigate();
 
+  const [indexReady, setIndexReady] = useState(false);
+
+  // The search index gathers every course: it is downloaded when the search opens, not with the page.
   useEffect(() => {
-    const r = searchContent(query, activeFilter);
-    setResults(r);
-  }, [query, activeFilter]);
+    if (!open) return;
+    let cancelled = false;
+    import("@/data/searchIndex")
+      .then(({ searchContent }) => {
+        if (cancelled) return;
+        setResults(searchContent(query, activeFilter));
+        setIndexReady(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [open, query, activeFilter]);
 
   useEffect(() => {
     if (!open) {
@@ -111,7 +125,13 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
 
         {/* Results */}
         <ScrollArea className="max-h-[60vh]">
-          {results.length === 0 && query.length > 0 ? (
+          {!indexReady && query.length > 0 ? (
+            <div className="space-y-3 p-4" role="status" aria-label="Chargement de la recherche">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-12 w-full" />
+              ))}
+            </div>
+          ) : results.length === 0 && query.length > 0 ? (
             <div className="py-12 text-center text-muted-foreground">
               <Search className="h-10 w-10 mx-auto mb-3 opacity-30" />
               <p>Aucun résultat pour "{query}"</p>

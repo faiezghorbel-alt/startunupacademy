@@ -15,6 +15,20 @@
       "when": 1796937083995,
       "tag": "0001_scope_selected_votes_reviews_quizzes_legal_threads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796940921185,
+      "tag": "0002_create_project_ai_recommendations",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796940975616,
+      "tag": "0003_tune_project_ai_recommendations_policies",
+      "breakpoints": true
     }
   ]
 }

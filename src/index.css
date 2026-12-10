@@ -344,3 +344,57 @@ html[dir="rtl"] .rtl-flip {
     min-height: 40px;
   }
 }
+
+/* Answers of the AI copilot (markdown) */
+@layer components {
+  .copilot-markdown {
+    @apply break-words text-sm leading-relaxed text-foreground;
+  }
+  .copilot-markdown > * + * {
+    @apply mt-3;
+  }
+  .copilot-markdown h1,
+  .copilot-markdown h2,
+  .copilot-markdown h3,
+  .copilot-markdown h4 {
+    @apply mt-4 font-semibold text-primary;
+  }
+  .copilot-markdown h1,
+  .copilot-markdown h2 {
+    @apply text-base;
+  }
+  .copilot-markdown ul {
+    @apply list-disc space-y-1 ps-5;
+  }
+  .copilot-markdown ol {
+    @apply list-decimal space-y-1 ps-5;
+  }
+  .copilot-markdown a {
+    @apply text-primary underline;
+  }
+  .copilot-markdown blockquote {
+    @apply border-s-2 border-border ps-3 text-muted-foreground;
+  }
+  .copilot-markdown code {
+    @apply rounded bg-muted px-1 py-0.5 text-xs;
+  }
+  .copilot-markdown pre {
+    @apply whitespace-pre-wrap rounded-md bg-muted p-3 text-xs;
+  }
+  .copilot-markdown pre code {
+    @apply bg-transparent p-0;
+  }
+  .copilot-markdown table {
+    @apply block w-full overflow-x-auto text-xs;
+  }
+  .copilot-markdown th,
+  .copilot-markdown td {
+    @apply border border-border px-2 py-1 text-start align-top;
+  }
+  .copilot-markdown th {
+    @apply bg-muted font-semibold;
+  }
+  .copilot-markdown hr {
+    @apply border-border;
+  }
+}

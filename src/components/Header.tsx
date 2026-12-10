@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { openCopilot } from "@/lib/copilotStore";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Moon, Sun, Shield, Search, LogIn, LogOut, UserRound, LayoutDashboard } from "lucide-react";
+import { Menu, X, Moon, Sun, Shield, Search, LogIn, LogOut, UserRound, LayoutDashboard, Sparkles } from "lucide-react";
 import MfaSetup from "@/components/MfaSetup";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SearchDialog from "@/components/SearchDialog";
@@ -201,6 +202,17 @@ const Header = () => {
               aria-label={`${t("nav.search", "Rechercher")} (${isMac ? "⌘K" : "Ctrl K"})`}
             >
               <Search className="h-5 w-5" />
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hidden h-11 w-11 rounded-full md:inline-flex xl:h-9 xl:w-9"
+              onClick={() => openCopilot()}
+              aria-label="Copilote IA"
+              title="Copilote IA"
+            >
+              <Sparkles className="h-4 w-4" />
             </Button>
 
             <div className="hidden items-center gap-1.5 xl:flex">

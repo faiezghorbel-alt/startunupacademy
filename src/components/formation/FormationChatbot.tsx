@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
+import { useCopilotFormation, useCopilotPageTool } from "@/lib/copilotStore";
 import {
   getGeneratedVisualExtension,
   getGeneratedVisualMessage,
@@ -121,6 +122,10 @@ const FormationChatbot = ({ formationName, formationContext }: FormationChatbotP
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const { toast } = useToast();
+
+  // No floating button of its own: the unified copilot lists this assistant and uses the course in Tutor mode.
+  useCopilotFormation(formationName, formationContext);
+  useCopilotPageTool("formation-assistant", `Assistant « ${formationName} » : infographie et carte mentale`, () => setIsOpen(true));
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -286,26 +291,6 @@ const FormationChatbot = ({ formationName, formationContext }: FormationChatbotP
 
   return (
     <>
-      {/* Floating button */}
-      <AnimatePresence>
-        {!isOpen && (
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            className="fixed bottom-6 right-6 z-50"
-          >
-            <Button
-              onClick={() => setIsOpen(true)}
-              size="lg"
-              className="rounded-full w-14 h-14 shadow-xl bg-primary hover:bg-primary/90 p-0"
-            >
-              <MessageCircle className="h-6 w-6" />
-            </Button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Chat panel */}
       <AnimatePresence>
         {isOpen && (

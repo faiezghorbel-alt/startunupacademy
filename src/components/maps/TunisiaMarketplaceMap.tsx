@@ -44,7 +44,7 @@ const stageColors: Record<string, string> = {
   scale: "#8b5cf6",
 };
 
-interface Startup {
+export interface MarketplaceMapStartup {
   id: string;
   name: string;
   slug: string;
@@ -56,8 +56,8 @@ interface Startup {
   program?: string | null;
 }
 
-interface TunisiaMapProps {
-  startups: Startup[];
+export interface MarketplaceMapProps {
+  startups: MarketplaceMapStartup[];
 }
 
 const createCustomIcon = (stage: string) => {
@@ -79,7 +79,7 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 
-const TunisiaMap = ({ startups }: TunisiaMapProps) => {
+const TunisiaMarketplaceMap = ({ startups }: MarketplaceMapProps) => {
   const mapRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
@@ -164,4 +164,4 @@ const TunisiaMap = ({ startups }: TunisiaMapProps) => {
   );
 };
 
-export default TunisiaMap;
+export default TunisiaMarketplaceMap;

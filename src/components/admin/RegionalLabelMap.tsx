@@ -48,7 +48,7 @@ export default function RegionalLabelMap() {
           <p role="alert" className="text-sm text-status-danger">Les données régionales n'ont pas pu être chargées.</p>
         ) : (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <TunisiaMap values={values} details={details} label="Projets" highlight={selected} onSelect={setSelected} height={420} />
+            <TunisiaMap mode="ecosystem" values={values} details={details} label="Projets" highlight={selected} onSelect={setSelected} height={420} />
             <div className="space-y-4">
               <div className="rounded-md border border-border/60 p-4" data-testid="regional-focus" aria-live="polite">
                 {focus ? (

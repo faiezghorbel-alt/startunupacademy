@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { openCopilot, useCopilotState } from "@/lib/copilotStore";
 
 const itemClass = (active: boolean) =>
   cn(
@@ -25,6 +26,7 @@ const ActiveMark = () => <span className="absolute inset-x-6 top-0 h-0.5 rounded
 const BottomNav = () => {
   const { t } = useTranslation();
   const location = useLocation();
+  const copilot = useCopilotState();
 
   const hidden =
     location.pathname.startsWith("/auth") ||
@@ -35,7 +37,6 @@ const BottomNav = () => {
   const items = [
     { to: "/dashboard", icon: LayoutDashboard, label: t("mobileNav.cockpit", "Cockpit") },
     { to: "/pole-strategique", icon: FlaskConical, label: t("mobileNav.mvpTools", "Outils MVP") },
-    { to: "/market-intelligence", icon: Sparkles, label: t("mobileNav.copilot", "Copilote IA") },
   ];
 
   const accountActive =
@@ -62,6 +63,19 @@ const BottomNav = () => {
             </NavLink>
           </li>
         ))}
+        <li>
+          <button
+            type="button"
+            onClick={() => openCopilot()}
+            aria-haspopup="dialog"
+            aria-expanded={copilot.open}
+            className={cn(itemClass(copilot.open), "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}
+          >
+            {copilot.open && <ActiveMark />}
+            <Sparkles className="h-5 w-5" aria-hidden />
+            <span className="max-w-full truncate">{t("mobileNav.copilot", "Copilote IA")}</span>
+          </button>
+        </li>
         <li>
           <DropdownMenu>
             <DropdownMenuTrigger className={cn(itemClass(accountActive), "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>

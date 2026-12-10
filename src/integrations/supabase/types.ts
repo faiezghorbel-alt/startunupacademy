@@ -3664,6 +3664,43 @@ export type Database = {
         }
         Relationships: []
       }
+      project_ai_recommendations: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          mode: string
+          project_id: string
+          project_name: string | null
+          project_source: string
+          prompt: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          mode: string
+          project_id: string
+          project_name?: string | null
+          project_source: string
+          prompt?: string | null
+          user_id?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          mode?: string
+          project_id?: string
+          project_name?: string | null
+          project_source?: string
+          prompt?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       quiz_attempts: {
         Row: {
           answers: NonNullable<Json>

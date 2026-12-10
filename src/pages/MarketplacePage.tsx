@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -26,7 +26,7 @@ import StartupSubmitForm from "@/components/marketplace/StartupSubmitForm";
 import StartupNewsTicker from "@/components/marketplace/StartupNewsTicker";
 import StartupNewsManager from "@/components/marketplace/StartupNewsManager";
 
-const TunisiaMap = lazy(() => import("@/components/marketplace/TunisiaMap"));
+import { TunisiaMap } from "@/components/maps/TunisiaMap";
 
 const stageColors: Record<string, string> = {
   early: "bg-emerald-500/15 text-emerald-600 border-emerald-500/30",
@@ -287,7 +287,7 @@ const MarketplacePage = () => {
                 <div className="space-y-4">
                   <h2 className="text-2xl font-bold">{t("marketplace.map")}</h2>
                   <Suspense fallback={<Skeleton className="h-[500px] rounded-2xl" />}>
-                    <TunisiaMap startups={startups || []} />
+                    <TunisiaMap mode="marketplace" startups={startups || []} />
                   </Suspense>
                 </div>
               </TabsContent>

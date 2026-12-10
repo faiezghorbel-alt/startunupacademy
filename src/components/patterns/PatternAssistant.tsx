@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
+import { useCopilotPageTool, useCopilotPatternSpace } from "@/lib/copilotStore";
 
 interface Message {
   role: "user" | "assistant";
@@ -27,6 +28,10 @@ const PatternAssistant = ({ space, title, color, icon, suggestions }: PatternAss
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  // No floating button of its own: the unified copilot lists this assistant.
+  useCopilotPatternSpace(space);
+  useCopilotPageTool("pattern-assistant", `Assistant ${title}`, () => setIsOpen(true));
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -110,17 +115,6 @@ const PatternAssistant = ({ space, title, color, icon, suggestions }: PatternAss
 
   return (
     <>
-      {/* Floating Button */}
-      <motion.button
-        onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 ${color} text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-shadow`}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        style={{ display: isOpen ? "none" : "flex" }}
-      >
-        {icon}
-      </motion.button>
-
       {/* Chat Panel */}
       <AnimatePresence>
         {isOpen && (
