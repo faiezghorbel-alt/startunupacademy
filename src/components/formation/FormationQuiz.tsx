@@ -128,13 +128,9 @@ const FormationQuiz = ({ formationId, formationTitle, formationDomain, formation
       setValidationResult({ ...typedResult, results: filteredResults, score: correctCount, total: selectedQuestions.length, percentage: score });
 
       if (user) {
-        const { data: quiz } = await supabase
-          .from("formation_quizzes" as any)
-          .select("id")
-          .eq("formation_id", formationId)
-          .order("generated_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
+        // Stored quizzes hold the answers and are admin-only; fetch just the id.
+        const { data: quizId } = await supabase.rpc("get_latest_quiz_id", { p_formation_id: formationId });
+        const quiz = quizId ? { id: quizId } : null;
 
         if (quiz) {
           await supabase.from("quiz_attempts" as any).insert({

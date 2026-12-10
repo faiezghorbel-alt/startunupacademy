@@ -1,6 +1,6 @@
 # Selected security fixes
 
-- Completed: applied five compatible read-access fixes for personal likes, RSVPs, and startup-linked comments, KPIs, and pitch decks; the rescan no longer reports them.
-- Completed: all five live anonymous-access regression checks passed. Cross-user checks await signed-in accounts and representative records; the inspected affected record sets were empty.
-- Await approval before restricting the other nine selected findings: shared forum threads/posts/chat, marketplace forum posts/replies, community comments, mentor reviews, comment votes, and legal compliance records.
+- Completed: first batch (personal likes, RSVPs, startup-linked comments, KPIs, pitch decks).
+- Completed: second batch — startup votes, comment votes, mentor reviews, stored quizzes, legal compliance records and forum threads are scoped; anonymous-access checks pass. Signed-in cross-user checks await test accounts and representative records (all affected tables are empty).
+- Await owner's decision on six selected findings whose data is the shared content itself: forum posts, forum chat, community posts, community comments, marketplace forum posts and replies.
 - Leave every unselected finding unchanged.

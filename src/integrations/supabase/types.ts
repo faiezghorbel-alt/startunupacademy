@@ -4340,6 +4340,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      get_comment_vote_counts: {
+        Args: { _comment_ids: string[] }
+        Returns: {
+          comment_id: string
+          helpful: number
+          not_helpful: number
+        }[]
+      }
+      get_latest_quiz_id: { Args: { p_formation_id: string }; Returns: string }
       get_quiz_questions_safe: {
         Args: { p_formation_id: string }
         Returns: Json
@@ -4366,6 +4375,21 @@ export type Database = {
           trainer_name: string
           updated_at: string
           user_id: string
+        }[]
+      }
+      get_startup_legal_status: {
+        Args: { _user_id: string }
+        Returns: {
+          bank_account_pro: boolean
+          cnss_declared: boolean
+          legal_form: string
+          patente_obtained: boolean
+          rne_date: string
+          rne_number: string
+          rne_registered: boolean
+          startup_act_labeled: boolean
+          startup_act_verified: boolean
+          tribunal_greffe: string
         }[]
       }
       get_users_with_roles: {

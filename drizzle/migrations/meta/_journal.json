@@ -8,6 +8,13 @@
       "when": 1796933323447,
       "tag": "0000_scope_selected_personal_and_startup_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796937083995,
+      "tag": "0001_scope_selected_votes_reviews_quizzes_legal_threads",
+      "breakpoints": true
     }
   ]
 }

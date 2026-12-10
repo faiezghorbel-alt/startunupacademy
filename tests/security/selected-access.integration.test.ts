@@ -37,4 +37,42 @@ describe("selected Cloud read protections", () => {
       "select=id,marketplace_startups!inner(is_approved)&marketplace_startups.is_approved=eq.false",
     )).toEqual([]);
   });
+
+  it("does not expose startup votes to anonymous visitors", async () => {
+    expect(await anonymousRead("marketplace_votes")).toEqual([]);
+  });
+
+  it("does not expose comment votes to anonymous visitors", async () => {
+    expect(await anonymousRead("marketplace_comment_votes")).toEqual([]);
+  });
+
+  it("does not expose mentor reviews to anonymous visitors", async () => {
+    expect(await anonymousRead("mentor_reviews")).toEqual([]);
+  });
+
+  it("does not expose stored quizzes and their answers to anonymous visitors", async () => {
+    expect(await anonymousRead("formation_quizzes")).toEqual([]);
+  });
+
+  it("does not expose legal compliance records to anonymous visitors", async () => {
+    expect(await anonymousRead("startup_legal_compliance")).toEqual([]);
+  });
+
+  it("does not expose forum threads to anonymous visitors", async () => {
+    expect(await anonymousRead("forum_threads")).toEqual([]);
+  });
+
+  it.each([
+    ["get_safe_forum_threads", {}],
+    ["get_latest_quiz_id", { p_formation_id: "00000000-0000-0000-0000-000000000000" }],
+    ["get_startup_legal_status", { _user_id: "00000000-0000-0000-0000-000000000000" }],
+    ["get_comment_vote_counts", { _comment_ids: [] }],
+  ])("refuses anonymous calls to %s", async (fn, body) => {
+    const response = await fetch(`${baseUrl}/rest/v1/rpc/${fn}`, {
+      method: "POST",
+      headers: { apikey: publicKey, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    expect([401, 403, 404]).toContain(response.status);
+  });
 });

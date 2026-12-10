@@ -59,12 +59,12 @@ const StartupDetailPage = () => {
   useEffect(() => {
     if (!comments?.length) return;
     const ids = comments.map(c => c.id);
-    supabase.from("marketplace_comment_votes").select("comment_id, is_helpful").in("comment_id", ids).then(({ data }) => {
+    // Totals come from a counts-only function: individual votes are private to their author.
+    supabase.rpc("get_comment_vote_counts", { _comment_ids: ids }).then(({ data }) => {
       if (!data) return;
       const map: Record<string, { helpful: number; not_helpful: number }> = {};
-      data.forEach((v: any) => {
-        if (!map[v.comment_id]) map[v.comment_id] = { helpful: 0, not_helpful: 0 };
-        v.is_helpful ? map[v.comment_id].helpful++ : map[v.comment_id].not_helpful++;
+      data.forEach((v) => {
+        map[v.comment_id] = { helpful: Number(v.helpful), not_helpful: Number(v.not_helpful) };
       });
       setCommentVotes(map);
     });

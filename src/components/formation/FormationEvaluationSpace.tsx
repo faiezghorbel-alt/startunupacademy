@@ -40,12 +40,11 @@ const FormationEvaluationSpace = () => {
   }, [selectedFormation, user]);
 
   const loadFormations = async () => {
-    const { data } = await supabase
-      .from("forum_threads")
-      .select("id, title, category, content, scheduled_date, trainer_name")
-      .eq("category", "formation")
-      .not("scheduled_date", "is", null)
-      .order("scheduled_date", { ascending: true });
+    // Shared thread list comes from the function that hides trainer emails.
+    const { data: allThreads } = await supabase.rpc("get_safe_forum_threads");
+    const data = allThreads
+      ?.filter(t => t.category === "formation" && t.scheduled_date)
+      .sort((a, b) => a.scheduled_date.localeCompare(b.scheduled_date));
     if (data) {
       setFormations(data.map(t => ({
         id: t.id,

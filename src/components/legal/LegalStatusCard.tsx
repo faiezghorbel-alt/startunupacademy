@@ -49,15 +49,10 @@ const LegalStatusCard = ({ userId, variant = "full" }: Props) => {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
-        .from("startup_legal_compliance" as any)
-        .select(
-          "legal_form,rne_number,rne_date,tribunal_greffe,rne_registered,patente_obtained,bank_account_pro,startup_act_labeled,cnss_declared,startup_act_verified"
-        )
-        .eq("user_id", userId)
-        .maybeSingle();
+      // Narrow function: returns only the fields shown on this card.
+      const { data } = await supabase.rpc("get_startup_legal_status", { _user_id: userId });
       if (!cancelled) {
-        setRow(((data as unknown) as Row) || null);
+        setRow(((data?.[0] as unknown) as Row) || null);
         setLoading(false);
       }
     })();
