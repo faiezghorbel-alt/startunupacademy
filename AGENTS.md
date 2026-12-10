@@ -1,5 +1,11 @@
 # Project implementation rules
 
-- Apply Cloud schema and policy changes through the migration tool; keep its generated migration journal unchanged.
+- Never delete or alter existing Cloud tables, Drizzle migrations, Edge Functions, or RLS policies; preserve the backend and its migration history.
 - Keep live Cloud access tests under tests/security with the Node-only vitest.security.config.ts; src/test stays isolated from live services.
 - Preserve shared-feature visibility unless the owner approves a restrictive security change; address only findings selected for the request.
+- Keep a <Navigate /> redirect for every legacy route that is redesigned, so existing links remain usable.
+- Connect operational tools to the active project through useProjectContext and display <ProjectContextBadge />, so actions retain their project context.
+- Follow the 60/30/10 design balance: neutral surfaces (light #F8FAFC, dark #0B1120; cards #FFFFFF/#111827 with subtle 1px borders), institutional midnight blue/deep indigo structure, and coral/Tunisian terracotta exclusively for primary CTAs and active states; implement colors with semantic tokens.
+- Use pole colors only for badges and accent lines: indigo for Academy, emerald for Green Business and validated states, amber/gold for Startup Act and legal, cyan/violet for AI and Market Intelligence; keep the main visual hierarchy consistent.
+- Use logical Tailwind direction utilities (ms/me/ps/pe/start/end), never ml/mr/left/right, and verify Arabic dir="rtl" through LanguageSync.tsx, so layouts support RTL.
+- Use only src/assets/logo_startunup_new.png for the logo; never import logo_startunup.png, so branding remains consistent.
