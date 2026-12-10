@@ -72,7 +72,7 @@ import LanguageSync from "./components/LanguageSync";
 import InstallPwaPrompt from "./components/InstallPwaPrompt";
 import PartnersDirectoryPage from "./pages/PartnersDirectoryPage";
 import DevenirFormateurPage from "./pages/DevenirFormateurPage";
-import ProjectContextHubPage from "./pages/ProjectContextHubPage";
+import FounderWorkspace from "./pages/FounderWorkspace";
 
 const queryClient = new QueryClient();
 
@@ -114,7 +114,10 @@ const App = () => (
           <Route path="/pole-strategique/:id" element={<StrategicAccessGate><IncubationProject /></StrategicAccessGate>} />
           <Route path="/pole-strategique/:projectId/test/:testId" element={<StrategicAccessGate><TestDetail /></StrategicAccessGate>} />
           <Route path="/strategic-console/:projectId" element={<StrategicAccessGate><StrategicConsolePage /></StrategicAccessGate>} />
-          <Route path="/mvp-validator" element={<Navigate to="/pole-strategique" replace />} />
+          <Route path="/dashboard" element={<FounderWorkspace />} />
+          <Route path="/incubation-dashboard" element={<FounderWorkspace />} />
+          <Route path="/mvp-validator" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/project-context-hub" element={<Navigate to="/dashboard" replace />} />
           <Route path="/communaute" element={<CommunityPage />} />
           <Route path="/communaute/invest" element={<InvestPage />} />
           <Route path="/communaute/forum" element={<ForumPage />} />
@@ -132,7 +135,7 @@ const App = () => (
           <Route path="/profil/donnees" element={<DataRightsCenter />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/mission-control" element={<MissionControl />} />
-          <Route path="/contexte-projet" element={<ProjectContextHubPage />} />
+          <Route path="/contexte-projet" element={<Navigate to="/dashboard" replace />} />
           <Route path="/roadmap" element={<RoadmapPage />} />
           <Route path="/deal-room" element={<DealRoomPage />} />
           <Route path="/mentors" element={<MentorsPage />} />

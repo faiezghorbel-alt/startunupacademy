@@ -11,4 +11,9 @@
 
 ## Navigation redesign
 - Completed: 5-entry header, stage mega-menu, stage bar with recommended tools, search trigger, 4-action mobile bar.
-- Not checked: signed-in view (project badge, account menu) — needs a signed-in session with a project.
+- Completed: signed-in header checked at 1280 px (account menu reachable; 2FA button is icon-only below 1536 px).
+
+## Founder cockpit (FounderWorkspace)
+- Completed: /dashboard and /incubation-dashboard, redirects from /mvp-validator, /project-context-hub and /contexte-projet, 3 levels, shared active project.
+- Not done: cockpit texts are French only (no en/ar translations yet).
+- Not checked: tools with real saved project data (owner account has no project yet); checked with sample projects.

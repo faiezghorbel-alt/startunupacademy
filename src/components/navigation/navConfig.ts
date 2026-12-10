@@ -104,9 +104,10 @@ export const COMMUNITY_NAV: NavItem[] = [
 ];
 
 export const ACCOUNT_NAV: NavItem[] = [
-  { to: "/mission-control", title: "Cockpit" },
+  { to: "/dashboard", title: "Cockpit projet" },
+  { to: "/mission-control", title: "Mission Control" },
   { to: "/roadmap", title: "Mon parcours" },
-  { to: "/contexte-projet", title: "Contexte projet" },
+  { to: "/pole-strategique", title: "Tous mes projets" },
   { to: "/notifications", title: "Notifications" },
   { to: "/onboarding", title: "Mon profil" },
   { to: "/profil/donnees", title: "Mes données (RGPD)" },
@@ -116,7 +117,8 @@ export const ACCOUNT_NAV: NavItem[] = [
   { to: "/coach-dashboard", title: "Espace coach" },
 ];
 
-export const COCKPIT_PATH = "/mission-control";
+/** Single founder cockpit (FounderWorkspace). */
+export const COCKPIT_PATH = "/dashboard";
 
 /** Founder stage (6 capital stages) → journey stage (1 → 4) whose tools are recommended. */
 export function journeyStageForFounder(stage?: string | null): 1 | 2 | 3 | 4 | null {

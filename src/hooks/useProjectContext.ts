@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   productStageToCapitalStage,
@@ -38,17 +38,35 @@ function normalizeIncubationStage(s?: string | null): string | null {
   return s;
 }
 
+// The active project is shared by every component using this hook, so a switch
+// made anywhere (badge, cockpit selector) updates all of them at once.
+const ACTIVE_KEY = "activeProjectId";
+const activeListeners = new Set<() => void>();
+let sharedActiveId: string | null =
+  typeof window !== "undefined" ? localStorage.getItem(ACTIVE_KEY) : null;
+
+function subscribeActive(cb: () => void) {
+  activeListeners.add(cb);
+  return () => {
+    activeListeners.delete(cb);
+  };
+}
+
+function setSharedActiveId(id: string) {
+  sharedActiveId = id;
+  try {
+    localStorage.setItem(ACTIVE_KEY, id);
+  } catch {}
+  activeListeners.forEach((l) => l());
+}
+
 let cached: ProjectContext[] | null = null;
 let cachedUser: string | null = null;
 
 export function useProjectContext(): State {
   const [loading, setLoading] = useState(true);
   const [projects, setProjects] = useState<ProjectContext[]>([]);
-  const [activeId, setActiveIdState] = useState<string | null>(
-    typeof window !== "undefined"
-      ? localStorage.getItem("activeProjectId")
-      : null
-  );
+  const activeId = useSyncExternalStore(subscribeActive, () => sharedActiveId, () => null);
 
   async function load() {
     setLoading(true);
@@ -141,12 +159,7 @@ export function useProjectContext(): State {
   const active =
     projects.find((p) => p.projectId === activeId) || projects[0] || null;
 
-  function setActiveId(id: string) {
-    setActiveIdState(id);
-    try {
-      localStorage.setItem("activeProjectId", id);
-    } catch {}
-  }
+  const setActiveId = setSharedActiveId;
 
   return {
     loading,

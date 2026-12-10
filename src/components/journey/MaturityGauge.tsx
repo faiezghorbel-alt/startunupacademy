@@ -3,9 +3,12 @@ import { motion } from "framer-motion";
 interface Props {
   score: number;
   label?: string;
+  /** Diameter in px; below 140 the gauge switches to a compact layout. */
+  size?: number;
 }
 
-export default function MaturityGauge({ score, label = "Score de Maturité" }: Props) {
+export default function MaturityGauge({ score, label = "Score de Maturité", size = 176 }: Props) {
+  const compact = size < 140;
   const safe = Math.max(0, Math.min(100, Math.round(score)));
   const radius = 70;
   const stroke = 14;
@@ -15,8 +18,8 @@ export default function MaturityGauge({ score, label = "Score de Maturité" }: P
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative w-44 h-44">
-        <svg width={176} height={176} viewBox="0 0 176 176" className="-rotate-90">
+      <div className="relative" style={{ width: size, height: size }}>
+        <svg width={size} height={size} viewBox="0 0 176 176" className="-rotate-90" aria-hidden="true">
           <circle cx={88} cy={88} r={radius} stroke="hsl(var(--muted))" strokeWidth={stroke} fill="none" />
           <motion.circle
             cx={88}
@@ -33,11 +36,11 @@ export default function MaturityGauge({ score, label = "Score de Maturité" }: P
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className="text-4xl font-bold" style={{ color }}>{safe}<span className="text-xl">%</span></div>
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Maturité</div>
+          <div className={`${compact ? "text-2xl" : "text-4xl"} font-bold`} style={{ color }}>{safe}<span className={compact ? "text-sm" : "text-xl"}>%</span></div>
+          {!compact && <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Maturité</div>}
         </div>
       </div>
-      <div className="text-sm font-medium text-center">{label}</div>
+      {label && <div className="text-sm font-medium text-center">{label}</div>}
     </div>
   );
 }

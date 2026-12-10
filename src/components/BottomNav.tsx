@@ -33,7 +33,7 @@ const BottomNav = () => {
   if (hidden) return null;
 
   const items = [
-    { to: "/mission-control", icon: LayoutDashboard, label: t("mobileNav.cockpit", "Cockpit") },
+    { to: "/dashboard", icon: LayoutDashboard, label: t("mobileNav.cockpit", "Cockpit") },
     { to: "/pole-strategique", icon: FlaskConical, label: t("mobileNav.mvpTools", "Outils MVP") },
     { to: "/market-intelligence", icon: Sparkles, label: t("mobileNav.copilot", "Copilote IA") },
   ];

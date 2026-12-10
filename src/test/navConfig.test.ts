@@ -29,7 +29,7 @@ describe("main navigation", () => {
     for (const path of linked) expect(routes, path).toContain(path);
 
     // Pages reached another way: home, sign-in flows, admin, legal footer links, legacy redirects and aliases.
-    const elsewhere = ["/", "*", "/auth", "/reset-password", "/admin", "/admin/auth", "/mvp-validator", "/lean-canvas-lab", "/partenaires", "/pole-strategique/new"];
+    const elsewhere = ["/", "*", "/auth", "/reset-password", "/admin", "/admin/auth", "/mvp-validator", "/project-context-hub", "/contexte-projet", "/incubation-dashboard", "/lean-canvas-lab", "/partenaires", "/pole-strategique/new"];
     const orphaned = routes.filter((r) => !r.includes(":") && !linked.has(r) && !elsewhere.includes(r));
     expect(orphaned).toEqual([]);
   });

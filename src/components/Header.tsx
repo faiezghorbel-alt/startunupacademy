@@ -220,7 +220,10 @@ const Header = () => {
             <div className="hidden items-center gap-1.5 xl:flex">
               {user ? (
                 <>
-                  <MfaSetup />
+                  {/* Below 2xl the 2FA button shows its icon only, so the account menu stays on screen. */}
+                  <div className="contents max-2xl:[&>button]:h-9 max-2xl:[&>button]:w-9 max-2xl:[&>button]:gap-0 max-2xl:[&>button]:rounded-full max-2xl:[&>button]:p-0 max-2xl:[&>button]:text-[0px]">
+                    <MfaSetup />
+                  </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" aria-label={t("nav.account", "Mon compte")}>
