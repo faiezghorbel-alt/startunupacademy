@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Moon, Sun, Shield, Search, LogIn, LogOut, UserRound, LayoutDashboard } from "lucide-react";
 import MfaSetup from "@/components/MfaSetup";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, BookOpen, Users, Building2, Moon, Sun, Rocket, Shield, Search, Zap, MessageSquare, LogIn, Brain } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import SearchDialog from "@/components/SearchDialog";
+import NotificationBell from "@/components/NotificationBell";
+import StageContextBar from "@/components/navigation/StageContextBar";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -14,356 +16,353 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import logoStartunup from "@/assets/logo_startunup_new.png";
 import { useAuth } from "@/hooks/useAuth";
-import NotificationBell from "@/components/NotificationBell";
+import { useFounderStage } from "@/hooks/useFounderStage";
+import {
+  ACADEMY_NAV,
+  ACCOUNT_NAV,
+  COCKPIT_PATH,
+  COMMUNITY_NAV,
+  ECOSYSTEM_NAV,
+  JOURNEY_NAV,
+  journeyStageForFounder,
+  type NavItem,
+  type PoleKey,
+} from "@/components/navigation/navConfig";
+
+const POLE_LINE: Record<PoleKey, string> = {
+  academy: "pole-line-academy",
+  ai: "pole-line-ai",
+  legal: "pole-line-legal",
+  green: "pole-line-green",
+};
+
+const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 const Header = () => {
   const { t } = useTranslation();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return document.documentElement.classList.contains('dark');
-    }
-    return false;
-  });
+  const [isDark, setIsDark] = useState(() =>
+    typeof window !== "undefined" ? document.documentElement.classList.contains("dark") : false
+  );
   const location = useLocation();
   const { isAdmin, user, signOut } = useAuth();
-
-  const formationItems = [
-    { title: "Platform Strategy", description: t("formationsPage.platformStrategyDesc"), href: "/formation/platform-strategy", icon: "🌐", color: "from-blue-500/20 to-indigo-600/10", isNew: true },
-    { title: "Mental Models", description: "Super Thinking: modèles mentaux", href: "/formation/mental-models", icon: "🧠", color: "from-purple-500/20 to-indigo-600/10" },
-    { title: t("formationsPage.coursesCount") + " & " + t("mvp.metrics"), description: "86 métriques, KPIs, Heatmap", href: "/formation/croissance", icon: "📈", color: "from-teal-500/20 to-teal-600/10" },
-    { title: t("formationsPage.bmcVsLean"), description: t("formationsPage.bmcVsLeanDesc"), href: "/formation/bm-comparison", icon: "⚖️", color: "from-rose-500/20 to-rose-600/10" },
-    { title: "Design Thinking", description: t("formations.designThinkingDesc"), href: "/formation/design-thinking", icon: "🎨", color: "from-purple-500/20 to-purple-600/10" },
-    { title: "Lean Canvas", description: t("formations.leanCanvasDesc"), href: "/formation/lean-canvas", icon: "📋", color: "from-emerald-500/20 to-emerald-600/10" },
-    { title: "Growth Hacking", description: t("formations.growthHackingDesc"), href: "/formation/growth-hacking", icon: "🚀", color: "from-orange-500/20 to-orange-600/10" },
-    { title: t("formationsPage.businessModel"), description: t("formationsPage.businessModelDesc"), href: "/formation/business-model", icon: "💼", color: "from-blue-500/20 to-blue-600/10" },
-    { title: t("formationsPage.marketingStartups"), description: t("formationsPage.marketingStartupsDesc"), href: "/formation/startup-marketing", icon: "📣", color: "from-pink-500/20 to-pink-600/10" },
-    { title: t("formationsPage.operatingModel"), description: t("formationsPage.operatingModelDesc"), href: "/formation/operating-model", icon: "⚙️", color: "from-indigo-500/20 to-indigo-600/10" },
-    { title: t("formationsPage.cChief"), description: t("formationsPage.cChiefDesc"), href: "/c-chief", icon: "👔", color: "from-amber-500/20 to-amber-600/10" },
-    { title: t("formationsPage.aiBusiness"), description: t("formationsPage.aiBusinessDesc"), href: "/formation/ai-business", icon: "🤖", color: "from-violet-500/20 to-fuchsia-600/10", isNew: true },
-  ];
+  const { stage, setStage } = useFounderStage();
+  const recommendedStage = journeyStageForFounder(stage);
 
   const toggleDarkMode = () => {
-    const newIsDark = !isDark;
-    setIsDark(newIsDark);
-    if (newIsDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
   };
+
+  const simpleGroups: { key: string; label: string; items: NavItem[] }[] = [
+    { key: "academy", label: t("nav.academy", "Académie"), items: ACADEMY_NAV },
+    { key: "ecosystem", label: t("nav.ecosystemTn", "Écosystème Tunisie"), items: ECOSYSTEM_NAV },
+    { key: "community", label: t("nav.community", "Communauté"), items: COMMUNITY_NAV },
+  ];
+
+  const isCurrent = (to: string) => location.pathname === to;
+  const closeMobile = () => setMobileMenuOpen(false);
+
+  const menuLink = (item: NavItem) => (
+    <li key={item.to + item.title}>
+      <NavigationMenuLink asChild>
+        <Link
+          to={item.to}
+          aria-current={isCurrent(item.to) ? "page" : undefined}
+          className={cn(
+            "block rounded-md px-3 py-2 transition-colors hover:bg-accent focus:bg-accent focus:outline-none",
+            isCurrent(item.to) && "bg-accent"
+          )}
+        >
+          <div className="text-sm font-medium text-foreground">{item.title}</div>
+          {item.desc && <p className="text-xs text-muted-foreground">{item.desc}</p>}
+        </Link>
+      </NavigationMenuLink>
+    </li>
+  );
+
+  const mobileLink = (item: NavItem) => (
+    <li key={item.to + item.title}>
+      <Link
+        to={item.to}
+        onClick={closeMobile}
+        aria-current={isCurrent(item.to) ? "page" : undefined}
+        className={cn(
+          "flex min-h-11 items-center rounded-md px-3 text-sm text-foreground hover:bg-accent",
+          isCurrent(item.to) && "bg-accent font-medium"
+        )}
+      >
+        {item.title}
+      </Link>
+    </li>
+  );
+
+  const stageHeading = (id: number, title: string) => (
+    <span className="flex flex-wrap items-center gap-2">
+      <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+        {t("nav.stageLabel", "Stade")} {id}
+      </span>
+      {recommendedStage === id && (
+        <Badge className="border-transparent bg-cta px-2 py-0 text-[10px] text-cta-foreground hover:bg-cta">
+          {t("nav.recommended", "Recommandé")}
+        </Badge>
+      )}
+      <span className="basis-full text-sm font-semibold text-primary">{title}</span>
+    </span>
+  );
 
   return (
     <>
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center justify-between gap-6">
-        {/* Logo */}
-        <Link to="/" className="flex items-center group">
-          <motion.img 
-            src={logoStartunup} 
-            alt="StarTunUp Academy" 
-            className="h-10 md:h-12 w-auto"
-            initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            whileHover={{ scale: 1.05, rotate: 2 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          />
-        </Link>
+      <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
+        <div className="container flex h-16 items-center justify-between gap-2">
+          <Link to="/" className="flex shrink-0 items-center" aria-label="StarTunUp Academy">
+            <img src={logoStartunup} alt="StarTunUp Academy" className="h-10 w-auto" />
+          </Link>
 
-        {/* Desktop Navigation - Megamenu compact 4 groupes */}
-        <NavigationMenu className="hidden lg:flex flex-1 justify-center">
-          <NavigationMenuList className="gap-1">
-            {/* Apprendre */}
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                <BookOpen className="h-4 w-4 me-1.5" /> Apprendre
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[600px] gap-2 p-4 md:grid-cols-2">
-                  {formationItems.map(item => (
-                    <li key={item.href}>
-                      <NavigationMenuLink asChild>
-                        <Link to={item.href} className={cn("flex items-center gap-3 rounded-xl p-3 transition", `bg-gradient-to-br ${item.color}`, "hover:scale-[1.02]")}>
-                          <span className="text-2xl">{item.icon}</span>
-                          <div className="min-w-0">
-                            <div className="text-sm font-semibold truncate">{item.title}</div>
-                            <p className="text-xs text-muted-foreground line-clamp-1">{item.description}</p>
-                          </div>
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            {/* Construire */}
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                <Rocket className="h-4 w-4 me-1.5" /> Construire
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <div className="w-[460px] p-4 space-y-4">
-                  <ul className="grid gap-2">
-                    {[
-                      { to: "/pole-strategique", icon: "🎯", title: "Pôle Stratégique", desc: "Validation MVP, incubation 7 étapes" },
-                    ].map(it => (
-                      <li key={it.to}>
-                        <NavigationMenuLink asChild>
-                          <Link to={it.to} className="flex items-center gap-3 rounded-xl p-3 hover:bg-muted transition">
-                            <span className="text-2xl">{it.icon}</span>
-                            <div><div className="text-sm font-semibold">{it.title}</div><p className="text-xs text-muted-foreground">{it.desc}</p></div>
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                  </ul>
-                  <div>
-                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider px-3 mb-2">📈 Market</p>
-                    <ul className="grid gap-2">
-                      {[
-                        { to: "/market-intelligence", icon: "📊", title: "Market Intelligence", desc: "Analyse marché Tunisie" },
-                        { to: "/marketplace", icon: "🛍️", title: "Marketplace", desc: "Startups du programme" },
-                        { to: "/deal-room", icon: "🔐", title: "Deal Room", desc: "Documents sécurisés, INPDP" },
-                        { to: "/financement", icon: "💰", title: "Financement", desc: "Smart Capital, Flat6Labs, VC TN" },
-                        { to: "/candidatures", icon: "📥", title: "Mes Candidatures", desc: "Kanban pipeline" },
-                      ].map(it => (
-                        <li key={it.to}>
-                          <NavigationMenuLink asChild>
-                            <Link to={it.to} className="flex items-center gap-3 rounded-xl p-3 hover:bg-muted transition">
-                              <span className="text-2xl">{it.icon}</span>
-                              <div><div className="text-sm font-semibold">{it.title}</div><p className="text-xs text-muted-foreground">{it.desc}</p></div>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            {/* Communauté */}
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                <Users className="h-4 w-4 me-1.5" /> Communauté
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[420px] gap-2 p-4">
-                  {[
-                    { to: "/communaute/devenir-formateur", icon: "🎓", title: "Devenir Formateur STARTUNUP", desc: "Animez une formation (15+) → accès Pôle Stratégique" },
-                    { to: "/mentors", icon: "🎓", title: "Mentor", desc: "Annuaire mentors, booking & dashboard" },
-                    { to: "/communaute/lean-canvas-lab", icon: "📋", title: "Lean Canvas Lab", desc: "Atelier interactif" },
-                    { to: "/feed", icon: "✨", title: "Feed", desc: "Wins, questions, ressources" },
-                    { to: "/evenements", icon: "📅", title: "Événements", desc: "Pitch days, meetups" },
-                    { to: "/cofounders", icon: "🤝", title: "Co-founders", desc: "Matching binôme" },
-                    { to: "/ecosysteme", icon: "🌐", title: "Écosystème TN", desc: "Acteurs Tunisie" },
-                    { to: "/annuaire", icon: "🤝", title: "Annuaire Partenaires", desc: "Accélérateurs, VC, institutions" },
-                  ].map(it => (
-                    <li key={it.to}>
-                      <NavigationMenuLink asChild>
-                        <Link to={it.to} className="flex items-center gap-3 rounded-xl p-3 hover:bg-muted transition">
-                          <span className="text-2xl">{it.icon}</span>
-                          <div><div className="text-sm font-semibold">{it.title}</div><p className="text-xs text-muted-foreground">{it.desc}</p></div>
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            {/* Mon Compte */}
-            {user && (
+          {/* Desktop: 5 main entries */}
+          <NavigationMenu className="hidden flex-1 justify-center xl:flex">
+            <NavigationMenuList className="gap-0.5">
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="h-10 px-3 rounded-full text-sm">
-                  <Brain className="h-4 w-4 me-1.5" /> Mon Compte
+                <NavigationMenuLink asChild>
+                  <Link
+                    to={COCKPIT_PATH}
+                    aria-current={isCurrent(COCKPIT_PATH) ? "page" : undefined}
+                    className={cn(navigationMenuTriggerStyle(), "gap-1.5 px-3 text-primary")}
+                  >
+                    <LayoutDashboard className="h-4 w-4" aria-hidden />
+                    {t("nav.myProject", "Mon Projet")}
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className="px-3 text-primary">
+                  {t("nav.journeyTools", "Parcours & Outils")}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[340px] gap-2 p-4">
-                    {[
-                      { to: "/mission-control", icon: "🚀", title: "Mission Control", desc: "Dashboard startup, health score" },
-                      { to: "/roadmap", icon: "🗺️", title: "Mon Parcours", desc: "Roadmap gamifié 5 phases" },
-                      { to: "/profil/donnees", icon: "🛡️", title: "Mes Données (RGPD)" },
-                      { to: "/profil/consentement", icon: "✅", title: "Mon Consentement" },
-                      { to: "/onboarding", icon: "🧭", title: "Mon Profil" },
-                    ].map(it => (
-                      <li key={it.to}>
-                        <NavigationMenuLink asChild>
-                          <Link to={it.to} className="flex items-center gap-3 rounded-xl p-3 hover:bg-muted transition">
-                            <span className="text-xl">{it.icon}</span>
-                            <div>
-                              <div className="text-sm font-semibold">{it.title}</div>
-                              {it.desc && <p className="text-xs text-muted-foreground">{it.desc}</p>}
-                            </div>
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
+                  <div className="grid w-[560px] grid-cols-2 gap-4 p-5 xl:w-[920px] xl:grid-cols-4">
+                    {JOURNEY_NAV.map((s) => (
+                      <section key={s.id} aria-label={s.title}>
+                        <div className={cn("mb-2 ps-3", POLE_LINE[s.pole])}>
+                          {stageHeading(s.id, t(s.titleKey, s.title))}
+                        </div>
+                        <ul className="space-y-0.5">{s.items.map(menuLink)}</ul>
+                      </section>
                     ))}
-                  </ul>
+                  </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
-            )}
 
-          </NavigationMenuList>
-        </NavigationMenu>
+              {simpleGroups.map((g) => (
+                <NavigationMenuItem key={g.key}>
+                  <NavigationMenuTrigger className="px-3 text-primary">{g.label}</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[460px] grid-cols-2 gap-1 p-4">{g.items.map(menuLink)}</ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
 
-
-        {/* Right Actions */}
-        <div className="hidden lg:flex items-center gap-1.5 shrink-0">
-          <Button variant="ghost" size="icon" className="rounded-full h-9 w-9" onClick={() => setSearchOpen(true)} title="Recherche (⌘K)">
-            <Search className="h-4 w-4" />
-          </Button>
-          <NotificationBell />
-          <LanguageSwitcher />
-          <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="rounded-full h-9 w-9">
-            {isDark ? <Sun className="h-4 w-4 text-amber-500" /> : <Moon className="h-4 w-4" />}
-          </Button>
-          {user ? (
-            <>
-              <MfaSetup />
-              <Button variant="ghost" size="sm" className="rounded-full h-9 px-3 text-destructive" onClick={signOut} title={user.email || ""}>
-                <LogIn className="h-4 w-4" />
-              </Button>
-            </>
-          ) : (
-            <Button variant="default" size="sm" className="rounded-full h-9 px-4" asChild>
-              <Link to="/auth"><LogIn className="me-1.5 h-4 w-4" />{t("nav.login")}</Link>
+          {/* Right actions */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="hidden h-10 w-44 items-center gap-2 rounded-full border border-border bg-muted/60 px-3 text-sm text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:flex"
+            >
+              <Search className="h-4 w-4 shrink-0" aria-hidden />
+              <span className="flex-1 truncate text-start">{t("nav.searchTools", "Rechercher un outil…")}</span>
+              <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-sans text-[10px] font-medium text-foreground">
+                {isMac ? "⌘K" : "Ctrl K"}
+              </kbd>
+            </button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-11 w-11 rounded-full xl:hidden"
+              onClick={() => setSearchOpen(true)}
+              aria-label={`${t("nav.search", "Rechercher")} (${isMac ? "⌘K" : "Ctrl K"})`}
+            >
+              <Search className="h-5 w-5" />
             </Button>
-          )}
-          {isAdmin && (
-            <Button variant="default" size="sm" className="rounded-full h-9 px-3 bg-red-600 hover:bg-red-700 text-white font-semibold border-0" asChild>
-              <Link to="/admin"><Shield className="h-4 w-4" /></Link>
+
+            <div className="hidden items-center gap-1.5 xl:flex">
+              <NotificationBell />
+              <LanguageSwitcher />
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleDarkMode}
+              className="h-11 w-11 rounded-full xl:h-9 xl:w-9"
+              aria-label={isDark ? "Mode clair" : "Mode sombre"}
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
-          )}
-        </div>
 
-
-        {/* Mobile Menu Button */}
-        <div className="flex items-center gap-3 lg:hidden">
-          <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="rounded-full h-10 w-10">
-            {isDark ? <Sun className="h-5 w-5 text-amber-500" /> : <Moon className="h-5 w-5" />}
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="rounded-full h-10 w-10"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            <AnimatePresence mode="wait">
-              {mobileMenuOpen ? (
-                <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}><X className="h-6 w-6" /></motion.div>
+            <div className="hidden items-center gap-1.5 xl:flex">
+              {user ? (
+                <>
+                  <MfaSetup />
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" aria-label={t("nav.account", "Mon compte")}>
+                        <UserRound className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-60">
+                      <DropdownMenuLabel className="truncate text-xs font-normal text-muted-foreground">{user.email}</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      {ACCOUNT_NAV.map((item) => (
+                        <DropdownMenuItem key={item.to} asChild>
+                          <Link to={item.to}>{item.title}</Link>
+                        </DropdownMenuItem>
+                      ))}
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onSelect={() => signOut()} className="text-destructive focus:text-destructive">
+                        <LogOut className="me-2 h-4 w-4" />
+                        {t("nav.logout")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </>
               ) : (
-                <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }}><Menu className="h-6 w-6" /></motion.div>
+                <Button variant="default" size="sm" className="h-9 rounded-full px-4" asChild>
+                  <Link to="/auth">
+                    <LogIn className="me-1.5 h-4 w-4" />
+                    {t("nav.login")}
+                  </Link>
+                </Button>
               )}
-            </AnimatePresence>
-          </Button>
+              {isAdmin && (
+                <Button variant="destructive" size="icon" className="h-9 w-9 rounded-full" asChild>
+                  <Link to="/admin" aria-label="Admin">
+                    <Shield className="h-4 w-4" />
+                  </Link>
+                </Button>
+              )}
+            </div>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-11 w-11 rounded-full xl:hidden"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={t("nav.menu", "Menu")}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
+        {/* Mobile / tablet menu */}
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden border-t border-border bg-background/98 backdrop-blur-xl overflow-hidden"
+          <nav
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden"
+            aria-label={t("nav.menu", "Menu")}
           >
-            <nav className="container py-6 space-y-6">
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider px-3 mb-4">{t("nav.formation")}</p>
-                <div className="grid grid-cols-2 gap-3">
-                  {formationItems.map((item, index) => (
-                    <motion.div key={item.href} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: index * 0.05 }}>
-                      <Link
-                        to={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={cn(
-                          "flex flex-col items-center gap-2 px-4 py-5 rounded-2xl transition-all duration-300",
-                          `bg-gradient-to-br ${item.color}`,
-                          location.pathname === item.href && "ring-2 ring-primary"
-                        )}
-                      >
-                        <span className="text-3xl">{item.icon}</span>
-                        <span className="font-semibold text-sm text-center">{item.title}</span>
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
-                  <Link to="/startups" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-4 rounded-2xl hover:bg-muted/50 transition-all">
-                    <div className="p-2.5 rounded-xl bg-blue-500/10"><Building2 className="h-5 w-5 text-blue-500" /></div>
-                    <span className="font-medium">{t("nav.foundations")}</span>
-                  </Link>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 }}>
-                  <Link to="/ecosysteme" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-4 rounded-2xl hover:bg-muted/50 transition-all">
-                    <div className="p-2.5 rounded-xl bg-emerald-500/10"><Users className="h-5 w-5 text-emerald-500" /></div>
-                    <span className="font-medium">{t("nav.ecosystem")}</span>
-                  </Link>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.28 }}>
-                  <Link to="/communaute" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-4 rounded-2xl hover:bg-muted/50 transition-all">
-                    <div className="p-2.5 rounded-xl bg-violet-500/10"><Users className="h-5 w-5 text-violet-500" /></div>
-                    <span className="font-medium">{t("nav.community")}</span>
-                  </Link>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.32 }}>
-                  <Link to="/marketplace" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-4 rounded-2xl hover:bg-muted/50 transition-all">
-                    <div className="p-2.5 rounded-xl bg-emerald-500/10"><Rocket className="h-5 w-5 text-emerald-500" /></div>
-                    <span className="font-medium">Marketplace</span>
-                  </Link>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-                  <Link to="/c-chief" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-4 rounded-2xl hover:bg-muted/50 transition-all">
-                    <div className="p-2.5 rounded-xl bg-amber-500/10"><Rocket className="h-5 w-5 text-amber-500" /></div>
-                    <span className="font-medium">C-CHIEF</span>
-                  </Link>
-                </motion.div>
+            <div className="container space-y-4 py-4">
+              <Link
+                to={COCKPIT_PATH}
+                onClick={closeMobile}
+                className="flex min-h-11 items-center gap-2 rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground"
+              >
+                <LayoutDashboard className="h-4 w-4" aria-hidden />
+                {t("nav.myProject", "Mon Projet")}
+              </Link>
+
+              <Accordion type="single" collapsible defaultValue="journey">
+                <AccordionItem value="journey">
+                  <AccordionTrigger className="min-h-11 px-3 text-sm font-semibold text-primary">
+                    {t("nav.journeyTools", "Parcours & Outils")}
+                  </AccordionTrigger>
+                  <AccordionContent className="space-y-4">
+                    {JOURNEY_NAV.map((s) => (
+                      <section key={s.id} aria-label={s.title}>
+                        <div className={cn("mb-1 ms-3 ps-3", POLE_LINE[s.pole])}>
+                          {stageHeading(s.id, t(s.titleKey, s.title))}
+                        </div>
+                        <ul>{s.items.map(mobileLink)}</ul>
+                      </section>
+                    ))}
+                  </AccordionContent>
+                </AccordionItem>
+                {simpleGroups.map((g) => (
+                  <AccordionItem key={g.key} value={g.key}>
+                    <AccordionTrigger className="min-h-11 px-3 text-sm font-semibold text-primary">{g.label}</AccordionTrigger>
+                    <AccordionContent>
+                      <ul>{g.items.map(mobileLink)}</ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+                {user && (
+                  <AccordionItem value="account">
+                    <AccordionTrigger className="min-h-11 px-3 text-sm font-semibold text-primary">
+                      {t("nav.account", "Mon compte")}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <ul>{ACCOUNT_NAV.map(mobileLink)}</ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                )}
+              </Accordion>
+
+              <div className="flex items-center justify-between gap-3 px-3">
+                <LanguageSwitcher />
+                {user && <NotificationBell />}
               </div>
 
-              <motion.div className="flex flex-col gap-3 pt-4 border-t border-border" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+              <div className="flex flex-col gap-3 border-t border-border pt-4">
                 {user ? (
                   <>
-                    <p className="text-sm text-muted-foreground text-center truncate">{user.email}</p>
-                    <Button variant="outline" className="w-full rounded-full h-12 font-medium" onClick={() => { signOut(); setMobileMenuOpen(false); }}>
-                      <LogIn className="me-2 h-4 w-4" />
+                    <p className="truncate text-center text-sm text-muted-foreground">{user.email}</p>
+                    <Button variant="outline" className="h-12 w-full rounded-full font-medium" onClick={() => { signOut(); closeMobile(); }}>
+                      <LogOut className="me-2 h-4 w-4" />
                       {t("nav.logout")}
                     </Button>
                   </>
                 ) : (
-                  <Button variant="default" className="w-full rounded-full h-12 font-medium" asChild>
-                    <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="default" className="h-12 w-full rounded-full font-medium" asChild>
+                    <Link to="/auth" onClick={closeMobile}>
                       <LogIn className="me-2 h-4 w-4" />
                       {t("nav.login")}
                     </Link>
                   </Button>
                 )}
                 {isAdmin && (
-                  <Button variant="default" className="w-full rounded-full h-12 font-bold bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-500/25 border-0" asChild>
-                    <Link to="/admin" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="destructive" className="h-12 w-full rounded-full font-bold" asChild>
+                    <Link to="/admin" onClick={closeMobile}>
                       <Shield className="me-2 h-4 w-4" />
                       Admin
                     </Link>
                   </Button>
                 )}
-              </motion.div>
-            </nav>
-          </motion.div>
+              </div>
+            </div>
+          </nav>
         )}
-      </AnimatePresence>
-    </header>
-    <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      </header>
+
+      <StageContextBar stage={stage} onStageChange={setStage} />
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </>
   );
 };

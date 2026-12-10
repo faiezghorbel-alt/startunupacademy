@@ -212,7 +212,19 @@
     "dealRoom": "Deal Room",
     "roadmap": "Parcours",
     "missionControl": "Tableau de bord",
-    "signup": "Inscription"
+    "signup": "Inscription",
+    "myProject": "Mon Projet",
+    "journeyTools": "Parcours & Outils",
+    "ecosystemTn": "Écosystème Tunisie",
+    "stage1": "Idéation & Équipe",
+    "stage2": "Modèle & Validation",
+    "stage3": "Structuration & Startup Act",
+    "stage4": "Croissance & Levée",
+    "stageLabel": "Stade",
+    "recommended": "Recommandé",
+    "searchTools": "Rechercher un outil…",
+    "account": "Mon compte",
+    "menu": "Menu"
   },
   "common": {
     "login": "Se connecter",
@@ -594,7 +606,12 @@
     "roadmap": "Parcours",
     "sessions": "Sessions",
     "docs": "Documents",
-    "profile": "Profil"
+    "profile": "Profil",
+    "cockpit": "Cockpit",
+    "mvpTools": "Outils MVP",
+    "copilot": "Copilote IA",
+    "account": "Profil",
+    "notifications": "Notifications"
   },
   "language": {
     "label": "Langue",

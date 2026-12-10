@@ -23,11 +23,41 @@ interface StartupStageSelectorProps {
   hasIdea: boolean;
   onStageChange: (stage: string) => void;
   onHasIdeaChange: (hasIdea: boolean) => void;
+  /** Inline select only, for toolbars and the bar under the header. */
+  compact?: boolean;
 }
 
-const StartupStageSelector = ({ stage, hasIdea, onStageChange, onHasIdeaChange }: StartupStageSelectorProps) => {
+const StartupStageSelector = ({ stage, hasIdea, onStageChange, onHasIdeaChange, compact = false }: StartupStageSelectorProps) => {
   const selectedStage = STAGES.find(s => s.value === stage);
   const isEarlyStage = EARLY_STAGES.includes(stage);
+
+  if (compact) {
+    return (
+      <div className="flex items-center gap-2">
+        <Label htmlFor="founder-stage" className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+          Mon stade
+        </Label>
+        <Select value={stage || undefined} onValueChange={onStageChange}>
+          <SelectTrigger id="founder-stage" className="h-9 w-[190px] text-xs">
+            <SelectValue placeholder="Choisir mon stade" />
+          </SelectTrigger>
+          <SelectContent>
+            {STAGES.map(s => {
+              const Icon = s.icon;
+              return (
+                <SelectItem key={s.value} value={s.value}>
+                  <div className="flex items-center gap-2">
+                    <Icon className={`h-4 w-4 ${s.color}`} />
+                    <span>{s.label}</span>
+                  </div>
+                </SelectItem>
+              );
+            })}
+          </SelectContent>
+        </Select>
+      </div>
+    );
+  }
 
   return (
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
@@ -80,7 +110,7 @@ const StartupStageSelector = ({ stage, hasIdea, onStageChange, onHasIdeaChange }
               </Badge>
               <span className="text-xs text-muted-foreground">{selectedStage.description}</span>
               {isEarlyStage && (
-                <Badge variant={hasIdea ? "default" : "secondary"} className="text-xs ml-auto">
+                <Badge variant={hasIdea ? "default" : "secondary"} className="text-xs ms-auto">
                   {hasIdea ? "💡 Avec idée → Validation" : "🔍 Sans idée → Exploration"}
                 </Badge>
               )}

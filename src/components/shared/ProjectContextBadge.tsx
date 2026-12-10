@@ -49,7 +49,7 @@ export default function ProjectContextBadge({
                 <button
                   key={p.projectId + p.source}
                   onClick={() => setActiveId(p.projectId)}
-                  className="w-full text-left px-2 py-1.5 rounded hover:bg-muted text-sm flex items-start justify-between gap-2"
+                  className="w-full text-start px-2 py-1.5 rounded hover:bg-muted text-sm flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="font-medium truncate">{p.name}</div>
@@ -85,8 +85,8 @@ export default function ProjectContextBadge({
       {active.governorate && (
         <Badge variant="outline">📍 {active.governorate}</Badge>
       )}
-      <Badge variant="secondary" className="ml-auto text-[10px]">
-        <Sparkles className="h-3 w-3 mr-1" /> Source&nbsp;:{" "}
+      <Badge variant="secondary" className="ms-auto text-[10px]">
+        <Sparkles className="h-3 w-3 me-1" /> Source&nbsp;:{" "}
         {SOURCE_LABEL[active.source]}
       </Badge>
     </Card>

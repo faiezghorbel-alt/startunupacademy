@@ -200,7 +200,19 @@
     "search": "Search",
     "logout": "Logout",
     "login": "Login",
-    "formation": "Training"
+    "formation": "Training",
+    "myProject": "My Project",
+    "journeyTools": "Journey & Tools",
+    "ecosystemTn": "Tunisia Ecosystem",
+    "stage1": "Ideation & Team",
+    "stage2": "Model & Validation",
+    "stage3": "Structuring & Startup Act",
+    "stage4": "Growth & Fundraising",
+    "stageLabel": "Stage",
+    "recommended": "Recommended",
+    "searchTools": "Search a tool…",
+    "account": "My account",
+    "menu": "Menu"
   },
   "common": {
     "login": "Login",
@@ -576,5 +588,12 @@
     "reply": "Reply",
     "helpful": "Helpful",
     "notHelpful": "Not helpful"
+  },
+  "mobileNav": {
+    "cockpit": "Cockpit",
+    "mvpTools": "MVP Tools",
+    "copilot": "AI Copilot",
+    "account": "Profile",
+    "notifications": "Notifications"
   }
 }

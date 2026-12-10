@@ -6,10 +6,9 @@
 - Leave every unselected finding unchanged.
 
 ## Design system refactor (60/30/10)
-- Done: tokens, CTA/pole/status tokens, logo cleanup, RTL in scoped files, chart and slide contrast.
-- In progress: visual check, commit.
+- Completed: tokens, CTA/pole/status tokens, logo cleanup, RTL in scoped files, chart and slide contrast.
+- Not done: physical spacing classes (ml/mr/pl/pr/left/right) remain in about 140 other files outside the requested scope.
 
 ## Navigation redesign
-- Header with 5 entries (Mon Projet, Parcours & Outils mega-menu by 4 stages, Académie, Écosystème Tunisie, Communauté), all existing routes kept reachable.
-- StartupStageSelector in a contextual bar under the header; prominent SearchDialog trigger (Cmd/Ctrl+K).
-- BottomNav limited to 4 actions (Cockpit, Outils MVP, Copilote IA, Notifications/Profil), 44px touch targets.
+- Completed: 5-entry header, stage mega-menu, stage bar with recommended tools, search trigger, 4-action mobile bar.
+- Not checked: signed-in view (project badge, account menu) — needs a signed-in session with a project.

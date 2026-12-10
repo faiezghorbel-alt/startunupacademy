@@ -212,7 +212,19 @@
     "dealRoom": "غرفة المفاوضات",
     "roadmap": "المسار",
     "missionControl": "لوحة القيادة",
-    "signup": "تسجيل"
+    "signup": "تسجيل",
+    "myProject": "مشروعي",
+    "journeyTools": "المسار والأدوات",
+    "ecosystemTn": "المنظومة التونسية",
+    "stage1": "الفكرة والفريق",
+    "stage2": "النموذج والتحقق",
+    "stage3": "الهيكلة وقانون الشركات الناشئة",
+    "stage4": "النمو والتمويل",
+    "stageLabel": "المرحلة",
+    "recommended": "موصى به",
+    "searchTools": "ابحث عن أداة…",
+    "account": "حسابي",
+    "menu": "القائمة"
   },
   "common": {
     "login": "تسجيل الدخول",
@@ -594,7 +606,12 @@
     "roadmap": "المسار",
     "sessions": "الجلسات",
     "docs": "الوثائق",
-    "profile": "ملفي"
+    "profile": "ملفي",
+    "cockpit": "لوحة القيادة",
+    "mvpTools": "أدوات MVP",
+    "copilot": "المساعد الذكي",
+    "account": "الملف الشخصي",
+    "notifications": "الإشعارات"
   },
   "language": {
     "label": "اللغة",
