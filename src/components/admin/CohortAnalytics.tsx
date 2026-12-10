@@ -26,8 +26,13 @@ const computeHealth = (p: Project): number => {
   return Math.round(Math.min(100, score));
 };
 
-const CohortAnalytics = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
+/** `userIds` limits the cohort to the projects of these founders (cohort filter); null = every visible project. */
+const CohortAnalytics = ({ userIds = null }: { userIds?: string[] | null }) => {
+  const [allProjects, setProjects] = useState<Project[]>([]);
+  const projects = useMemo(
+    () => (userIds ? allProjects.filter((p) => userIds.includes(p.user_id)) : allProjects),
+    [allProjects, userIds]
+  );
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
 

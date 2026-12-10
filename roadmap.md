@@ -17,3 +17,9 @@
 - Completed: /dashboard and /incubation-dashboard, redirects from /mvp-validator, /project-context-hub and /contexte-projet, 3 levels, shared active project.
 - Not done: cockpit texts are French only (no en/ar translations yet).
 - Not checked: tools with real saved project data (owner account has no project yet); checked with sample projects.
+
+## Support cockpit (Mission Control) and admin cockpit (Ecosystem & Governance BI)
+- Completed: unified Mission Control (3 roles, cohort filter, 4 indicators, 3 tabs), redirects from /coach-dashboard and /mentor-dashboard, admin lateral navigation with 16 sections, regional map crossing projects and labelling rate.
+- Not done: no cohort-membership data exists; the cohort filter uses funding-program applications, and non-admin incubators or investors only see their own or public records.
+- Not checked: with real saved data (database is empty); checked signed in with sample data, no write performed.
+- Not done: cockpit texts are French only.

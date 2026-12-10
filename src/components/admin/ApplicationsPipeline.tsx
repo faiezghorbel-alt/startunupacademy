@@ -30,7 +30,8 @@ const COLS = [
   { id: "rejected", label: "Refusé", color: "bg-rose-500" },
 ];
 
-const ApplicationsPipeline = () => {
+/** `programId` limits the pipeline to one funding program (cohort filter). */
+const ApplicationsPipeline = ({ programId = null }: { programId?: string | null }) => {
   const [apps, setApps] = useState<AppRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -40,10 +41,12 @@ const ApplicationsPipeline = () => {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, error } = await supabase
+      let query = supabase
         .from("funding_applications")
         .select(`*, program:program_id (name, organization, type)`)
         .order("created_at", { ascending: false });
+      if (programId) query = query.eq("program_id", programId);
+      const { data, error } = await query;
       if (error) {
         toast({ title: "Erreur", description: error.message, variant: "destructive" });
         setLoading(false); return;
@@ -54,7 +57,7 @@ const ApplicationsPipeline = () => {
       setApps((data || []).map((a: any) => ({ ...a, profile: map.get(a.user_id) || null })));
       setLoading(false);
     })();
-  }, []);
+  }, [programId]);
 
   const filtered = useMemo(() => apps.filter((a) => {
     if (statusFilter !== "all" && a.status !== statusFilter) return false;

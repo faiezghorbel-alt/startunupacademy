@@ -58,8 +58,6 @@ import RoadmapPage from "./pages/RoadmapPage";
 import DealRoomPage from "./pages/DealRoomPage";
 import MentorsPage from "./pages/MentorsPage";
 import MentorProfilePage from "./pages/MentorProfilePage";
-import MentorDashboard from "./pages/MentorDashboard";
-import CoachDashboard from "./pages/CoachDashboard";
 import NotificationsPage from "./pages/NotificationsPage";
 import FundingPage from "./pages/FundingPage";
 import FundingApplicationsPage from "./pages/FundingApplicationsPage";
@@ -140,8 +138,8 @@ const App = () => (
           <Route path="/deal-room" element={<DealRoomPage />} />
           <Route path="/mentors" element={<MentorsPage />} />
           <Route path="/mentors/:id" element={<MentorProfilePage />} />
-          <Route path="/mentor-dashboard" element={<MentorDashboard />} />
-          <Route path="/coach-dashboard" element={<CoachDashboard />} />
+          <Route path="/mentor-dashboard" element={<Navigate to="/mission-control?role=mentor&tab=sessions" replace />} />
+          <Route path="/coach-dashboard" element={<Navigate to="/mission-control?role=mentor&tab=sessions" replace />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/financement" element={<FundingPage />} />
           <Route path="/candidatures" element={<FundingApplicationsPage />} />

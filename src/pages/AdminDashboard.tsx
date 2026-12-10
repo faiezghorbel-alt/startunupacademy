@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { motion } from "framer-motion";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { 
   Shield, Key, Users, LayoutDashboard, LogOut, 
   Home, Settings, BarChart3, Loader2, Crown,
@@ -53,7 +53,48 @@ import LegalVerificationPanel from "@/components/admin/LegalVerificationPanel";
 import RegionalEquityDashboard from "@/components/admin/RegionalEquityDashboard";
 import PartnersAdminManager from "@/components/admin/PartnersAdminManager";
 import PlatformBIDashboard from "@/components/admin/PlatformBIDashboard";
-import { LineChart as LineChartIcon } from "lucide-react";
+import { LineChart as LineChartIcon, Layers } from "lucide-react";
+import RegionalLabelMap from "@/components/admin/RegionalLabelMap";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const StrategicPolePage = lazy(() => import("@/pages/StrategicPolePage"));
+
+/** Lateral navigation of the Ecosystem & Governance BI cockpit: 3 areas, every former tab kept. */
+const ADMIN_NAV = [
+  {
+    label: "Vue d'ensemble & Équité Régionale",
+    items: [
+      { id: "overview", label: "Vue d'ensemble", icon: LayoutDashboard },
+      { id: "regional", label: "Équité régionale", icon: MapPin },
+      { id: "bi", label: "BI plateforme", icon: LineChartIcon },
+      { id: "cohort", label: "Cohortes", icon: PieChart },
+      { id: "projects", label: "Projets", icon: BarChart3 },
+      { id: "strategic", label: "Pôle Stratégique", icon: Layers },
+    ],
+  },
+  {
+    label: "Programmes, Licences & Partenaires",
+    items: [
+      { id: "programs", label: "Programmes de financement", icon: Briefcase },
+      { id: "pipeline", label: "Candidatures", icon: Kanban },
+      { id: "licenses", label: "Licences", icon: Key },
+      { id: "partners", label: "Partenaires", icon: Users },
+      { id: "access", label: "Accès Pôle Stratégique", icon: ShieldCheck },
+      { id: "dealroom", label: "Deal Room", icon: Shield },
+    ],
+  },
+  {
+    label: "Conformité & Comptes",
+    items: [
+      { id: "legal", label: "Vérification Startup Act", icon: ShieldCheck },
+      { id: "accounts", label: "Comptes", icon: Crown },
+      { id: "users", label: "Utilisateurs & rôles", icon: UserCheck },
+      { id: "marketplace", label: "Marketplace", icon: Home },
+    ],
+  },
+];
+const ADMIN_SECTIONS = ADMIN_NAV.flatMap((g) => g.items.map((i) => i.id));
+
 
 
 interface UserProfile {
@@ -66,7 +107,15 @@ interface UserProfile {
 }
 
 const AdminDashboard = () => {
-  const [activeTab, setActiveTab] = useState("overview");
+  const [params, setParams] = useSearchParams();
+  const requestedSection = params.get("section") || "";
+  const activeTab = ADMIN_SECTIONS.includes(requestedSection) ? requestedSection : "overview";
+  const setActiveTab = (section: string) =>
+    setParams((prev) => {
+      const p = new URLSearchParams(prev);
+      p.set("section", section);
+      return p;
+    });
   const [isLoading, setIsLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [userEmail, setUserEmail] = useState("");
@@ -232,20 +281,20 @@ const AdminDashboard = () => {
             <div className="h-6 w-px bg-border" />
             <div className="flex items-center gap-2 text-amber-500">
               <Shield className="h-5 w-5" />
-              <span className="font-semibold">Admin Dashboard</span>
+              <span className="font-semibold hidden md:inline">Ecosystem & Governance BI</span>
             </div>
           </div>
           <div className="flex items-center gap-4">
             <span className="text-sm text-muted-foreground hidden sm:inline">{userEmail}</span>
             <Button variant="outline" size="sm" asChild>
-              <Link to="/">
-                <Home className="h-4 w-4 mr-2" />
-                Site
+              <Link to="/" aria-label="Site">
+                <Home className="h-4 w-4 sm:me-2" />
+                <span className="hidden sm:inline">Site</span>
               </Link>
             </Button>
-            <Button variant="ghost" size="sm" onClick={handleLogout}>
-              <LogOut className="h-4 w-4 mr-2" />
-              Déconnexion
+            <Button variant="ghost" size="sm" onClick={handleLogout} aria-label="Déconnexion">
+              <LogOut className="h-4 w-4 sm:me-2" />
+              <span className="hidden sm:inline">Déconnexion</span>
             </Button>
           </div>
         </div>
@@ -261,77 +310,61 @@ const AdminDashboard = () => {
           {/* Welcome Section */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold">Tableau de Bord Admin</h1>
+              <h1 className="text-3xl font-bold text-primary">Ecosystem & Governance BI</h1>
               <p className="text-muted-foreground">
-                Gérez les clés de licence et les utilisateurs de la plateforme
+                Pilotage de l'écosystème, des programmes et de la conformité
               </p>
             </div>
           </div>
 
           {/* Dashboard Tabs */}
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-             <TabsList className="grid w-full grid-cols-4 md:grid-cols-8 h-auto">
-              <TabsTrigger value="overview" className="flex items-center gap-2">
-                <LayoutDashboard className="h-4 w-4" />
-                <span className="hidden lg:inline">Aperçu</span>
-              </TabsTrigger>
-              <TabsTrigger value="cohort" className="flex items-center gap-2">
-                <PieChart className="h-4 w-4" />
-                <span className="hidden lg:inline">Cohorte</span>
-              </TabsTrigger>
-              <TabsTrigger value="accounts" className="flex items-center gap-2">
-                <Crown className="h-4 w-4" />
-                <span className="hidden lg:inline">Comptes</span>
-              </TabsTrigger>
-              <TabsTrigger value="access" className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4" />
-                <span className="hidden lg:inline">Accès</span>
-              </TabsTrigger>
-              <TabsTrigger value="licenses" className="flex items-center gap-2">
-                <Key className="h-4 w-4" />
-                <span className="hidden lg:inline">Licences</span>
-              </TabsTrigger>
-              <TabsTrigger value="users" className="flex items-center gap-2">
-                <Users className="h-4 w-4" />
-                <span className="hidden lg:inline">Users</span>
-              </TabsTrigger>
-              <TabsTrigger value="projects" className="flex items-center gap-2">
-                <BarChart3 className="h-4 w-4" />
-                <span className="hidden lg:inline">Projets</span>
-              </TabsTrigger>
-              <TabsTrigger value="marketplace" className="flex items-center gap-2">
-                <Home className="h-4 w-4" />
-                <span className="hidden lg:inline">Marketplace</span>
-              </TabsTrigger>
-              <TabsTrigger value="programs" className="flex items-center gap-2">
-                <Briefcase className="h-4 w-4" />
-                <span className="hidden lg:inline">Financement</span>
-              </TabsTrigger>
-              <TabsTrigger value="pipeline" className="flex items-center gap-2">
-                <Kanban className="h-4 w-4" />
-                <span className="hidden lg:inline">Candidatures</span>
-              </TabsTrigger>
-              <TabsTrigger value="dealroom" className="flex items-center gap-2">
-                <Shield className="h-4 w-4" />
-                <span className="hidden lg:inline">Deal Room</span>
-              </TabsTrigger>
-              <TabsTrigger value="legal" className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4" />
-                <span className="hidden lg:inline">Startup Act</span>
-              </TabsTrigger>
-              <TabsTrigger value="regional" className="flex items-center gap-2">
-                <MapPin className="h-4 w-4" />
-                <span className="hidden lg:inline">Régions</span>
-              </TabsTrigger>
-              <TabsTrigger value="partners" className="flex items-center gap-2">
-                <Briefcase className="h-4 w-4" />
-                <span className="hidden lg:inline">Partenaires</span>
-              </TabsTrigger>
-              <TabsTrigger value="bi" className="flex items-center gap-2">
-                <LineChartIcon className="h-4 w-4" />
-                <span className="hidden lg:inline">BI</span>
-              </TabsTrigger>
-            </TabsList>
+          <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+            {/* Lateral navigation (a select on small screens) */}
+            <div className="lg:hidden">
+              <Select value={activeTab} onValueChange={setActiveTab}>
+                <SelectTrigger className="min-h-11" aria-label="Rubrique"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {ADMIN_NAV.map((group) => (
+                    <SelectGroup key={group.label}>
+                      <SelectLabel>{group.label}</SelectLabel>
+                      {group.items.map((item) => <SelectItem key={item.id} value={item.id}>{item.label}</SelectItem>)}
+                    </SelectGroup>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <nav aria-label="Rubriques d'administration" className="hidden lg:block self-start sticky top-20 rounded-lg border border-border/60 bg-card p-3 space-y-4">
+              {ADMIN_NAV.map((group) => (
+                <div key={group.label}>
+                  <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{group.label}</p>
+                  <ul className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const on = item.id === activeTab;
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => setActiveTab(item.id)}
+                            aria-current={on ? "page" : undefined}
+                            className={`flex w-full min-h-10 items-center gap-2 rounded-md border-s-2 px-2 text-start text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${on ? "border-cta bg-accent font-semibold text-foreground" : "border-transparent text-muted-foreground hover:bg-accent hover:text-foreground"}`}
+                          >
+                            <item.icon className="h-4 w-4 shrink-0" />
+                            {item.label}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="min-w-0 space-y-6">
+            <TabsContent value="strategic">
+              <Suspense fallback={<div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}>
+                <StrategicPolePage embedded />
+              </Suspense>
+            </TabsContent>
 
             <TabsContent value="bi">
               <PlatformBIDashboard />
@@ -376,7 +409,8 @@ const AdminDashboard = () => {
               <AccountsManager />
             </TabsContent>
 
-            <TabsContent value="overview">
+            <TabsContent value="overview" className="space-y-6">
+              <RegionalLabelMap />
               <AdminOverviewDashboard onNavigateTab={setActiveTab} />
             </TabsContent>
 
@@ -402,12 +436,12 @@ const AdminDashboard = () => {
                       </CardDescription>
                     </div>
                     <div className="relative w-full md:w-64">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
                         placeholder="Rechercher..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10"
+                        className="ps-10"
                       />
                     </div>
                   </div>
@@ -426,7 +460,7 @@ const AdminDashboard = () => {
                             <TableHead>ID</TableHead>
                             <TableHead>Date d'inscription</TableHead>
                             <TableHead>Rôle</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
+                            <TableHead className="text-end">Actions</TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -464,14 +498,14 @@ const AdminDashboard = () => {
                                     className={u.role === 'admin' ? 'bg-amber-500' : ''}
                                   >
                                     {u.role === 'admin' ? (
-                                      <Crown className="h-3 w-3 mr-1" />
+                                      <Crown className="h-3 w-3 me-1" />
                                     ) : (
-                                      <UserCheck className="h-3 w-3 mr-1" />
+                                      <UserCheck className="h-3 w-3 me-1" />
                                     )}
                                     {u.role === 'admin' ? 'Admin' : 'Utilisateur'}
                                   </Badge>
                                 </TableCell>
-                                <TableCell className="text-right">
+                                <TableCell className="text-end">
                                   <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                       <Button
@@ -484,7 +518,7 @@ const AdminDashboard = () => {
                                         ) : (
                                           <>
                                             Modifier
-                                            <ChevronDown className="ml-2 h-4 w-4" />
+                                            <ChevronDown className="ms-2 h-4 w-4" />
                                           </>
                                         )}
                                       </Button>
@@ -494,14 +528,14 @@ const AdminDashboard = () => {
                                         onClick={() => updateUserRole(u.user_id, 'admin')}
                                         disabled={u.role === 'admin'}
                                       >
-                                        <Crown className="mr-2 h-4 w-4 text-amber-500" />
+                                        <Crown className="me-2 h-4 w-4 text-amber-500" />
                                         Promouvoir Admin
                                       </DropdownMenuItem>
                                       <DropdownMenuItem
                                         onClick={() => updateUserRole(u.user_id, 'user')}
                                         disabled={u.role === 'user'}
                                       >
-                                        <UserX className="mr-2 h-4 w-4" />
+                                        <UserX className="me-2 h-4 w-4" />
                                         Rétrograder Utilisateur
                                       </DropdownMenuItem>
                                     </DropdownMenuContent>
@@ -522,6 +556,7 @@ const AdminDashboard = () => {
               <AdminProjectsList />
             </TabsContent>
           </Tabs>
+          </div>
         </motion.div>
       </main>
     </div>

@@ -105,7 +105,7 @@ export const COMMUNITY_NAV: NavItem[] = [
 
 export const ACCOUNT_NAV: NavItem[] = [
   { to: "/dashboard", title: "Cockpit projet" },
-  { to: "/mission-control", title: "Mission Control" },
+  { to: "/mission-control", title: "Mission Control (accompagnement)" },
   { to: "/roadmap", title: "Mon parcours" },
   { to: "/pole-strategique", title: "Tous mes projets" },
   { to: "/notifications", title: "Notifications" },
@@ -113,8 +113,6 @@ export const ACCOUNT_NAV: NavItem[] = [
   { to: "/profil/donnees", title: "Mes données (RGPD)" },
   { to: "/profil/consentement", title: "Mon consentement" },
   { to: "/profil/roles", title: "Mes rôles" },
-  { to: "/mentor-dashboard", title: "Espace mentor" },
-  { to: "/coach-dashboard", title: "Espace coach" },
 ];
 
 /** Single founder cockpit (FounderWorkspace). */

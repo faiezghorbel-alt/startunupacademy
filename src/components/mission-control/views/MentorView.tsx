@@ -53,14 +53,14 @@ const MentorView = ({ userId }: { userId: string }) => {
       </div>
 
       <div className="grid md:grid-cols-3 gap-3">
-        <Link to="/coach-dashboard" className="group rounded-xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-violet-500/5 p-4 hover:shadow-md transition">
+        <Link to="/mission-control?role=mentor&tab=sessions#startups-accompagnees" className="group rounded-xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-violet-500/5 p-4 hover:shadow-md transition">
           <div className="flex items-center gap-3">
             <div className="h-11 w-11 rounded-lg bg-primary/15 flex items-center justify-center"><Users className="h-5 w-5 text-primary" /></div>
             <div className="flex-1"><p className="font-semibold text-sm">Mes startups mentorées</p><p className="text-[11px] text-muted-foreground">Notes privées & progression</p></div>
             <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition" />
           </div>
         </Link>
-        <Link to="/mentor-dashboard" className="group rounded-xl border-2 border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-orange-500/5 p-4 hover:shadow-md transition">
+        <Link to="/mission-control?role=mentor&tab=sessions#sessions-disponibilites" className="group rounded-xl border-2 border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-orange-500/5 p-4 hover:shadow-md transition">
           <div className="flex items-center gap-3">
             <div className="h-11 w-11 rounded-lg bg-amber-500/15 flex items-center justify-center"><Calendar className="h-5 w-5 text-amber-600" /></div>
             <div className="flex-1"><p className="font-semibold text-sm">Mon agenda</p><p className="text-[11px] text-muted-foreground">Disponibilités & sessions</p></div>
@@ -85,7 +85,7 @@ const MentorView = ({ userId }: { userId: string }) => {
           {upcoming.length === 0 ? (
             <div className="text-center py-6">
               <p className="text-sm text-muted-foreground mb-3">Aucune session planifiée pour l'instant.</p>
-              <Button asChild size="sm" variant="outline"><Link to="/coach-dashboard">Ouvrir le tableau de bord coach</Link></Button>
+              <Button asChild size="sm" variant="outline"><Link to="/mission-control?role=mentor&tab=sessions#startups-accompagnees">Ouvrir le tableau de bord coach</Link></Button>
             </div>
           ) : (
             <ul className="space-y-2">
@@ -95,7 +95,7 @@ const MentorView = ({ userId }: { userId: string }) => {
                     <p className="font-medium truncate">{s.topic || "Session"}</p>
                     <p className="text-xs text-muted-foreground truncate">{s.status}</p>
                   </div>
-                  <div className="text-right shrink-0 ml-2">
+                  <div className="text-end shrink-0 ms-2">
                     <p className="text-xs font-medium">{new Date(s.scheduled_at).toLocaleDateString("fr-FR")}</p>
                     <Badge variant="outline" className="text-[10px]">{s.status}</Badge>
                   </div>

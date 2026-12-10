@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import Header from "@/components/Header";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -36,7 +35,8 @@ type StartupBucket = {
   sessions: Session[];
 };
 
-export default function CoachDashboard() {
+/** Mentored startups, private notes and progress — formerly the /coach-dashboard page. */
+export default function CoachWorkspace() {
   const navigate = useNavigate();
   const [mentor, setMentor] = useState<any | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -50,7 +50,7 @@ export default function CoachDashboard() {
       const { data: u } = await supabase.auth.getUser();
       if (!u.user) { navigate("/auth"); return; }
       const { data: m } = await supabase.from("mentors").select("*").eq("user_id", u.user.id).maybeSingle();
-      if (!m) { navigate("/mentor-dashboard"); return; }
+      if (!m) return;
       setMentor(m);
       const { data: s } = await supabase
         .from("mentor_sessions")
@@ -106,15 +106,10 @@ export default function CoachDashboard() {
   if (!mentor) return null;
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <div className="container py-8 space-y-6">
-        <div className="flex items-center justify-between flex-wrap gap-3">
-          <div>
-            <h1 className="text-3xl font-bold">Dashboard Coach</h1>
-            <p className="text-muted-foreground">Vue d'ensemble des startups que vous accompagnez</p>
-          </div>
-          <Button variant="outline" onClick={() => navigate("/mentor-dashboard")}>Gérer sessions & dispos</Button>
+    <div className="space-y-6">
+        <div>
+          <h2 className="text-xl font-bold">Startups accompagnées</h2>
+          <p className="text-sm text-muted-foreground">Vue d'ensemble des startups que vous accompagnez</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -129,8 +124,8 @@ export default function CoachDashboard() {
             <CardHeader>
               <CardTitle className="text-lg">Mes startups</CardTitle>
               <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-3 text-muted-foreground" />
-                <Input placeholder="Rechercher…" className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
+                <Search className="w-4 h-4 absolute start-3 top-3 text-muted-foreground" />
+                <Input placeholder="Rechercher…" className="ps-9" value={search} onChange={e => setSearch(e.target.value)} />
               </div>
             </CardHeader>
             <CardContent className="space-y-2 max-h-[520px] overflow-y-auto">
@@ -139,7 +134,7 @@ export default function CoachDashboard() {
                 <button
                   key={b.user_id}
                   onClick={() => { setSelected(b.user_id); setPrivateNote(""); }}
-                  className={`w-full text-left p-3 rounded-lg border transition ${selected === b.user_id ? "border-primary bg-primary/5" : "hover:bg-muted/50"}`}
+                  className={`w-full text-start p-3 rounded-lg border transition ${selected === b.user_id ? "border-primary bg-primary/5" : "hover:bg-muted/50"}`}
                 >
                   <div className="flex items-center gap-3">
                     <Avatar className="w-9 h-9"><AvatarFallback>{b.full_name.charAt(0).toUpperCase()}</AvatarFallback></Avatar>
@@ -170,21 +165,21 @@ export default function CoachDashboard() {
                       </p>
                     </div>
                     <Button size="sm" variant="outline" onClick={() => window.open(`/feed?u=${activeBucket.user_id}`, "_blank")}>
-                      Voir profil <ExternalLink className="w-3 h-3 ml-1" />
+                      Voir profil <ExternalLink className="w-3 h-3 ms-1" />
                     </Button>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <Tabs defaultValue="sessions">
-                    <TabsList>
+                    <TabsList className="h-auto flex-wrap justify-start">
                       <TabsTrigger value="sessions">Sessions ({activeBucket.sessions.length})</TabsTrigger>
-                      <TabsTrigger value="notes"><StickyNote className="w-3 h-3 mr-1" />Notes privées</TabsTrigger>
+                      <TabsTrigger value="notes"><StickyNote className="w-3 h-3 me-1" />Notes privées</TabsTrigger>
                       <TabsTrigger value="progress">Progression</TabsTrigger>
                     </TabsList>
 
                     <TabsContent value="sessions" className="space-y-3 mt-4">
                       {activeBucket.upcoming && (
-                        <div className="p-4 rounded-lg border-l-4 border-primary bg-primary/5">
+                        <div className="p-4 rounded-lg border-s-4 border-primary bg-primary/5">
                           <p className="text-xs uppercase font-semibold text-primary mb-1">Prochaine session</p>
                           <p className="font-medium">{format(new Date(activeBucket.upcoming.scheduled_at), "EEEE dd MMM 'à' HH:mm", { locale: fr })}</p>
                           <p className="text-sm text-muted-foreground mt-1">{activeBucket.upcoming.agenda}</p>
@@ -242,7 +237,6 @@ export default function CoachDashboard() {
             )}
           </Card>
         </div>
-      </div>
     </div>
   );
 }

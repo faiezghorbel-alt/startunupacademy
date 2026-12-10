@@ -9,6 +9,8 @@ interface Props {
   onSelect?: (name: string) => void;
   label?: string;
   height?: number;
+  /** Extra line shown in the tooltip, per governorate (e.g. a rate). */
+  details?: Record<string, string>;
 }
 
 /**
@@ -16,7 +18,7 @@ interface Props {
  * Not a precise geographic map ‚Äî uses approximate normalized coords
  * over a simplified country outline. Good enough for an equity dashboard.
  */
-export const TunisiaMap = ({ values = {}, highlight, onSelect, label = "Activit√©", height = 520 }: Props) => {
+export const TunisiaMap = ({ values = {}, highlight, onSelect, label = "Activit√©", height = 520, details }: Props) => {
   const [hovered, setHovered] = useState<string | null>(null);
   const max = useMemo(() => Math.max(1, ...Object.values(values)), [values]);
 
@@ -45,7 +47,7 @@ export const TunisiaMap = ({ values = {}, highlight, onSelect, label = "Activit√
           const isHigh = highlight === g.name;
           const isHov = hovered === g.name;
           return (
-            <g key={g.name} className="cursor-pointer" onMouseEnter={() => setHovered(g.name)} onMouseLeave={() => setHovered(null)} onClick={() => onSelect?.(g.name)}>
+            <g key={g.name} className="cursor-pointer" role="button" tabIndex={0} aria-label={g.name} onFocus={() => setHovered(g.name)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSelect?.(g.name); }} onMouseEnter={() => setHovered(g.name)} onMouseLeave={() => setHovered(null)} onClick={() => onSelect?.(g.name)}>
               <circle
                 cx={g.cx}
                 cy={g.cy}
@@ -60,16 +62,17 @@ export const TunisiaMap = ({ values = {}, highlight, onSelect, label = "Activit√
       </svg>
 
       {hovered && (
-        <div className="absolute top-2 right-2 bg-card border rounded-md px-3 py-2 text-xs shadow-md">
+        <div className="absolute top-2 end-2 bg-card border rounded-md px-3 py-2 text-xs shadow-md">
           <div className="font-semibold">{hovered}</div>
           <div className="text-muted-foreground">
             {label}: <span className="font-mono">{values[hovered] ?? 0}</span>
           </div>
+          {details?.[hovered] && <div className="text-muted-foreground">{details[hovered]}</div>}
         </div>
       )}
 
       {/* Legend */}
-      <div className="absolute bottom-2 left-2 flex items-center gap-2 text-xs bg-card/80 backdrop-blur rounded-md px-2 py-1 border">
+      <div className="absolute bottom-2 start-2 flex items-center gap-2 text-xs bg-card/80 backdrop-blur rounded-md px-2 py-1 border">
         <span className="text-muted-foreground">0</span>
         <div className="w-24 h-2 rounded" style={{ background: "linear-gradient(to right, hsl(var(--muted)), hsl(var(--primary)))" }} />
         <span className="text-muted-foreground">{max}</span>

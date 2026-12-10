@@ -54,7 +54,8 @@ type Message = {
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/strategic-orchestrator`;
 const EARLY_STAGE_REQUIRING_FORMATION = ["student", "student-entrepreneur", "pre-seed"];
 
-const StrategicPolePage = () => {
+/** `embedded` hides the site header and footer when the console is shown inside another screen (admin cockpit). */
+const StrategicPolePage = ({ embedded = false }: { embedded?: boolean }) => {
   const { t } = useTranslation();
   const { user, loading: authLoading, isAdmin } = useAuth();
   const navigate = useNavigate();
@@ -331,7 +332,7 @@ const StrategicPolePage = () => {
   if (!isAdmin && formationAccess && !formationAccess.hasAccess) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+        {!embedded && <Header />}
         <main className="flex-1 flex items-center justify-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-lg text-center p-8">
             <div className="p-4 rounded-full bg-amber-500/10 w-fit mx-auto mb-6"><GraduationCap className="h-12 w-12 text-amber-600" /></div>
@@ -343,7 +344,7 @@ const StrategicPolePage = () => {
             </div>
           </motion.div>
         </main>
-        <Footer />
+        {!embedded && <Footer />}
       </div>
     );
   }
@@ -355,7 +356,7 @@ const StrategicPolePage = () => {
   if (!isAdmin && !hasStrategicAccess) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+        {!embedded && <Header />}
         <main className="flex-1 flex items-center justify-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-xl w-full p-8">
             {!accessRequest ? (
@@ -496,7 +497,7 @@ const StrategicPolePage = () => {
             )}
           </motion.div>
         </main>
-        <Footer />
+        {!embedded && <Footer />}
       </div>
     );
   }
@@ -507,7 +508,7 @@ const StrategicPolePage = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Header />
+      {!embedded && <Header />}
       <main className="flex-1">
         {/* Hero - Redesigned */}
         <section className="relative overflow-hidden py-20">
@@ -933,7 +934,7 @@ const StrategicPolePage = () => {
           )}
         </div>
       </main>
-      <Footer />
+      {!embedded && <Footer />}
 
       {/* Welcome / Terms Acceptance Modal */}
       <Dialog open={showWelcomeModal} onOpenChange={(open) => { if (!open && termsAccepted) setShowWelcomeModal(false); }}>

@@ -13,11 +13,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { Star, Trash2 } from "lucide-react";
-import Header from "@/components/Header";
 
 const DAYS = ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
 
-export default function MentorDashboard() {
+/** Sessions, availability, reviews and mentor profile creation — formerly the /mentor-dashboard page. */
+export default function MentorWorkspace() {
   const navigate = useNavigate();
   const [userId, setUserId] = useState<string | null>(null);
   const [mentor, setMentor] = useState<any | null>(null);
@@ -97,37 +97,29 @@ export default function MentorDashboard() {
   }
 
   if (!mentor) return (
-    <div className="min-h-screen"><Header />
-      <div className="container py-8 max-w-xl">
-        <Card className="p-6">
-          <h1 className="text-2xl font-bold mb-3">Devenir Mentor</h1>
-          <p className="text-sm text-muted-foreground mb-4">Créez votre profil mentor pour commencer à accompagner des startups.</p>
-          <div className="space-y-3">
-            <div><Label>Nom complet</Label><Input id="mp-name" /></div>
-            <div><Label>Bio</Label><Textarea id="mp-bio" rows={4} placeholder="Parcours, domaines d'expertise…" /></div>
-            <Button onClick={createProfile}>Créer mon profil mentor</Button>
-          </div>
-        </Card>
+    <Card className="p-6 max-w-xl">
+      <h2 className="text-xl font-bold mb-3">Devenir Mentor</h2>
+      <p className="text-sm text-muted-foreground mb-4">Créez votre profil mentor pour commencer à accompagner des startups.</p>
+      <div className="space-y-3">
+        <div><Label htmlFor="mp-name">Nom complet</Label><Input id="mp-name" /></div>
+        <div><Label htmlFor="mp-bio">Bio</Label><Textarea id="mp-bio" rows={4} placeholder="Parcours, domaines d'expertise…" /></div>
+        <Button onClick={createProfile}>Créer mon profil mentor</Button>
       </div>
-    </div>
+    </Card>
   );
 
   const upcoming = sessions.filter(s => new Date(s.scheduled_at) > new Date() && s.status !== "cancelled");
   const past = sessions.filter(s => new Date(s.scheduled_at) <= new Date() || s.status === "completed");
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <div className="container py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-3xl font-bold">Tableau de bord Mentor</h1>
-            <p className="text-muted-foreground">{mentor.full_name} · ⭐ {mentor.avg_rating?.toFixed(1) || "—"} ({mentor.reviews_count} avis)</p>
-          </div>
+    <div>
+        <div className="mb-4">
+          <h2 className="text-xl font-bold">Sessions & disponibilités</h2>
+          <p className="text-sm text-muted-foreground">{mentor.full_name} · ⭐ {mentor.avg_rating?.toFixed(1) || "—"} ({mentor.reviews_count} avis)</p>
         </div>
 
         <Tabs defaultValue="upcoming">
-          <TabsList>
+          <TabsList className="h-auto flex-wrap justify-start">
             <TabsTrigger value="upcoming">À venir ({upcoming.length})</TabsTrigger>
             <TabsTrigger value="history">Historique ({past.length})</TabsTrigger>
             <TabsTrigger value="availability">Mes disponibilités</TabsTrigger>
@@ -165,7 +157,7 @@ export default function MentorDashboard() {
                       onBlur={(e) => supabase.from("mentor_sessions").update({ mentor_notes: e.target.value }).eq("id", s.id)} />
                   </div>
                   {s.status === "completed" && (
-                    <Button size="sm" variant="outline" onClick={() => { setReviewing(s); setRating(5); setFeedback(""); }}><Star className="w-3 h-3 mr-1" /> Évaluer</Button>
+                    <Button size="sm" variant="outline" onClick={() => { setReviewing(s); setRating(5); setFeedback(""); }}><Star className="w-3 h-3 me-1" /> Évaluer</Button>
                   )}
                 </div>
               </Card>
@@ -175,7 +167,7 @@ export default function MentorDashboard() {
           <TabsContent value="availability" className="space-y-4">
             <Card className="p-4">
               <h3 className="font-semibold mb-3">Ajouter un créneau récurrent</h3>
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
                   <Label>Jour</Label>
                   <Select value={slotForm.day_of_week} onValueChange={(v) => setSlotForm({ ...slotForm, day_of_week: v })}>
@@ -198,7 +190,6 @@ export default function MentorDashboard() {
             </div>
           </TabsContent>
         </Tabs>
-      </div>
 
       <Dialog open={!!reviewing} onOpenChange={(o) => !o && setReviewing(null)}>
         <DialogContent>
