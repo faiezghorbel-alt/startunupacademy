@@ -27,7 +27,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     resources: [
       { label: "Design Thinking", to: "/formation/design-thinking" },
       { label: "Mom Test", to: "/formation/lean-canvas" },
-      { label: "Effectuation", to: "/fondements/effectuation" },
+      { label: "Effectuation", to: "/formation/effectuation" },
     ],
     kpis: [
       { id: "interviews", label: "Entretiens clients", target: "≥ 10" },

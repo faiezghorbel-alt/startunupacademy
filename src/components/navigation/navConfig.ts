@@ -1,10 +1,20 @@
 import type { CapitalStage } from "@/utils/stageTaxonomy";
 
+/** Nature of a learning content: A = Académie (course), P = Parcours (guided path), O = Outil (tool). */
+export type ContentKind = "A" | "P" | "O";
+
 export interface NavItem {
   to: string;
   title: string;
   desc?: string;
+  kind?: ContentKind;
 }
+
+export const CONTENT_KINDS: { kind: ContentKind; labelKey: string; label: string }[] = [
+  { kind: "A", labelKey: "nav.kindA", label: "Académie" },
+  { kind: "P", labelKey: "nav.kindP", label: "Parcours" },
+  { kind: "O", labelKey: "nav.kindO", label: "Outils" },
+];
 
 export type PoleKey = "academy" | "ai" | "legal" | "green";
 
@@ -17,7 +27,7 @@ export interface JourneyNavStage {
   items: NavItem[];
 }
 
-/** "Parcours & Outils": every tool grouped by the 4 founder stages. */
+/** Académie menu, first part: every course, path and tool grouped by the 4 founder stages. */
 export const JOURNEY_NAV: JourneyNavStage[] = [
   {
     id: 1,
@@ -25,12 +35,12 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
     title: "Idéation & Équipe",
     pole: "academy",
     items: [
-      { to: "/fondements/effectuation", title: "Effectuation", desc: "Partir de ses moyens" },
-      { to: "/formation/design-thinking", title: "Design Thinking", desc: "Comprendre le problème" },
-      { to: "/cofounders", title: "Matching co-fondateurs", desc: "Trouver son binôme" },
-      { to: "/c-chief", title: "Diagnostic équipe dirigeante", desc: "C-CHIEF" },
-      { to: "/formation/disciplined-entrepreneurship", title: "Disciplined Entrepreneurship", desc: "24 étapes" },
-      { to: "/formation/mental-models", title: "Mental Models", desc: "Mieux décider" },
+      { to: "/formation/effectuation", title: "Effectuation", desc: "Partir de ses moyens", kind: "A" },
+      { to: "/formation/design-thinking", title: "Design Thinking", desc: "Comprendre le problème", kind: "A" },
+      { to: "/cofounders", title: "Matching co-fondateurs", desc: "Trouver son binôme", kind: "O" },
+      { to: "/c-chief", title: "Diagnostic équipe dirigeante", desc: "C-CHIEF", kind: "O" },
+      { to: "/formation/disciplined-entrepreneurship", title: "Disciplined Entrepreneurship", desc: "24 étapes", kind: "A" },
+      { to: "/formation/mental-models", title: "Mental Models", desc: "Mieux décider", kind: "A" },
     ],
   },
   {
@@ -39,12 +49,12 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
     title: "Modèle & Validation",
     pole: "ai",
     items: [
-      { to: "/communaute/lean-canvas-lab", title: "Lean Canvas Lab", desc: "Atelier interactif" },
-      { to: "/startups", title: "Mom Test", desc: "Entretiens clients" },
-      { to: "/pole-strategique", title: "MVP Validator & tests V1", desc: "Pôle Stratégique" },
-      { to: "/formation/business-model", title: "Business Model", desc: "Patterns et canevas" },
-      { to: "/formation/bm-comparison", title: "BMC vs Lean", desc: "Choisir son canevas" },
-      { to: "/market-intelligence", title: "Market Intelligence", desc: "Analyse marché Tunisie" },
+      { to: "/communaute/lean-canvas-lab", title: "Lean Canvas Lab", desc: "Atelier interactif", kind: "O" },
+      { to: "/startups", title: "Mom Test", desc: "Entretiens clients", kind: "A" },
+      { to: "/pole-strategique", title: "MVP Validator & tests V1", desc: "Pôle Stratégique", kind: "O" },
+      { to: "/formation/business-model", title: "Business Model", desc: "Patterns et canevas", kind: "A" },
+      { to: "/formation/bm-comparison", title: "BMC vs Lean", desc: "Choisir son canevas", kind: "A" },
+      { to: "/market-intelligence", title: "Market Intelligence", desc: "Analyse marché Tunisie", kind: "O" },
     ],
   },
   {
@@ -53,11 +63,11 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
     title: "Structuration & Startup Act",
     pole: "legal",
     items: [
-      { to: "/formation/startup-montage", title: "Montage des startups", desc: "Créer sa société" },
-      { to: "/ecosysteme", title: "Startup Act", desc: "Label et maturité" },
-      { to: "/profil/conformite", title: "Conformité juridique", desc: "Obligations légales" },
-      { to: "/formation/operating-model", title: "Operating Model", desc: "Organiser l'exécution" },
-      { to: "/formation/platform-strategy", title: "Platform Strategy", desc: "Modèles de plateforme" },
+      { to: "/formation/startup-montage", title: "Montage des startups", desc: "Créer sa société", kind: "A" },
+      { to: "/ecosysteme", title: "Startup Act", desc: "Label et maturité", kind: "P" },
+      { to: "/profil/conformite", title: "Conformité juridique", desc: "Obligations légales", kind: "O" },
+      { to: "/formation/operating-model", title: "Operating Model", desc: "Organiser l'exécution", kind: "A" },
+      { to: "/formation/platform-strategy", title: "Platform Strategy", desc: "Modèles de plateforme", kind: "A" },
     ],
   },
   {
@@ -66,25 +76,27 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
     title: "Croissance & Levée",
     pole: "green",
     items: [
-      { to: "/formation/growth-hacking", title: "Growth Hacking", desc: "Acquisition et rétention" },
-      { to: "/formation/croissance", title: "Croissance & métriques", desc: "86 KPIs, heatmap" },
-      { to: "/formation/startup-marketing", title: "Marketing des startups", desc: "Positionnement" },
-      { to: "/financement", title: "Financement", desc: "Programmes et fonds" },
-      { to: "/candidatures", title: "Mes candidatures", desc: "Suivi des dossiers" },
-      { to: "/deal-room", title: "Deal Room", desc: "Documents investisseurs" },
-      { to: "/communaute/invest", title: "Invest", desc: "Préparer sa levée" },
+      { to: "/formation/growth-hacking", title: "Growth Hacking", desc: "Acquisition et rétention", kind: "A" },
+      { to: "/formation/croissance", title: "Croissance & métriques", desc: "86 KPIs, heatmap", kind: "A" },
+      { to: "/formation/startup-marketing", title: "Marketing des startups", desc: "Positionnement", kind: "A" },
+      { to: "/financement", title: "Financement", desc: "Programmes et fonds", kind: "P" },
+      { to: "/candidatures", title: "Mes candidatures", desc: "Suivi des dossiers", kind: "P" },
+      { to: "/deal-room", title: "Deal Room", desc: "Documents investisseurs", kind: "O" },
+      { to: "/communaute/invest", title: "Invest", desc: "Préparer sa levée", kind: "P" },
     ],
   },
 ];
 
+/** Académie menu, second part: catalogue and resources that belong to no single stage. */
 export const ACADEMY_NAV: NavItem[] = [
-  { to: "/formations", title: "Formations, parcours & quiz", desc: "Catalogue complet" },
-  { to: "/formation/lean-canvas", title: "Lean Canvas", desc: "Formation" },
-  { to: "/formation/ai-business", title: "IA & Business", desc: "Formation" },
-  { to: "/startups", title: "Fondements & glossaire", desc: "Vocabulaire startup" },
-  { to: "/knowledge", title: "Ressources téléchargeables", desc: "Base de connaissances" },
-  { to: "/recherche", title: "Recherche avancée", desc: "Slides, concepts, outils" },
-  { to: "/communaute/devenir-formateur", title: "Devenir formateur", desc: "Animer une formation" },
+  { to: "/formations", title: "Formations, parcours & quiz", desc: "Catalogue complet", kind: "A" },
+  { to: "/formation/lean-canvas", title: "Lean Canvas", desc: "Formation", kind: "A" },
+  { to: "/formation/ai-business", title: "IA & Business", desc: "Formation", kind: "A" },
+  { to: "/startups", title: "Fondements & glossaire", desc: "Vocabulaire startup", kind: "A" },
+  { to: "/knowledge", title: "Ressources téléchargeables", desc: "Base de connaissances", kind: "A" },
+  { to: "/recherche", title: "Recherche avancée", desc: "Slides, concepts, outils", kind: "O" },
+  { to: "/roadmap", title: "Mon parcours", desc: "Étapes et badges", kind: "P" },
+  { to: "/communaute/devenir-formateur", title: "Devenir formateur", desc: "Animer une formation", kind: "P" },
 ];
 
 export const ECOSYSTEM_NAV: NavItem[] = [

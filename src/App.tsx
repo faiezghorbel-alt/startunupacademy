@@ -111,7 +111,8 @@ const App = () => (
           <Route path="/formation/disciplined-entrepreneurship" element={<ProtectedFormation contentSlug="disciplined-entrepreneurship" contentName="Disciplined Entrepreneurship"><DisciplinedEntrepreneurshipPage /></ProtectedFormation>} />
           <Route path="/ecosysteme" element={<ProtectedFormation contentSlug="ecosysteme" contentName="Écosystème Startup Tunisien"><EcosystemPage /></ProtectedFormation>} />
           <Route path="/startups" element={<StartupsPage />} />
-          <Route path="/fondements/effectuation" element={<ProtectedFormation contentSlug="effectuation" contentName="Effectuation"><EffectuationPage /></ProtectedFormation>} />
+          <Route path="/formation/effectuation" element={<ProtectedFormation contentSlug="effectuation" contentName="Effectuation"><EffectuationPage /></ProtectedFormation>} />
+          <Route path="/fondements/effectuation" element={<Navigate to="/formation/effectuation" replace />} />
           <Route path="/c-chief" element={<ProtectedFormation contentSlug="c-chief" contentName="C-CHIEF Leadership"><CChiefPage /></ProtectedFormation>} />
           <Route path="/formation/ai-business" element={<ProtectedFormation contentSlug="ai-business" contentName="AI Business"><AIBusinessPage /></ProtectedFormation>} />
           <Route path="/recherche" element={<SearchPage />} />

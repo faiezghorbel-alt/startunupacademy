@@ -4,6 +4,7 @@ import { Sparkles } from "lucide-react";
 import StartupStageSelector from "@/components/strategic/StartupStageSelector";
 import ProjectContextBadge from "@/components/shared/ProjectContextBadge";
 import { recommendedTools } from "./navConfig";
+import { KindBadge } from "./KindBadge";
 
 interface Props {
   stage: string;
@@ -30,8 +31,9 @@ const StageContextBar = ({ stage, onStageChange }: Props) => {
               <Link
                 key={tool.to}
                 to={tool.to}
-                className="inline-flex min-h-8 items-center rounded-full border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent"
               >
+                {tool.kind && <KindBadge kind={tool.kind} />}
                 {tool.title}
               </Link>
             ))}

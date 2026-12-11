@@ -224,7 +224,12 @@
     "recommended": "Recommandé",
     "searchTools": "Rechercher un outil…",
     "account": "Mon compte",
-    "menu": "Menu"
+    "menu": "Menu",
+    "kindA": "Académie",
+    "kindP": "Parcours",
+    "kindO": "Outils",
+    "kindLegend": "Nature du contenu",
+    "catalog": "Catalogue & ressources"
   },
   "common": {
     "login": "Se connecter",
@@ -361,7 +366,8 @@
     "cChief": "C-CHIEF Leadership",
     "cChiefDesc": "Tableau périodique des rôles C-Suite. Diagnostic exécutif.",
     "aiBusiness": "AI Business",
-    "aiBusinessDesc": "Intelligence artificielle appliquée au business. Stratégies, outils et cas pratiques."
+    "aiBusinessDesc": "Intelligence artificielle appliquée au business. Stratégies, outils et cas pratiques.",
+    "effectuationDesc": "Saras Sarasvathy : entreprendre en partant de ses moyens."
   },
   "startupMontage": {
     "eliteFormation": "Formation Élite",

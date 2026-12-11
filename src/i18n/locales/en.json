@@ -212,7 +212,13 @@
     "recommended": "Recommended",
     "searchTools": "Search a tool…",
     "account": "My account",
-    "menu": "Menu"
+    "menu": "Menu",
+    "kindA": "Academy",
+    "kindP": "Journey",
+    "kindO": "Tools",
+    "kindLegend": "Content type",
+    "catalog": "Catalogue & resources",
+    "academy": "Academy"
   },
   "common": {
     "login": "Login",
@@ -349,7 +355,8 @@
     "cChief": "C-CHIEF Leadership",
     "cChiefDesc": "Periodic table of C-Suite roles. Executive diagnostic.",
     "aiBusiness": "AI Business",
-    "aiBusinessDesc": "Artificial intelligence applied to business. Strategies, tools and case studies."
+    "aiBusinessDesc": "Artificial intelligence applied to business. Strategies, tools and case studies.",
+    "effectuationDesc": "Saras Sarasvathy: starting a venture from the means you already have."
   },
   "startupMontage": {
     "eliteFormation": "Elite Course",

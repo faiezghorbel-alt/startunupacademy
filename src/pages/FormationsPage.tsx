@@ -13,6 +13,7 @@ import FormationEvaluationForm from "@/components/formation/FormationEvaluationF
 import TrainerAppGenerator from "@/components/formation/TrainerAppGenerator";
 import FormationEvaluationSpace from "@/components/formation/FormationEvaluationSpace";
 import MindMapGenerator from "@/components/formation/MindMapGenerator";
+import { KindBadge, KindLegend } from "@/components/navigation/KindBadge";
 
 const FormationsPage = () => {
   const { t } = useTranslation();
@@ -22,6 +23,7 @@ const FormationsPage = () => {
     { title: t("formations.startupMontage"), description: t("formations.startupMontageDesc"), href: "/formation/startup-montage", icon: "🎓", gradient: "from-violet-600 via-purple-600 to-indigo-700", duration: "12 " + t("formationsPage.hours"), modules: 6, level: t("formationsPage.expert"), isNew: true, isFeatured: true },
     { title: t("formationsPage.platformStrategy"), description: t("formationsPage.platformStrategyDesc"), href: "/formation/platform-strategy", icon: "🌐", gradient: "from-blue-600 via-indigo-600 to-blue-700", duration: "10 " + t("formationsPage.hours"), modules: 40, level: t("formationsPage.expert"), isNew: true },
     { title: t("formationsPage.bmcVsLean"), description: t("formationsPage.bmcVsLeanDesc"), href: "/formation/bm-comparison", icon: "⚖️", gradient: "from-rose-600 via-pink-600 to-rose-700", duration: "4 " + t("formationsPage.hours"), modules: 5, level: t("formationsPage.expert") },
+    { title: "Effectuation", description: t("formationsPage.effectuationDesc"), href: "/formation/effectuation", icon: "🐦", gradient: "from-amber-600 via-orange-600 to-amber-700" },
     { title: "Design Thinking", description: t("formations.designThinkingDesc"), href: "/formation/design-thinking", icon: "🎨", gradient: "from-purple-600 via-fuchsia-600 to-purple-700", duration: "8 " + t("formationsPage.hours"), modules: 12, level: t("formationsPage.beginner") },
     { title: "Lean Canvas", description: t("formations.leanCanvasDesc"), href: "/formation/lean-canvas", icon: "📋", gradient: "from-emerald-600 via-teal-600 to-emerald-700", duration: "6 " + t("formationsPage.hours"), modules: 10, level: t("formationsPage.intermediate") },
     { title: "Growth Hacking", description: t("formations.growthHackingDesc"), href: "/formation/growth-hacking", icon: "🚀", gradient: "from-orange-600 via-amber-600 to-orange-700", duration: "16 " + t("formationsPage.hours"), modules: 14, level: t("formationsPage.advanced") },
@@ -141,6 +143,7 @@ const FormationsPage = () => {
                 <div>
                   <h2 className="text-2xl font-bold text-foreground mb-2">{t("formationsPage.startunupFormations")}</h2>
                   <p className="text-muted-foreground mb-6">{t("formationsPage.startunupDesc")}</p>
+                  <KindLegend className="mb-2" />
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {others.map((formation, index) => (
@@ -151,15 +154,18 @@ const FormationsPage = () => {
                           <div className={`h-1.5 bg-gradient-to-r ${formation.gradient}`} />
                           <div className="p-6">
                             {formation.isNew && <Badge className="absolute top-5 right-14 bg-rose-500/10 text-rose-500 border-rose-500/20 text-xs">{t("common.new")}</Badge>}
-                            <div className="text-3xl mb-4">{formation.icon}</div>
+                            <div className="mb-4 flex items-center justify-between gap-2">
+                              <span className="text-3xl">{formation.icon}</span>
+                              <KindBadge kind="A" />
+                            </div>
                             <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{formation.title}</h3>
                             <p className="text-sm text-muted-foreground mb-5 line-clamp-2 leading-relaxed">{formation.description}</p>
-                            <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
-                              <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{formation.duration}</span>
-                              <span className="flex items-center gap-1"><Layers className="h-3.5 w-3.5" />{formation.modules} mod.</span>
+                            <div className="flex min-h-4 items-center gap-3 text-xs text-muted-foreground mb-4">
+                              {formation.duration && <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{formation.duration}</span>}
+                              {formation.modules && <span className="flex items-center gap-1"><Layers className="h-3.5 w-3.5" />{formation.modules} mod.</span>}
                             </div>
                             <div className="flex items-center justify-between">
-                              <Badge variant="outline" className={`text-xs ${getLevelColor(formation.level)}`}>{formation.level}</Badge>
+                              {formation.level ? <Badge variant="outline" className={`text-xs ${getLevelColor(formation.level)}`}>{formation.level}</Badge> : <span />}
                               <span className="flex items-center gap-1 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                                 {t("common.discover")} <ArrowRight className="h-3.5 w-3.5" />
                               </span>

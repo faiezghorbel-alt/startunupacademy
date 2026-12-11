@@ -51,7 +51,7 @@ const slideSources: { slides: any[]; formation: string; href: string }[] = [
   { slides: BMI_SLIDES, formation: 'Business Model Innovation', href: '/formation/business-model' },
   { slides: LEAN_STARTUP_SLIDES, formation: 'Lean Startup', href: '/startups' },
   { slides: OMC_SLIDES, formation: 'Operating Model Canvas', href: '/formation/operating-model' },
-  { slides: effectuationSlidesData, formation: 'Effectuation', href: '/fondements/effectuation' },
+  { slides: effectuationSlidesData, formation: 'Effectuation', href: '/formation/effectuation' },
   { slides: startupProgramSlidesData, formation: 'Startup Program Design', href: '/ecosysteme' },
 ];
 
@@ -77,7 +77,7 @@ const formations: SearchResult[] = [
   { id: 'f-bc', title: 'BMC vs Lean Canvas', description: 'Analyse comparative des deux méthodologies', category: 'formation', categoryLabel: 'Formation', href: '/formation/bm-comparison', keywords: ['bmc', 'lean canvas', 'comparaison'] },
   { id: 'f-cc', title: 'C-CHIEF Leadership', description: 'Tableau périodique des rôles C-Suite', category: 'formation', categoryLabel: 'Formation', href: '/c-chief', keywords: ['c-suite', 'leadership', 'ceo', 'cto', 'cfo'] },
   { id: 'f-sl', title: 'Student Startup Lab', description: 'Discipline Entrepreneuriale', category: 'formation', categoryLabel: 'Formation', href: '/startups', keywords: ['startup lab', 'entrepreneuriat', 'étudiants'] },
-  { id: 'f-ef', title: 'Effectuation', description: 'Saras Sarasvathy - Entrepreneuriat', category: 'formation', categoryLabel: 'Formation', href: '/fondements/effectuation', keywords: ['effectuation', 'sarasvathy', 'bird in hand'] },
+  { id: 'f-ef', title: 'Effectuation', description: 'Saras Sarasvathy - Entrepreneuriat', category: 'formation', categoryLabel: 'Formation', href: '/formation/effectuation', keywords: ['effectuation', 'sarasvathy', 'bird in hand'] },
   { id: 'f-mt', title: 'Montage des Startups', description: 'De l\'idée au lancement', category: 'formation', categoryLabel: 'Formation', href: '/formation/startup-montage', keywords: ['montage', 'startup', 'lancement'] },
   { id: 'f-lo', title: 'Operating Model des Licornes', description: 'Marketing des licornes françaises', category: 'formation', categoryLabel: 'Formation', href: '/formation/operating-model', keywords: ['licorne', 'marketing', 'alan', 'payfit', 'contentsquare'] },
   { id: 'f-gbm', title: 'Entrepreneuriat Vert', description: 'Innovation durable et business models verts', category: 'formation', categoryLabel: 'Formation', href: '/formation/business-model', keywords: ['vert', 'durable', 'green', 'environnement', 'ecologie'] },

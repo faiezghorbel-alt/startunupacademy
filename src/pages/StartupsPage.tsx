@@ -544,7 +544,7 @@ const StartupsPage = () => {
                     </div>
                   </button>
                   <Link
-                    to="/fondements/effectuation"
+                    to="/formation/effectuation"
                     className="px-6 py-3 rounded-xl font-semibold transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:shadow-lg hover:scale-105"
                   >
                     <div className="flex items-center gap-2">

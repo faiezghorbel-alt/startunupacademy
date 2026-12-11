@@ -8,6 +8,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SearchDialog from "@/components/SearchDialog";
 import NotificationBell from "@/components/NotificationBell";
 import StageContextBar from "@/components/navigation/StageContextBar";
+import { KindBadge, KindLegend } from "@/components/navigation/KindBadge";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -72,7 +73,6 @@ const Header = () => {
   };
 
   const simpleGroups: { key: string; label: string; items: NavItem[] }[] = [
-    { key: "academy", label: t("nav.academy", "Académie"), items: ACADEMY_NAV },
     { key: "ecosystem", label: t("nav.ecosystemTn", "Écosystème Tunisie"), items: ECOSYSTEM_NAV },
     { key: "community", label: t("nav.community", "Communauté"), items: COMMUNITY_NAV },
   ];
@@ -98,6 +98,25 @@ const Header = () => {
     </li>
   );
 
+  const academyLink = (item: NavItem) => (
+    <li key={item.to + item.title}>
+      <NavigationMenuLink asChild>
+        <Link
+          to={item.to}
+          title={item.desc}
+          aria-current={isCurrent(item.to) ? "page" : undefined}
+          className={cn(
+            "flex min-h-9 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-accent focus:bg-accent focus:outline-none",
+            isCurrent(item.to) && "bg-accent"
+          )}
+        >
+          {item.kind && <KindBadge kind={item.kind} />}
+          <span className="min-w-0">{item.title}</span>
+        </Link>
+      </NavigationMenuLink>
+    </li>
+  );
+
   const mobileLink = (item: NavItem) => (
     <li key={item.to + item.title}>
       <Link
@@ -105,10 +124,11 @@ const Header = () => {
         onClick={closeMobile}
         aria-current={isCurrent(item.to) ? "page" : undefined}
         className={cn(
-          "flex min-h-11 items-center rounded-md px-3 text-sm text-foreground hover:bg-accent",
+          "flex min-h-11 items-center gap-2 rounded-md px-3 text-sm text-foreground hover:bg-accent",
           isCurrent(item.to) && "bg-accent font-medium"
         )}
       >
+        {item.kind && <KindBadge kind={item.kind} />}
         {item.title}
       </Link>
     </li>
@@ -116,7 +136,7 @@ const Header = () => {
 
   const stageHeading = (id: number, title: string) => (
     <span className="flex flex-wrap items-center gap-2">
-      <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         {t("nav.stageLabel", "Stade")} {id}
       </span>
       {recommendedStage === id && (
@@ -136,7 +156,7 @@ const Header = () => {
             <img src={logoStartunup} alt="StarTunUp Academy" className="h-10 w-auto" />
           </Link>
 
-          {/* Desktop: 5 main entries */}
+          {/* Desktop: 4 main entries */}
           <NavigationMenu className="hidden flex-1 justify-center xl:flex">
             <NavigationMenuList className="gap-0.5">
               <NavigationMenuItem>
@@ -153,19 +173,26 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="px-3 text-primary">
-                  {t("nav.journeyTools", "Parcours & Outils")}
-                </NavigationMenuTrigger>
+                <NavigationMenuTrigger className="px-3 text-primary">{t("nav.academy", "Académie")}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="grid w-[560px] grid-cols-2 gap-4 p-5 xl:w-[920px] xl:grid-cols-4">
-                    {JOURNEY_NAV.map((s) => (
-                      <section key={s.id} aria-label={s.title}>
-                        <div className={cn("mb-2 ps-3", POLE_LINE[s.pole])}>
-                          {stageHeading(s.id, t(s.titleKey, s.title))}
+                  <div className="w-[980px] p-5" data-testid="academy-menu">
+                    <KindLegend className="mb-4 border-b border-border pb-3" />
+                    <div className="grid grid-cols-5 gap-4">
+                      {JOURNEY_NAV.map((s) => (
+                        <section key={s.id} aria-label={s.title}>
+                          <div className={cn("mb-2 ps-3", POLE_LINE[s.pole])}>
+                            {stageHeading(s.id, t(s.titleKey, s.title))}
+                          </div>
+                          <ul className="space-y-0.5">{s.items.map(academyLink)}</ul>
+                        </section>
+                      ))}
+                      <section aria-label={t("nav.catalog", "Catalogue & ressources")}>
+                        <div className="mb-2 border-s-4 border-s-border ps-3">
+                          <span className="text-sm font-semibold text-primary">{t("nav.catalog", "Catalogue & ressources")}</span>
                         </div>
-                        <ul className="space-y-0.5">{s.items.map(menuLink)}</ul>
+                        <ul className="space-y-0.5">{ACADEMY_NAV.map(academyLink)}</ul>
                       </section>
-                    ))}
+                    </div>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -304,12 +331,13 @@ const Header = () => {
                 {t("nav.myProject", "Mon Projet")}
               </Link>
 
-              <Accordion type="single" collapsible defaultValue="journey">
-                <AccordionItem value="journey">
+              <Accordion type="single" collapsible defaultValue="academy">
+                <AccordionItem value="academy">
                   <AccordionTrigger className="min-h-11 px-3 text-sm font-semibold text-primary">
-                    {t("nav.journeyTools", "Parcours & Outils")}
+                    {t("nav.academy", "Académie")}
                   </AccordionTrigger>
                   <AccordionContent className="space-y-4">
+                    <KindLegend className="px-3" />
                     {JOURNEY_NAV.map((s) => (
                       <section key={s.id} aria-label={s.title}>
                         <div className={cn("mb-1 ms-3 ps-3", POLE_LINE[s.pole])}>
@@ -318,6 +346,12 @@ const Header = () => {
                         <ul>{s.items.map(mobileLink)}</ul>
                       </section>
                     ))}
+                    <section aria-label={t("nav.catalog", "Catalogue & ressources")}>
+                      <div className="mb-1 ms-3 border-s-4 border-s-border ps-3">
+                        <span className="text-sm font-semibold text-primary">{t("nav.catalog", "Catalogue & ressources")}</span>
+                      </div>
+                      <ul>{ACADEMY_NAV.map(mobileLink)}</ul>
+                    </section>
                   </AccordionContent>
                 </AccordionItem>
                 {simpleGroups.map((g) => (
