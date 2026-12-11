@@ -1408,6 +1408,7 @@ export type Database = {
           min_amount_tnd: number | null
           name: string
           organization: string
+          owner_id: string | null
           regional_priority: boolean | null
           sectors: string[] | null
           stages: string[] | null
@@ -1437,6 +1438,7 @@ export type Database = {
           min_amount_tnd?: number | null
           name: string
           organization: string
+          owner_id?: string | null
           regional_priority?: boolean | null
           sectors?: string[] | null
           stages?: string[] | null
@@ -1465,6 +1467,7 @@ export type Database = {
           min_amount_tnd?: number | null
           name?: string
           organization?: string
+          owner_id?: string | null
           regional_priority?: boolean | null
           sectors?: string[] | null
           stages?: string[] | null
@@ -4409,6 +4412,20 @@ export type Database = {
         }[]
       }
       get_latest_quiz_id: { Args: { p_formation_id: string }; Returns: string }
+      get_owned_program_applications: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          amount_requested_tnd: number
+          created_at: string
+          id: string
+          program_id: string
+          program_name: string
+          stage_at_submission: string
+          status: string
+          submission_date: string
+          updated_at: string
+        }[]
+      }
       get_quiz_questions_safe: {
         Args: { p_formation_id: string }
         Returns: Json

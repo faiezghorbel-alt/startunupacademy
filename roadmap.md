@@ -28,9 +28,10 @@
 - Completed: banner with single next step, 3 indicators, weekly actions (max 3, gated by access), projects with block reason, agenda, quick-access row, collapsible weighted health score, 7-entry menu (desktop only), fr/ar/en; checked signed in with sample data at 1440 and 390 px in the three languages.
 - Not done: the language switcher only offers French and Arabic, so English shows only when the browser or saved preference is English.
 
-## Role views of Mission Control (mentor, investor, incubator) — plan shown, awaiting owner's go-ahead
-- Source brief: /mnt/user-uploads/projects/5e63dcca-d19d-44bd-89ba-6c9ac65521cc/Enrichis_les_trois_vues_par_rôle_de_Mission_pasted.md
-- Blocker to settle: funding_programs has no owner column and funding_applications are readable only by their author or an admin.
+## Role views of Mission Control (mentor, investor, incubator)
+- Completed: three views (4 indicators, "À traiter", shortcuts, fr/ar/en); mentor accept/refuse; investor deadlines, NDAs and 5 latest public deals; incubator on owned programs (admin: all programs); program owner chosen by the admin in the programs manager.
+- Not checked: with real saved records (database is empty) — checked signed in with sample data and no write; the owner picker of the admin programs manager was not opened in the browser.
+- Not done: program owners read submitted applications without the founder's identity and cannot change their status; incubators cannot create programs themselves.
 
 ## Display fixes, AI security and access rule (owner validated)
 - Completed: 8 display fixes (touch targets, onboarding contrast, manifest shortcut, /a-propos, duplicate card, footer, single name, compact cookie banner), checked at 390 px in French and Arabic.

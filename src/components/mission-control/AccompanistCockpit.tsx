@@ -179,7 +179,7 @@ export default function AccompanistCockpit({ userId, role, roles, activeRole, on
           </TabsList>
 
           <TabsContent value="pipeline" className="mt-4 space-y-4">
-            {role === "incubator" && <IncubatorView />}
+            {role === "incubator" && <IncubatorView userId={userId} />}
             <Foldable title="Pipeline des candidatures" defaultOpen>
               <ApplicationsPipeline key={programId ?? ALL} programId={programId} />
             </Foldable>
@@ -205,7 +205,7 @@ export default function AccompanistCockpit({ userId, role, roles, activeRole, on
           </TabsContent>
 
           <TabsContent value="deals" className="mt-4 space-y-4">
-            {role === "investor" && <InvestorView />}
+            {role === "investor" && <InvestorView userId={userId} />}
             <Foldable title="Pipeline des deals" defaultOpen>
               <DealsPipeline userId={userId} />
             </Foldable>

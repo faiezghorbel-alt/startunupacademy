@@ -1,111 +1,126 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CalendarClock, GraduationCap, Inbox, Star, Users, Calendar } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { GraduationCap, Calendar, Star, Users, ArrowRight, MessageSquare } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { completedSessionsCount, sessionStatusLabel, upcomingSessions } from "@/lib/missionControl";
+import { accompaniedStartups, dateLocale, pendingRequests, sessionsThisWeek } from "@/lib/accompanistCockpit";
+import { EmptyState, Indicators, Shortcuts, TodoBlock, ViewError, scrollToSection } from "./ViewParts";
 
+const SESSIONS_TAB = "/mission-control?role=mentor&tab=sessions";
+
+/** Mentor view: four indicators, pending requests to answer, shortcuts. Reads only the mentor's own sessions. */
 const MentorView = ({ userId }: { userId: string }) => {
-  const [stats, setStats] = useState({ sessions: 0, pending: 0, rating: 0, reviews: 0 });
-  const [upcoming, setUpcoming] = useState<any[]>([]);
+  const { t, i18n } = useTranslation();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [busy, setBusy] = useState<string | null>(null);
+  const locale = dateLocale(i18n.language);
+  const v = (key: string, opts?: Record<string, unknown>) => t(`missionControl.views.${key}`, opts) as string;
 
-  useEffect(() => {
-    (async () => {
-      const { data: mentor } = await supabase.from("mentors").select("id, avg_rating, reviews_count").eq("user_id", userId).maybeSingle();
-      if (!mentor) return;
-      const { data: sess } = await supabase.from("mentor_sessions")
-        .select("*").eq("mentor_id", mentor.id).order("scheduled_at", { ascending: true });
-      const list = sess || [];
-      setStats({
-        sessions: completedSessionsCount(list),
-        pending: list.filter(s => s.status === "pending").length,
-        rating: Number(mentor.avg_rating || 0),
-        reviews: mentor.reviews_count || 0,
-      });
-      setUpcoming(upcomingSessions(list).slice(0, 5));
-    })();
-  }, [userId]);
+  const query = useQuery({
+    queryKey: ["accompanist", "mentor-view", userId],
+    queryFn: async () => {
+      const { data: mentor, error: mentorError } = await supabase.from("mentors").select("id, avg_rating, reviews_count").eq("user_id", userId).maybeSingle();
+      if (mentorError) throw mentorError;
+      if (!mentor) return { mentor: null, sessions: [] };
+      const { data, error } = await supabase
+        .from("mentor_sessions")
+        .select("id, startup_user_id, scheduled_at, status, agenda, duration_minutes")
+        .eq("mentor_id", mentor.id)
+        .order("scheduled_at", { ascending: true });
+      if (error) throw error;
+      return { mentor, sessions: data || [] };
+    },
+  });
 
-  const kpis = [
-    { label: "Sessions complétées", value: stats.sessions, icon: GraduationCap, color: "text-emerald-600 bg-emerald-500/10" },
-    { label: "Demandes en attente", value: stats.pending, icon: MessageSquare, color: "text-amber-600 bg-amber-500/10" },
-    { label: "Note moyenne", value: stats.rating ? stats.rating.toFixed(1) : "—", icon: Star, color: "text-yellow-600 bg-yellow-500/10" },
-    { label: "Avis reçus", value: stats.reviews, icon: Users, color: "text-violet-600 bg-violet-500/10" },
-  ];
+  const answer = async (id: string, status: "confirmed" | "cancelled") => {
+    setBusy(id);
+    const { error } = await supabase.from("mentor_sessions").update({ status }).eq("id", id).eq("status", "pending");
+    setBusy(null);
+    if (error) {
+      toast({ title: v("mentor.actionError"), variant: "destructive" });
+      return;
+    }
+    toast({ title: v(status === "confirmed" ? "mentor.accepted" : "mentor.refused") });
+    queryClient.invalidateQueries({ queryKey: ["accompanist"] });
+  };
+
+  const shortcuts = (
+    <Shortcuts
+      items={[
+        { to: `${SESSIONS_TAB}#startups-accompagnees`, onClick: scrollToSection("startups-accompagnees"), icon: Users, title: v("mentor.scStartups"), desc: v("mentor.scStartupsDesc") },
+        { to: `${SESSIONS_TAB}#sessions-disponibilites`, onClick: scrollToSection("sessions-disponibilites"), icon: Calendar, title: v("mentor.scAgenda"), desc: v("mentor.scAgendaDesc") },
+        { to: "/mentors", icon: GraduationCap, title: v("mentor.scDirectory"), desc: v("mentor.scDirectoryDesc") },
+      ]}
+    />
+  );
+
+  if (query.isError) return <ViewError />;
+
+  if (!query.isLoading && !query.data?.mentor) {
+    return (
+      <div className="space-y-6" data-testid="mentor-view">
+        <Card data-testid="mentor-no-profile">
+          <EmptyState
+            title={v("mentor.noProfileTitle")}
+            text={v("mentor.noProfileDesc")}
+            action={{ label: v("mentor.noProfileAction"), to: `${SESSIONS_TAB}#sessions-disponibilites`, onClick: scrollToSection("sessions-disponibilites") }}
+          />
+        </Card>
+        {shortcuts}
+      </div>
+    );
+  }
+
+  const sessions = query.data?.sessions || [];
+  const pending = pendingRequests(sessions);
+  const rating = Number(query.data?.mentor?.avg_rating || 0);
+  const reviews = query.data?.mentor?.reviews_count || 0;
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {kpis.map(k => (
-          <Card key={k.label} className="p-4">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wide">{k.label}</p>
-                <p className="text-2xl font-bold mt-1">{k.value}</p>
-              </div>
-              <div className={`h-9 w-9 rounded-lg flex items-center justify-center ${k.color}`}>
-                <k.icon className="h-5 w-5" />
-              </div>
-            </div>
-          </Card>
-        ))}
-      </div>
+    <div className="space-y-6" data-testid="mentor-view">
+      <Indicators
+        loading={query.isLoading}
+        items={[
+          { id: "week", label: v("mentor.kpiWeek"), value: sessionsThisWeek(sessions).length, detail: v("mentor.kpiWeekSub"), icon: CalendarClock },
+          { id: "pending", label: v("mentor.kpiPending"), value: pending.length, detail: v("mentor.kpiPendingSub"), icon: Inbox, alert: pending.length > 0 },
+          { id: "startups", label: v("mentor.kpiStartups"), value: accompaniedStartups(sessions), detail: v("mentor.kpiStartupsSub"), icon: Users },
+          { id: "rating", label: v("mentor.kpiRating"), value: rating ? rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "—", detail: reviews ? v("mentor.kpiRatingSub", { count: reviews }) : v("mentor.kpiRatingNone"), icon: Star },
+        ]}
+      />
 
-      <div className="grid md:grid-cols-3 gap-3">
-        <Link to="/mission-control?role=mentor&tab=sessions#startups-accompagnees" className="group rounded-xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-violet-500/5 p-4 hover:shadow-md transition">
-          <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-lg bg-primary/15 flex items-center justify-center"><Users className="h-5 w-5 text-primary" /></div>
-            <div className="flex-1"><p className="font-semibold text-sm">Mes startups mentorées</p><p className="text-[11px] text-muted-foreground">Notes privées & progression</p></div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition" />
-          </div>
-        </Link>
-        <Link to="/mission-control?role=mentor&tab=sessions#sessions-disponibilites" className="group rounded-xl border-2 border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-orange-500/5 p-4 hover:shadow-md transition">
-          <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-lg bg-amber-500/15 flex items-center justify-center"><Calendar className="h-5 w-5 text-amber-600" /></div>
-            <div className="flex-1"><p className="font-semibold text-sm">Mon agenda</p><p className="text-[11px] text-muted-foreground">Disponibilités & sessions</p></div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition" />
-          </div>
-        </Link>
-        <Link to="/mentors" className="group rounded-xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 p-4 hover:shadow-md transition">
-          <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-lg bg-emerald-500/15 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-emerald-600" /></div>
-            <div className="flex-1"><p className="font-semibold text-sm">Ma fiche annuaire</p><p className="text-[11px] text-muted-foreground">Visibilité publique</p></div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition" />
-          </div>
-        </Link>
-      </div>
+      <TodoBlock
+        icon={Inbox}
+        description={v("mentor.todoDesc")}
+        count={pending.length}
+        loading={query.isLoading}
+        empty={v("mentor.empty")}
+        emptyAction={{ label: v("mentor.emptyAction"), to: `${SESSIONS_TAB}#sessions-disponibilites`, onClick: scrollToSection("sessions-disponibilites") }}
+      >
+        <ul className="divide-y">
+          {pending.map((s) => (
+            <li key={s.id} className="flex flex-wrap items-center gap-3 py-3" data-testid="mentor-request">
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium break-words">{s.agenda || v("mentor.session")}</p>
+                <p className="text-xs text-muted-foreground">
+                  {new Date(s.scheduled_at).toLocaleString(locale, { dateStyle: "full", timeStyle: "short" })}
+                  {" · "}{v("mentor.minutes", { count: s.duration_minutes })}
+                  {" · "}<span className="font-medium text-status-warning">{v("status.pending")}</span>
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <Button size="sm" disabled={busy === s.id} onClick={() => answer(s.id, "confirmed")}>{v("mentor.accept")}</Button>
+                <Button size="sm" variant="outline" disabled={busy === s.id} onClick={() => answer(s.id, "cancelled")}>{v("mentor.refuse")}</Button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </TodoBlock>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base"><Calendar className="h-4 w-4 text-primary" /> Prochaines sessions</CardTitle>
-          <CardDescription>Vos sessions confirmées ou en attente de validation</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {upcoming.length === 0 ? (
-            <div className="text-center py-6">
-              <p className="text-sm text-muted-foreground mb-3">Aucune session planifiée pour l'instant.</p>
-              <Button asChild size="sm" variant="outline"><Link to="/mission-control?role=mentor&tab=sessions#startups-accompagnees">Ouvrir le tableau de bord coach</Link></Button>
-            </div>
-          ) : (
-            <ul className="space-y-2">
-              {upcoming.map(s => (
-                <li key={s.id} className="flex justify-between items-center text-sm p-2.5 rounded-md bg-muted/30">
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium truncate">{s.topic || "Session"}</p>
-                    <p className="text-xs text-muted-foreground truncate">{new Date(s.scheduled_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</p>
-                  </div>
-                  <div className="text-end shrink-0 ms-2">
-                    <p className="text-xs font-medium">{new Date(s.scheduled_at).toLocaleDateString("fr-FR")}</p>
-                    <Badge variant="outline" className="text-[10px]">{sessionStatusLabel(s.status)}</Badge>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+      {shortcuts}
     </div>
   );
 };

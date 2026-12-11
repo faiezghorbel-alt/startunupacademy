@@ -32,7 +32,11 @@ interface Program {
   is_active: boolean | null;
   difficulty: string | null;
   is_rolling: boolean | null;
+  /** Account of the incubator that owns the program; null = platform catalogue entry. */
+  owner_id?: string | null;
 }
+
+const NO_OWNER = "none";
 
 const empty: Partial<Program> = {
   name: "", organization: "", type: "grant", sectors: [], stages: [],
@@ -45,7 +49,12 @@ const FundingProgramsManager = () => {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Partial<Program>>(empty);
   const [saving, setSaving] = useState(false);
+  const [accounts, setAccounts] = useState<{ user_id: string; email: string | null; full_name: string | null }[]>([]);
   const { toast } = useToast();
+  const ownerLabel = (id?: string | null) => {
+    const a = accounts.find((x) => x.user_id === id);
+    return a ? a.full_name || a.email || id : null;
+  };
 
   const load = async () => {
     setLoading(true);
@@ -55,7 +64,11 @@ const FundingProgramsManager = () => {
     setLoading(false);
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    // Accounts an administrator can name as owner of a program.
+    supabase.rpc("get_users_with_roles").then(({ data }) => setAccounts((data as any) || []));
+  }, []);
 
   const save = async () => {
     if (!editing.name || !editing.organization) {
@@ -125,6 +138,16 @@ const FundingProgramsManager = () => {
                 </div>
                 <div><Label>Montant min (TND)</Label><Input type="number" value={editing.min_amount_tnd || ""} onChange={(e) => setEditing({ ...editing, min_amount_tnd: Number(e.target.value) })} /></div>
                 <div><Label>Montant max (TND)</Label><Input type="number" value={editing.max_amount_tnd || ""} onChange={(e) => setEditing({ ...editing, max_amount_tnd: Number(e.target.value) })} /></div>
+                <div className="col-span-2"><Label>Propriétaire (incubateur responsable)</Label>
+                  <Select value={editing.owner_id || NO_OWNER} onValueChange={(v) => setEditing({ ...editing, owner_id: v === NO_OWNER ? null : v })}>
+                    <SelectTrigger aria-label="Propriétaire du programme"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={NO_OWNER}>Aucun (catalogue de la plateforme)</SelectItem>
+                      {accounts.map((a) => <SelectItem key={a.user_id} value={a.user_id}>{a.full_name ? `${a.full_name} · ${a.email}` : a.email}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                  <p className="mt-1 text-xs text-muted-foreground">Le propriétaire voit dans Mission Control les candidatures envoyées à ce programme.</p>
+                </div>
                 <div className="col-span-2"><Label>Secteurs (virgules)</Label><Input value={editing.sectors as any || ""} onChange={(e) => setEditing({ ...editing, sectors: e.target.value as any })} placeholder="Fintech, AgriTech, HealthTech" /></div>
                 <div className="col-span-2"><Label>Stages (virgules)</Label><Input value={editing.stages as any || ""} onChange={(e) => setEditing({ ...editing, stages: e.target.value as any })} placeholder="ideation, mvp, growth" /></div>
                 <div className="col-span-2"><Label>Gouvernorats ciblés (virgules, vide = national)</Label><Input value={editing.target_governorates as any || ""} onChange={(e) => setEditing({ ...editing, target_governorates: e.target.value as any })} placeholder="Kasserine, Sidi Bouzid, Gafsa" /></div>
@@ -169,6 +192,7 @@ const FundingProgramsManager = () => {
                     {p.equity_required && <Badge variant="outline" className="text-amber-600">Equity</Badge>}
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">{p.organization}</p>
+                  {ownerLabel(p.owner_id) && <p className="text-xs text-muted-foreground mt-1">Propriétaire : {ownerLabel(p.owner_id)}</p>}
                   {(p.min_amount_tnd || p.max_amount_tnd) && (
                     <p className="text-xs text-muted-foreground mt-1">
                       {p.min_amount_tnd?.toLocaleString()} - {p.max_amount_tnd?.toLocaleString()} TND
