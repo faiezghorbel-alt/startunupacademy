@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "react-router-dom";
 
 interface ForumPost {
   id: string;
@@ -43,9 +44,11 @@ const MarketplaceForum = () => {
   const [replies, setReplies] = useState<any[]>([]);
   const [replyContent, setReplyContent] = useState("");
 
-  useEffect(() => { fetchPosts(); }, []);
+  // Reading the forum requires a signed-in member (enforced by the database).
+  useEffect(() => { fetchPosts(); }, [user?.id]);
 
   const fetchPosts = async () => {
+    if (!user) { setPosts([]); setLoading(false); return; }
     setLoading(true);
     const { data } = await supabase
       .from("marketplace_forum_posts")
@@ -180,7 +183,13 @@ const MarketplaceForum = () => {
         )}
       </AnimatePresence>
 
-      {loading ? (
+      {!user ? (
+        <div className="text-center py-16">
+          <MessageCircle className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
+          <p className="text-muted-foreground mb-4">Connectez-vous pour lire les discussions du forum.</p>
+          <Button asChild><Link to="/auth">Se connecter</Link></Button>
+        </div>
+      ) : loading ? (
         <div className="text-center py-12"><Loader2 className="h-8 w-8 animate-spin mx-auto text-muted-foreground" /></div>
       ) : posts.length === 0 ? (
         <div className="text-center py-16">

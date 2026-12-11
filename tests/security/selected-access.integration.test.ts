@@ -62,6 +62,14 @@ describe("selected Cloud read protections", () => {
     expect(await anonymousRead("forum_threads")).toEqual([]);
   });
 
+  it("requires sign-in before reading marketplace forum posts", async () => {
+    expect(await anonymousRead("marketplace_forum_posts")).toEqual([]);
+  });
+
+  it("requires sign-in before reading marketplace forum replies", async () => {
+    expect(await anonymousRead("marketplace_forum_replies")).toEqual([]);
+  });
+
   it.each([
     ["get_safe_forum_threads", {}],
     ["get_latest_quiz_id", { p_formation_id: "00000000-0000-0000-0000-000000000000" }],
