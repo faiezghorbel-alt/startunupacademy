@@ -1,63 +1,71 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Map, FileText, GraduationCap, Users, Calendar, Wallet, Network, Sparkles, ArrowRight, TrendingUp, BookOpen, LogOut, Target, Layers, Activity, Flame, Briefcase, LineChart, ShieldCheck, LayoutDashboard, AlertTriangle, RefreshCw } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
+  Map, FileText, GraduationCap, Users, Calendar, Wallet, Network, ArrowRight, TrendingUp, LogOut, Target, Layers,
+  Briefcase, LineChart, ShieldCheck, LayoutDashboard, AlertTriangle, RefreshCw, CalendarClock, Send, ChevronDown,
+  MessagesSquare, CheckCircle2, Plus, Ban, type LucideIcon,
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { RadialBarChart, RadialBar, ResponsiveContainer, PolarAngleAxis } from "recharts";
 import { supabase } from "@/integrations/supabase/client";
-import { SidebarProvider, Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, SidebarHeader } from "@/components/ui/sidebar";
+import { SidebarProvider, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, SidebarHeader } from "@/components/ui/sidebar";
 import type { RoleType } from "@/hooks/useUserRoles";
 import RoleSwitcher from "@/components/mission-control/RoleSwitcher";
-import { completedSessionsCount, createThrottledRefresh, joinFilled, upcomingSessions } from "@/lib/missionControl";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  completedSessionsCount, createThrottledRefresh, daysUntil, healthScore, healthTone, joinFilled, nextDeadline,
+  openApplicationsCount, upcomingSessions, weeklyActions,
+  type ActionTone, type HealthParts, type HealthTone, type WeeklyActionId,
+} from "@/lib/missionControl";
+import { cn } from "@/lib/utils";
 
-
-const NAV = [
-  { title: "Mission Control", icon: LayoutDashboard, url: "/mission-control" },
-  { title: "Mon Parcours", icon: Map, url: "/roadmap" },
-  { title: "Cockpit Projet", icon: Target, url: "/dashboard" },
-  { title: "Mes données", icon: FileText, url: "/profil/donnees" },
-  { title: "Mes Programmes", icon: GraduationCap, url: "/formations" },
-  { title: "Pôle Stratégique", icon: Layers, url: "/pole-strategique" },
-  { title: "Mentorat", icon: Calendar, url: "/mentors" },
-  { title: "Financement", icon: Wallet, url: "/financement" },
-  { title: "Deal Room", icon: Briefcase, url: "/deal-room" },
-  { title: "Communauté", icon: Network, url: "/communaute" },
-  { title: "Market Intel", icon: LineChart, url: "/market-intelligence" },
-  { title: "Consentements", icon: ShieldCheck, url: "/profil/consentement" },
+/** The seven entries of the founder menu. */
+const NAV: Array<{ key: string; icon: LucideIcon; url: string }> = [
+  { key: "home", icon: LayoutDashboard, url: "/mission-control" },
+  { key: "project", icon: Target, url: "/dashboard" },
+  { key: "formations", icon: GraduationCap, url: "/formations" },
+  { key: "mentoring", icon: Calendar, url: "/mentors" },
+  { key: "funding", icon: Wallet, url: "/financement" },
+  { key: "dealRoom", icon: Briefcase, url: "/deal-room" },
+  { key: "community", icon: Network, url: "/communaute" },
 ];
 
-const ALL_MODULES = [
-  { id: "parcours", title: "Mon Parcours", url: "/roadmap", icon: Map, color: "text-blue-600" },
-  { id: "programs", title: "Formations", url: "/formations", icon: GraduationCap, color: "text-violet-600" },
-  { id: "strategic", title: "Pôle Stratégique", url: "/pole-strategique", icon: Layers, color: "text-fuchsia-600" },
-  { id: "mentoring", title: "Mentorat", url: "/mentors", icon: Users, color: "text-amber-600" },
-  { id: "funding", title: "Financement", url: "/financement", icon: Wallet, color: "text-emerald-600" },
-  { id: "dealroom", title: "Deal Room", url: "/deal-room", icon: Briefcase, color: "text-rose-600" },
-  { id: "community", title: "Communauté", url: "/communaute", icon: Network, color: "text-sky-600" },
-  { id: "market", title: "Market Intel", url: "/market-intelligence", icon: LineChart, color: "text-orange-600" },
-] as const;
+/** Pages that left the menu stay one tap away in the quick-access row. */
+const QUICK: Array<{ key: string; icon: LucideIcon; url: string; needsStrategicAccess?: boolean }> = [
+  { key: "roadmap", icon: Map, url: "/roadmap" },
+  { key: "strategic", icon: Layers, url: "/pole-strategique", needsStrategicAccess: true },
+  { key: "market", icon: LineChart, url: "/market-intelligence" },
+  { key: "forum", icon: MessagesSquare, url: "/communaute/forum" },
+  { key: "data", icon: FileText, url: "/profil/donnees" },
+  { key: "consent", icon: ShieldCheck, url: "/profil/consentement" },
+];
 
-const RESOURCES_BY_STAGE: Record<string, Array<{ title: string; url: string }>> = {
-  "Idée": [
-    { title: "Design Thinking — Idéation", url: "/formation/design-thinking" },
-    { title: "Lean Canvas Lab", url: "/communaute/lean-canvas-lab" },
-    { title: "Effectuation", url: "/fondements/effectuation" },
-  ],
-  "MVP": [
-    { title: "Disciplined Entrepreneurship", url: "/formation/disciplined-entrepreneurship" },
-    { title: "MVP Validator", url: "/pole-strategique" },
-    { title: "Business Model Patterns", url: "/formation/business-model" },
-  ],
-  "Lancée": [
-    { title: "Growth Hacking", url: "/formation/growth-hacking" },
-    { title: "Startup Marketing", url: "/formation/startup-marketing" },
-    { title: "Market Intelligence", url: "/market-intelligence" },
-  ],
+const ACTION_ICONS: Record<WeeklyActionId, LucideIcon> = {
+  unblockProject: Ban, deadline: CalendarClock, completeProfile: FileText, startStrategic: Layers, continueProject: Layers,
+  formation: GraduationCap, mentoring: Users, funding: Wallet, dealRoom: Briefcase, market: LineChart, allGood: CheckCircle2,
 };
+
+/** Icons are primary blue; amber, green and red are reserved for alert, success and block. */
+const TONE_CLS: Record<ActionTone | "success", string> = {
+  normal: "bg-primary/10 text-primary",
+  alert: "bg-status-warning/10 text-status-warning",
+  blocked: "bg-status-danger/10 text-status-danger",
+  success: "bg-status-success/10 text-status-success",
+};
+
+const GAUGE_FILL: Record<HealthTone, string> = {
+  neutral: "hsl(var(--muted-foreground))",
+  success: "hsl(var(--status-success))",
+  warning: "hsl(var(--status-warning))",
+  danger: "hsl(var(--status-danger))",
+};
+
+const STAGE_KEYS: Record<string, string> = { "Idée": "idea", "MVP": "mvp", "Lancée": "launched" };
+const EMPTY_PARTS: HealthParts = { profile: 0, project: 0, mentoring: 0, formations: 0, documents: 0 };
 
 type Profile = {
   full_name: string | null; startup_name: string | null; startup_stage: string | null;
@@ -65,9 +73,12 @@ type Profile = {
   role_type: string | null; onboarding_completed: boolean;
 };
 
-type ModuleCounts = {
-  parcours: number; programs: number; strategic: number; mentoring: number;
-  funding: number; dealroom: number; community: number; market: number;
+type Eligibility = {
+  status: "none" | "pending" | "validated" | "rejected";
+  title?: string | null;
+  theme?: string | null;
+  reason?: string | null;
+  participants?: number;
 };
 
 interface Props {
@@ -76,151 +87,102 @@ interface Props {
   onRoleChange: (role: RoleType) => void;
 }
 
-/** Founder view of Mission Control (health score, modules, sessions), shown when the active role is Startuper. */
+/** Founder view of Mission Control: next step, indicators, weekly actions, projects, agenda, health score. */
 const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language.startsWith("ar");
+  const locale = isRtl ? "ar-TN" : i18n.language.startsWith("en") ? "en-GB" : "fr-FR";
   const [profile, setProfile] = useState<Profile | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
-  const [scores, setScores] = useState({ profile: 0, programs: 0, mentoring: 0, milestones: 0, documents: 0 });
+  const [parts, setParts] = useState<HealthParts>(EMPTY_PARTS);
   const [sessions, setSessions] = useState<any[]>([]);
   const [milestones, setMilestones] = useState<any[]>([]);
-  const [journeyDone, setJourneyDone] = useState(0);
-  const [streak, setStreak] = useState<{ current: number; longest: number; points: number } | null>(null);
-  const [badges, setBadges] = useState<any[]>([]);
-  const [moduleCounts, setModuleCounts] = useState<ModuleCounts>({ parcours: 0, programs: 0, strategic: 0, mentoring: 0, funding: 0, dealroom: 0, community: 0, market: 0 });
-  const [strategicEligibility, setStrategicEligibility] = useState<{
-    status: "none" | "pending" | "validated" | "rejected";
-    source?: "trainer" | "request";
-    title?: string;
-    theme?: string;
-    reason?: string | null;
-    participants?: number;
-    date?: string;
-  }>({ status: "none" });
-  const [strategicProjects, setStrategicProjects] = useState<any[]>([]);
+  const [applications, setApplications] = useState<any[]>([]);
+  const [counts, setCounts] = useState({ formations: 0, deals: 0, market: 0 });
+  const [eligibility, setEligibility] = useState<Eligibility>({ status: "none" });
+  const [projects, setProjects] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const [scoreOpen, setScoreOpen] = useState(false);
   const location = useLocation();
   // Latest profile for realtime refreshes, without re-subscribing when it changes.
   const profileRef = useRef<Profile | null>(null);
   const loadedOnce = useRef(false);
 
   const loadAll = useCallback(async (uid: string, prof: Profile) => {
-   try {
-    const results = await Promise.all([
-      supabase.from("formation_participants").select("id").eq("user_id", uid),
-      supabase.from("mentoring_sessions").select("*").eq("user_id", uid).order("scheduled_at", { ascending: true }),
-      supabase.from("incubation_milestones").select("*").eq("user_id", uid),
-      supabase.from("startup_documents").select("id").eq("user_id", uid),
-      supabase.from("startup_journey_progress").select("id, completed").eq("user_id", uid),
-      supabase.from("journey_streaks").select("*").eq("user_id", uid).maybeSingle(),
-      supabase.from("journey_badges").select("*").eq("user_id", uid),
-      supabase.from("funding_applications").select("id").eq("user_id", uid),
-      supabase.from("deal_room_deals").select("id").eq("user_id", uid),
-      supabase.from("community_posts").select("id").eq("user_id", uid),
-      supabase.from("market_intelligence_reports").select("id", { count: "exact", head: true }).eq("user_id", uid),
-    ]);
-    const failed = results.find((r) => r.error);
-    if (failed?.error) throw failed.error;
-    const [
-      { data: parts },
-      { data: sess },
-      { data: mils },
-      { data: docs },
-      { data: journey },
-      { data: strk },
-      { data: bdg },
-      { data: apps },
-      { data: deals },
-      { data: posts },
-      { count: marketReports },
-    ] = results as any[];
+    try {
+      const results = await Promise.all([
+        supabase.from("formation_participants").select("id").eq("user_id", uid),
+        supabase.from("mentoring_sessions").select("*").eq("user_id", uid).order("scheduled_at", { ascending: true }),
+        supabase.from("incubation_milestones").select("*").eq("user_id", uid),
+        supabase.from("startup_documents").select("id").eq("user_id", uid),
+        supabase.from("funding_applications").select("id, status, next_action, next_action_date").eq("user_id", uid),
+        supabase.from("deal_room_deals").select("id").eq("user_id", uid),
+        supabase.from("market_intelligence_reports").select("id", { count: "exact", head: true }).eq("user_id", uid),
+        // Strategic Pole access: a validated animated session or an approved access request.
+        supabase.from("trainer_animated_sessions" as any).select("*").eq("trainer_user_id", uid).order("scheduled_date", { ascending: false }),
+        supabase.from("strategic_access_requests" as any).select("*").eq("user_id", uid).order("created_at", { ascending: false }),
+        supabase.from("incubation_projects").select("id, name, sector, stage, status, overall_progress, current_step, updated_at, is_blocked, blocked_reason").eq("user_id", uid).order("updated_at", { ascending: false }),
+      ]);
+      const failed = results.find((r) => r.error);
+      if (failed?.error) throw failed.error;
+      const [
+        { data: formationRows }, { data: sess }, { data: mils }, { data: docs }, { data: apps }, { data: deals },
+        { count: marketReports }, { data: trainerSess }, { data: accessReqs }, { data: projectRows },
+      ] = results as any[];
 
-    const profFields = ["startup_name", "startup_sector", "startup_stage", "wilaya", "problem_statement"];
-    const filled = profFields.filter(k => (prof as any)[k]).length;
-    const profileScore = (filled / profFields.length) * 100;
-    const completedMils = (mils || []).filter((m: any) => m.status === "completed").length;
-    // Finished sessions feed the score; only sessions still to come are listed and counted.
-    const completedSess = completedSessionsCount(sess || []);
-    const upcoming = upcomingSessions<any>(sess || []);
-    const journeyCompleted = (journey || []).filter((j: any) => j.completed).length;
+      const profFields = ["startup_name", "startup_sector", "startup_stage", "wilaya", "problem_statement"];
+      const filled = profFields.filter((k) => (prof as any)[k]).length;
+      const completedMils = (mils || []).filter((m: any) => m.status === "completed").length;
+      const projectList = (projectRows as any[]) || [];
+      // Finished sessions feed the score; only sessions still to come are listed.
+      setParts({
+        profile: (filled / profFields.length) * 100,
+        project: Math.min(100, Math.max(completedMils * 20, Number(projectList[0]?.overall_progress) || 0)),
+        mentoring: Math.min(100, completedSessionsCount(sess || []) * 25),
+        formations: Math.min(100, (formationRows?.length || 0) * 50),
+        documents: Math.min(100, (docs?.length || 0) * 20),
+      });
+      setSessions(upcomingSessions<any>(sess || []));
+      setMilestones(mils || []);
+      setApplications(apps || []);
+      setCounts({ formations: formationRows?.length || 0, deals: deals?.length || 0, market: marketReports || 0 });
+      setProjects(projectList);
 
-    setScores({
-      profile: profileScore,
-      programs: Math.min(100, (parts?.length || 0) * 50),
-      mentoring: Math.min(100, completedSess * 25),
-      milestones: Math.min(100, completedMils * 20),
-      documents: Math.min(100, (docs?.length || 0) * 20),
-    });
-    setSessions(upcoming);
-    setMilestones(mils || []);
-    setJourneyDone(journeyCompleted);
-    setStreak(strk ? { current: strk.current_streak || 0, longest: strk.longest_streak || 0, points: strk.total_points || 0 } : { current: 0, longest: 0, points: 0 });
-    setBadges(bdg || []);
-    setModuleCounts({
-      parcours: journeyCompleted,
-      programs: parts?.length || 0,
-      strategic: completedMils,
-      mentoring: upcoming.length,
-      funding: apps?.length || 0,
-      dealroom: deals?.length || 0,
-      community: posts?.length || 0,
-      market: marketReports || 0,
-    });
+      const tList = (trainerSess || []) as any[];
+      const rList = (accessReqs || []) as any[];
+      const validatedTrainer = tList.find((s) => s.status === "validated");
+      const approvedReq = rList.find((r) => r.status === "approved");
+      const pendingTrainer = tList.find((s) => s.status === "planned" || s.status === "completed");
+      const pendingReq = rList.find((r) => r.status === "pending");
+      const rejectedReq = rList.find((r) => r.status === "rejected");
+      const rejectedTrainer = tList.find((s) => s.status === "rejected");
 
-    // Strategic Pole eligibility: trainer-animated sessions OR admin-approved access request
-    const eligibility = await Promise.all([
-      supabase.from("trainer_animated_sessions" as any).select("*").eq("trainer_user_id", uid).order("scheduled_date", { ascending: false }),
-      supabase.from("strategic_access_requests" as any).select("*").eq("user_id", uid).order("created_at", { ascending: false }),
-      supabase.from("incubation_projects").select("id, name, sector, stage, status, overall_progress, current_step, updated_at, is_blocked").eq("user_id", uid).order("updated_at", { ascending: false }),
-    ]);
-    const failedEligibility = eligibility.find((r) => r.error);
-    if (failedEligibility?.error) throw failedEligibility.error;
-    const [{ data: trainerSess }, { data: accessReqs }, { data: projects }] = eligibility as any[];
-    setStrategicProjects((projects as any[]) || []);
+      if (validatedTrainer || approvedReq) setEligibility({ status: "validated" });
+      else if (pendingTrainer) setEligibility({ status: "pending", title: pendingTrainer.title, theme: pendingTrainer.theme, participants: pendingTrainer.participants_count });
+      else if (pendingReq) setEligibility({ status: "pending", title: pendingReq.startup_name, theme: pendingReq.sector });
+      else if (rejectedReq) setEligibility({ status: "rejected", title: rejectedReq.startup_name, theme: rejectedReq.sector, reason: rejectedReq.admin_response });
+      else if (rejectedTrainer) setEligibility({ status: "rejected", title: rejectedTrainer.title, theme: rejectedTrainer.theme, reason: rejectedTrainer.admin_notes, participants: rejectedTrainer.participants_count });
+      else setEligibility({ status: "none" });
 
-    const tList = (trainerSess || []) as any[];
-    const rList = (accessReqs || []) as any[];
-    const validatedTrainer = tList.find(s => s.status === "validated");
-    const approvedReq = rList.find(r => r.status === "approved");
-    const pendingTrainer = tList.find(s => s.status === "planned" || s.status === "completed");
-    const pendingReq = rList.find(r => r.status === "pending");
-    const rejectedTrainer = tList.find(s => s.status === "rejected");
-    const rejectedReq = rList.find(r => r.status === "rejected");
-
-    if (validatedTrainer) {
-      setStrategicEligibility({ status: "validated", source: "trainer", title: validatedTrainer.title, theme: validatedTrainer.theme, participants: validatedTrainer.participants_count, date: validatedTrainer.validated_at || validatedTrainer.scheduled_date });
-    } else if (approvedReq) {
-      setStrategicEligibility({ status: "validated", source: "request", title: approvedReq.startup_name || "Accès accordé par l'administrateur", theme: approvedReq.sector, date: approvedReq.reviewed_at || approvedReq.created_at });
-    } else if (pendingTrainer) {
-      setStrategicEligibility({ status: "pending", source: "trainer", title: pendingTrainer.title, theme: pendingTrainer.theme, participants: pendingTrainer.participants_count, date: pendingTrainer.scheduled_date });
-    } else if (pendingReq) {
-      setStrategicEligibility({ status: "pending", source: "request", title: pendingReq.startup_name || "Demande d'accès en cours", theme: pendingReq.sector, date: pendingReq.created_at });
-    } else if (rejectedReq) {
-      setStrategicEligibility({ status: "rejected", source: "request", title: rejectedReq.startup_name || "Demande refusée", theme: rejectedReq.sector, reason: rejectedReq.admin_response, date: rejectedReq.created_at });
-    } else if (rejectedTrainer) {
-      setStrategicEligibility({ status: "rejected", source: "trainer", title: rejectedTrainer.title, theme: rejectedTrainer.theme, reason: rejectedTrainer.admin_notes, participants: rejectedTrainer.participants_count, date: rejectedTrainer.scheduled_date });
-    } else {
-      setStrategicEligibility({ status: "none" });
+      loadedOnce.current = true;
+      setLoadError(false);
+    } catch (err) {
+      console.error("Mission Control: chargement impossible", err);
+      // A failed background refresh keeps the data already on screen.
+      if (!loadedOnce.current) setLoadError(true);
+    } finally {
+      setLoading(false);
     }
-
-    loadedOnce.current = true;
-    setLoadError(null);
-   } catch (err) {
-    console.error("Mission Control: chargement impossible", err);
-    // A failed background refresh keeps the data already on screen.
-    if (!loadedOnce.current) setLoadError("Impossible de charger votre cockpit. Vérifiez votre connexion, puis réessayez.");
-   } finally {
-    setLoading(false);
-   }
   }, []);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
      try {
-      setLoadError(null);
+      setLoadError(false);
       setLoading(true);
       const { data: { user }, error: userError } = await supabase.auth.getUser();
       if (cancelled) return;
@@ -246,7 +208,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
      } catch (err) {
       console.error("Mission Control: chargement impossible", err);
       if (!cancelled) {
-        setLoadError("Impossible de charger votre cockpit. Vérifiez votre connexion, puis réessayez.");
+        setLoadError(true);
         setLoading(false);
       }
      }
@@ -264,13 +226,10 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
     const reload = () => throttled.trigger();
     const channel = supabase
       .channel("mission-control-rt")
-      .on("postgres_changes", { event: "*", schema: "public", table: "startup_journey_progress", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "incubation_milestones", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "mentoring_sessions", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "funding_applications", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "deal_room_deals", filter: `user_id=eq.${userId}` }, reload)
-      .on("postgres_changes", { event: "*", schema: "public", table: "journey_streaks", filter: `user_id=eq.${userId}` }, reload)
-      .on("postgres_changes", { event: "*", schema: "public", table: "journey_badges", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "trainer_animated_sessions", filter: `trainer_user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "strategic_access_requests", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "incubation_projects", filter: `user_id=eq.${userId}` }, reload)
@@ -279,434 +238,416 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
     return () => { throttled.cancel(); supabase.removeChannel(channel); };
   }, [userId, loadAll]);
 
-  const healthScore = useMemo(() => Math.round((scores.profile + scores.programs + scores.mentoring + scores.milestones + scores.documents) / 5), [scores]);
-  const connectedModules = useMemo(() => Object.values(moduleCounts).filter(c => c > 0).length, [moduleCounts]);
-  const goalsReached = journeyDone + milestones.filter(m => m.status === "completed").length + badges.length;
-
-  const recommendedActions = useMemo(() => {
-    const acts: Array<{ icon: any; title: string; desc: string; url: string; priority: "high" | "medium" | "low" }> = [];
-    if (scores.profile < 100) acts.push({ icon: FileText, title: "Compléter votre profil startup", desc: "Personnalisez vos recommandations.", url: "/onboarding", priority: "high" });
-    if (moduleCounts.strategic === 0) acts.push({ icon: Layers, title: "Démarrer le Pôle Stratégique", desc: "Validez votre première étape d'incubation.", url: "/pole-strategique", priority: "high" });
-    if (moduleCounts.programs === 0) acts.push({ icon: GraduationCap, title: "Suivre une formation", desc: "Renforcez vos compétences clés.", url: "/formations", priority: "medium" });
-    if (moduleCounts.mentoring === 0) acts.push({ icon: Users, title: "Planifier une session mentorat", desc: "Échangez avec un expert.", url: "/mentors", priority: "medium" });
-    if (moduleCounts.funding === 0) acts.push({ icon: Wallet, title: "Postuler à un programme de financement", desc: "Découvrez les appels ouverts en TN.", url: "/financement", priority: "medium" });
-    if (moduleCounts.dealroom === 0 && (profile?.startup_stage === "MVP" || profile?.startup_stage === "Lancée")) {
-      acts.push({ icon: Briefcase, title: "Préparer votre Deal Room", desc: "Structurez votre levée et pipeline investisseurs.", url: "/deal-room", priority: "low" });
-    }
-    if (moduleCounts.market === 0) acts.push({ icon: LineChart, title: "Générer un rapport Market Intel", desc: "Obtenez vos insights de marché.", url: "/market-intelligence", priority: "low" });
-    if (acts.length === 0) acts.push({ icon: Sparkles, title: "Vous êtes au top 🚀", desc: "Continuez à valider vos étapes.", url: "/roadmap", priority: "low" });
-    return acts.slice(0, 4);
-  }, [scores, moduleCounts, profile]);
-
-  const resources = RESOURCES_BY_STAGE[profile?.startup_stage || "Idée"] || [];
-  const gaugeData = [{ name: "score", value: healthScore, fill: healthScore >= 75 ? "hsl(var(--primary))" : healthScore >= 50 ? "hsl(var(--accent))" : "hsl(var(--destructive))" }];
+  const hasStrategicAccess = eligibility.status === "validated";
+  const score = useMemo(() => healthScore(parts), [parts]);
+  const tone = useMemo(() => healthTone(parts), [parts]);
+  const deadline = useMemo(() => nextDeadline({ milestones, applications, sessions }), [milestones, applications, sessions]);
+  const actions = useMemo(() => weeklyActions({
+    profileScore: parts.profile,
+    hasStrategicAccess,
+    projects,
+    deadline,
+    formationsCount: counts.formations,
+    upcomingSessionsCount: sessions.length,
+    applicationsCount: applications.length,
+    dealsCount: counts.deals,
+    marketReportsCount: counts.market,
+    stage: profile?.startup_stage,
+  }), [parts.profile, hasStrategicAccess, projects, deadline, counts, sessions.length, applications.length, profile?.startup_stage]);
 
   if (loadError) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-6">
         <div role="alert" className="max-w-sm text-center space-y-4">
-          <AlertTriangle className="h-8 w-8 mx-auto text-destructive" />
-          <p className="text-sm text-foreground">{loadError}</p>
-          <Button onClick={() => setRetryKey((k) => k + 1)} className="gap-2"><RefreshCw className="h-4 w-4" /> Réessayer</Button>
+          <AlertTriangle className="h-8 w-8 mx-auto text-status-danger" />
+          <p className="text-sm text-foreground">{t("missionControl.loadError")}</p>
+          <Button onClick={() => setRetryKey((k) => k + 1)} className="gap-2"><RefreshCw className="h-4 w-4" /> {t("missionControl.retry")}</Button>
         </div>
       </div>
     );
   }
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-background"><div className="animate-pulse text-muted-foreground">Chargement du cockpit…</div></div>;
+    return <div className="min-h-screen flex items-center justify-center bg-background"><div className="animate-pulse text-muted-foreground">{t("missionControl.loading")}</div></div>;
   }
 
-  const headerLine = joinFilled([profile?.startup_name, profile?.startup_sector, profile?.wilaya]);
+  const fmtDate = (d: string) => new Date(d).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+  const fmtTime = (d: string) => new Date(d).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  const stageLabel = profile?.startup_stage
+    ? t(`missionControl.stages.${STAGE_KEYS[profile.startup_stage] ?? "_"}`, { defaultValue: profile.startup_stage })
+    : null;
+  const mainProject = projects[0];
+  const projectName = mainProject?.name || profile?.startup_name || t("missionControl.banner.noProject");
+  const headerLine = joinFilled([profile?.startup_sector, profile?.wilaya]);
+  const actionText = (a: (typeof actions)[number]) => ({
+    title: t(`missionControl.actions.${a.id}.title`),
+    desc: t(`missionControl.actions.${a.id}.desc`, {
+      name: a.projectName || t("missionControl.project.unnamed"),
+      kind: a.deadline ? t(`missionControl.kpi.kind.${a.deadline.kind}`) : "",
+      date: a.deadline ? fmtDate(a.deadline.date) : "",
+    }),
+  });
+  const nextStep = actions[0];
+  const nextStepText = actionText(nextStep);
+  const deadlineDays = deadline ? daysUntil(deadline.date) : null;
+  const doneMilestones = milestones.filter((m) => m.status === "completed").length;
+  const openApps = openApplicationsCount(applications);
 
-  const kpis = [
-    { label: "Goals atteints", value: goalsReached, icon: Target, sub: `${badges.length} badge(s)`, color: "text-emerald-600 bg-emerald-500/10" },
-    { label: "Modules connectés", value: `${connectedModules}/${ALL_MODULES.length}`, icon: Layers, sub: "modules actifs", color: "text-violet-600 bg-violet-500/10" },
-    { label: "Taux d'avancement", value: `${healthScore}%`, icon: Activity, sub: "santé globale", color: "text-blue-600 bg-blue-500/10" },
-    { label: "Série quotidienne", value: streak?.current ?? 0, icon: Flame, sub: `${streak?.points ?? 0} pts · record ${streak?.longest ?? 0}`, color: "text-orange-600 bg-orange-500/10" },
+  const kpis: Array<{ label: string; value: string; sub: string; icon: LucideIcon; tone: ActionTone }> = [
+    {
+      label: t("missionControl.kpi.step"),
+      value: mainProject ? `${mainProject.current_step || 1}/7` : "—",
+      sub: mainProject ? t("missionControl.kpi.stepOf") : t("missionControl.kpi.stepNone"),
+      icon: Target,
+      tone: mainProject?.is_blocked ? "blocked" : "normal",
+    },
+    {
+      label: t("missionControl.kpi.deadline"),
+      value: deadline ? fmtDate(deadline.date) : "—",
+      sub: deadline
+        ? `${t(`missionControl.kpi.kind.${deadline.kind}`)} · ${deadlineDays === 0 ? t("missionControl.kpi.today") : t("missionControl.kpi.inDays", { count: deadlineDays ?? 0 })}`
+        : t("missionControl.kpi.deadlineNone"),
+      icon: CalendarClock,
+      tone: deadlineDays !== null && deadlineDays <= 7 ? "alert" : "normal",
+    },
+    { label: t("missionControl.kpi.applications"), value: String(openApps), sub: t("missionControl.kpi.applicationsSub"), icon: Send, tone: "normal" },
+  ];
+
+  const scoreParts: Array<{ key: keyof HealthParts; weight: number }> = [
+    { key: "profile", weight: 25 }, { key: "project", weight: 30 }, { key: "mentoring", weight: 20 },
+    { key: "formations", weight: 15 }, { key: "documents", weight: 10 },
   ];
 
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-background">
-        <Sidebar collapsible="icon">
+        {/* Desktop only: on mobile the bottom bar is the navigation. */}
+        <Sidebar collapsible="icon" side={isRtl ? "right" : "left"} className="hidden md:flex">
           <SidebarHeader className="p-4 border-b">
             <Link to="/" className="flex items-center gap-2 font-bold">
-              <Sparkles className="h-5 w-5 text-primary" />
-              <span className="group-data-[collapsible=icon]:hidden">Mission Control</span>
+              <LayoutDashboard className="h-5 w-5 text-primary" />
+              <span className="group-data-[collapsible=icon]:hidden">{t("missionControl.title")}</span>
             </Link>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {NAV.map(item => {
+                  {NAV.map((item) => {
                     const isActive = location.pathname === item.url || location.pathname.startsWith(`${item.url}/`);
+                    const label = t(`missionControl.nav.${item.key}`);
                     return (
-                    <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton asChild isActive={isActive} tooltip={item.title}>
-                        <Link to={item.url} aria-current={isActive ? "page" : undefined} className="flex items-center gap-2">
-                          <item.icon className="h-4 w-4" />
-                          <span>{item.title}</span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
+                      <SidebarMenuItem key={item.key}>
+                        <SidebarMenuButton asChild isActive={isActive} tooltip={label}>
+                          <Link to={item.url} aria-current={isActive ? "page" : undefined} className="flex items-center gap-2">
+                            <item.icon className="h-4 w-4" />
+                            <span>{label}</span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
                     );
                   })}
-                  <SidebarMenuItem>
-                    <SidebarMenuButton onClick={async () => { await supabase.auth.signOut(); navigate("/auth"); }}>
-                      <LogOut className="h-4 w-4" /><span>Déconnexion</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
+          <SidebarFooter className="border-t">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton tooltip={t("missionControl.logout")} onClick={async () => { await supabase.auth.signOut(); navigate("/auth"); }}>
+                  <LogOut className="h-4 w-4" /><span>{t("missionControl.logout")}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarFooter>
         </Sidebar>
 
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-14 flex items-center border-b px-4 gap-3 sticky top-0 bg-background/95 backdrop-blur z-10">
-            <SidebarTrigger />
-            <div className="flex-1 min-w-0">
-              <h1 className="font-semibold truncate">Bienvenue, {profile?.full_name || "Founder"} 👋</h1>
-              {headerLine && <p className="text-xs text-muted-foreground truncate">{headerLine}</p>}
-            </div>
-            <Badge className="hidden sm:flex bg-primary/15 text-primary border-primary/30 gap-1">
-              <Sparkles className="h-3 w-3" /> Stade : {profile?.startup_stage || "—"}
-            </Badge>
-            <Badge variant="outline" className="hidden md:flex gap-1 text-xs">
-              <ShieldCheck className="h-3 w-3 text-emerald-600" /> Temps réel
-            </Badge>
-            <MultiRoleHint count={roles.length}>
-              <RoleSwitcher roles={roles} activeRole={activeRole} onChange={onRoleChange} />
-            </MultiRoleHint>
+            <SidebarTrigger className="hidden md:inline-flex" />
+            <h1 className="flex-1 min-w-0 font-semibold truncate">
+              {t("missionControl.welcome", { name: profile?.full_name || t("missionControl.founder") })}
+            </h1>
+            <RoleSwitcher roles={roles} activeRole={activeRole} onChange={onRoleChange} />
           </header>
 
+          <main className="flex-1 p-4 md:p-6 pb-24 md:pb-10 space-y-6 max-w-6xl w-full mx-auto">
+            {/* 1. Banner: project, stage and the single next step */}
+            <Card data-testid="mc-banner">
+              <CardContent className="p-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-xl font-bold truncate">{projectName}</h2>
+                    {stageLabel && <Badge variant="outline" className="text-xs">{t("missionControl.banner.stage", { stage: stageLabel })}</Badge>}
+                  </div>
+                  {headerLine && <p className="text-sm text-muted-foreground mt-1 truncate">{headerLine}</p>}
+                </div>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center md:max-w-md md:border-s md:ps-5">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("missionControl.banner.nextStep")}</p>
+                    <p className="text-sm font-medium mt-0.5">{nextStepText.title}</p>
+                  </div>
+                  <Button asChild className="shrink-0 gap-1">
+                    <Link to={nextStep.url}>{t("missionControl.week.open")} <ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
+                  </Button>
+                </div>
+              </CardContent>
+              {roles.length === 1 && (
+                <Link to="/profil/roles" className="block border-t px-5 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors">
+                  {t("missionControl.roles.multiHint")} <ArrowRight className="inline h-3 w-3 rtl:rotate-180" />
+                </Link>
+              )}
+            </Card>
 
-          <main className="flex-1 p-4 md:p-6 space-y-6 max-w-7xl w-full mx-auto">
-            <>
-
-            {/* KPI strip */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {kpis.map((k, i) => (
-                <motion.div key={k.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-                  <Card className="p-4">
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <p className="text-xs text-muted-foreground uppercase tracking-wide">{k.label}</p>
-                        <p className="text-2xl font-bold mt-1">{k.value}</p>
-                        <p className="text-[11px] text-muted-foreground mt-0.5">{k.sub}</p>
-                      </div>
-                      <div className={`h-9 w-9 rounded-lg flex items-center justify-center ${k.color}`}>
-                        <k.icon className="h-5 w-5" />
-                      </div>
+            {/* 2. Three indicators */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" data-testid="mc-kpis">
+              {kpis.map((k) => (
+                <Card key={k.label} className="p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wide">{k.label}</p>
+                      <p className="text-2xl font-bold mt-1">{k.value}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{k.sub}</p>
                     </div>
-                  </Card>
-                </motion.div>
+                    <div className={cn("h-9 w-9 rounded-lg flex items-center justify-center shrink-0", TONE_CLS[k.tone])}>
+                      <k.icon className="h-5 w-5" />
+                    </div>
+                  </div>
+                </Card>
               ))}
             </div>
 
-            {/* Quick access strip — Forum & Communauté / Pôle Stratégique Formations / Mes Programmes */}
-            <div className="grid md:grid-cols-3 gap-3">
-              <Link to="/communaute/forum" className="group rounded-xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 p-4 hover:shadow-md transition">
-                <div className="flex items-center gap-3">
-                  <div className="h-11 w-11 rounded-lg bg-emerald-500/15 flex items-center justify-center"><Users className="h-5 w-5 text-emerald-600" /></div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-sm">Forum & Communauté</p>
-                    <p className="text-[11px] text-muted-foreground truncate">Discussions, formations & collab temps réel</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-0.5 group-hover:text-primary transition" />
-                </div>
-              </Link>
-              <Link to="/communaute/devenir-formateur" className="group rounded-xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-purple-500/5 p-4 hover:shadow-md transition">
-                <div className="flex items-center gap-3">
-                  <div className="h-11 w-11 rounded-lg bg-primary/15 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-primary" /></div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-sm">Pôle Stratégique — Formations</p>
-                    <p className="text-[11px] text-muted-foreground truncate">Animer une formation pour débloquer l'accès</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-0.5 group-hover:text-primary transition" />
-                </div>
-              </Link>
-              <Link to="/formations" className="group rounded-xl border-2 border-violet-500/30 bg-gradient-to-br from-violet-500/10 to-indigo-500/5 p-4 hover:shadow-md transition">
-                <div className="flex items-center gap-3">
-                  <div className="h-11 w-11 rounded-lg bg-violet-500/15 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-violet-600" /></div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-sm">Mes Programmes</p>
-                    <p className="text-[11px] text-muted-foreground truncate">Catalogue des formations & parcours</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-0.5 group-hover:text-primary transition" />
-                </div>
-              </Link>
-            </div>
-
-            {/* Strategic Pole eligibility indicator */}
-            {(() => {
-              const e = strategicEligibility;
-              const cfg = {
-                none:      { label: "Non demandé",  cls: "border-muted bg-muted/30",                                  badge: "bg-muted text-muted-foreground",                                 icon: ShieldCheck, iconCls: "text-muted-foreground", desc: "Animez une formation (15+ participants) pour débloquer l'accès au Pôle Stratégique." },
-                pending:   { label: "En attente",   cls: "border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-yellow-500/5", badge: "bg-amber-500/15 text-amber-700 border-amber-500/30",   icon: Activity,    iconCls: "text-amber-600",         desc: "Votre formation est en cours d'examen par un administrateur." },
-                validated: { label: "Validé ✓",     cls: "border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 to-teal-500/5", badge: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30", icon: ShieldCheck, iconCls: "text-emerald-600",       desc: "Accès complet au Pôle Stratégique débloqué." },
-                rejected:  { label: "Refusé",       cls: "border-destructive/40 bg-gradient-to-br from-destructive/10 to-rose-500/5", badge: "bg-destructive/15 text-destructive border-destructive/30", icon: ShieldCheck, iconCls: "text-destructive",       desc: "Votre dernière demande n'a pas été validée." },
-              }[e.status];
-              const Icon = cfg.icon;
-              return (
-                <Card className={`border-2 ${cfg.cls}`}>
-                  <CardContent className="p-4 flex items-start gap-4 flex-wrap">
-                    <div className="h-11 w-11 rounded-lg bg-background flex items-center justify-center shrink-0">
-                      <Icon className={`h-5 w-5 ${cfg.iconCls}`} />
-                    </div>
-                    <div className="flex-1 min-w-[220px]">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-semibold text-sm">Éligibilité Pôle Stratégique</p>
-                        <Badge variant="outline" className={`text-[11px] ${cfg.badge}`}>{cfg.label}</Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {e.title ? <span><b>{e.title}</b>{e.theme && <> · {e.theme}</>}{typeof e.participants === "number" && <> · {e.participants} participant·e·s</>}</span> : cfg.desc}
-                      </p>
-                      {e.status === "rejected" && (
-                        <div className="mt-2 p-2 rounded-md bg-destructive/10 border border-destructive/20 text-xs">
-                          <b className="text-destructive">Raison du refus : </b>
-                          <span className="text-foreground/80">{e.reason || "Non précisée par l'administrateur."}</span>
-                        </div>
-                      )}
-                    </div>
-                    <Button asChild size="sm" variant={e.status === "validated" ? "default" : "outline"} className="shrink-0">
-                      <Link to={e.status === "validated" ? "/pole-strategique" : "/communaute/devenir-formateur"} className="gap-1">
-                        {e.status === "validated" ? "Accéder au Pôle" : e.status === "rejected" ? "Re-soumettre" : "Gérer mes formations"}
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                  {strategicProjects.length > 0 && (
-                    <div className="px-4 pb-4 -mt-2">
-                      <div className="rounded-lg border bg-background/60 p-3">
-                        <div className="flex items-center justify-between mb-2">
-                          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                            Mes projets stratégiques ({strategicProjects.length})
-                          </p>
-                          <Button asChild size="sm" variant="ghost" className="h-7 text-xs">
-                            <Link to="/pole-strategique/new" className="gap-1">+ Nouveau projet</Link>
-                          </Button>
-                        </div>
-                        <ul className="space-y-1.5">
-                          {strategicProjects.slice(0, 4).map((p: any) => (
-                            <li key={p.id}>
-                              <Link to={`/pole-strategique/${p.id}`} className="flex items-center gap-3 p-2 rounded-md hover:bg-muted/60 transition group">
-                                <div className="h-8 w-8 rounded-md bg-fuchsia-500/15 text-fuchsia-600 flex items-center justify-center shrink-0">
-                                  <Layers className="h-4 w-4" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <p className="text-sm font-medium truncate">
-                                    {p.name || profile?.startup_name || "Projet sans nom"}
-                                    {p.is_blocked && <Badge variant="destructive" className="ms-2 text-[10px] h-4">Bloqué</Badge>}
-                                  </p>
-                                  <p className="text-[11px] text-muted-foreground truncate">
-                                    {(p.sector || profile?.startup_sector || "—")} · Étape {p.current_step || 1}/7 · {Math.round(p.overall_progress || 0)}%
-                                  </p>
-                                </div>
-                                <Progress value={p.overall_progress || 0} className="w-16 h-1.5 shrink-0" />
-                                <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition shrink-0" />
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                        {strategicProjects.length > 4 && (
-                          <Button asChild size="sm" variant="ghost" className="w-full mt-1 h-7 text-xs">
-                            <Link to="/pole-strategique">Voir tous les projets ({strategicProjects.length})</Link>
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </Card>
-              );
-            })()}
-
-
-
-
-            {/* Active modules */}
-            <Card>
+            {/* 3. This week */}
+            <Card data-testid="mc-week">
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-base"><Layers className="h-4 w-4 text-primary" /> Modules actifs</CardTitle>
-                <CardDescription>Cliquez sur un module pour accéder à votre espace. Les compteurs se mettent à jour en temps réel.</CardDescription>
+                <CardTitle className="text-base">{t("missionControl.week.title")}</CardTitle>
+                <CardDescription className="text-xs">{t("missionControl.week.desc")}</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  {ALL_MODULES.map(m => {
-                    const count = moduleCounts[m.id as keyof ModuleCounts];
-                    const active = count > 0;
+                <ul className="space-y-2">
+                  {actions.map((a) => {
+                    const Icon = ACTION_ICONS[a.id];
+                    const txt = actionText(a);
                     return (
-                      <Link key={m.id} to={m.url} className={`group rounded-lg border p-3 transition hover:border-primary hover:shadow-sm ${active ? "bg-card" : "bg-muted/30 border-dashed"}`}>
-                        <div className="flex items-center justify-between mb-2">
-                          <m.icon className={`h-5 w-5 ${active ? m.color : "text-muted-foreground"}`} />
-                          {active ? (
-                            <Badge variant="secondary" className="text-[10px] h-5">{count}</Badge>
-                          ) : (
-                            <Badge variant="outline" className="text-[10px] h-5">Inactif</Badge>
-                          )}
-                        </div>
-                        <p className="text-sm font-medium">{m.title}</p>
-                        <p className="text-[11px] text-muted-foreground mt-0.5 group-hover:text-primary transition">
-                          {active ? "Continuer →" : "Activer →"}
-                        </p>
-                      </Link>
+                      <li key={a.id}>
+                        <Link to={a.url} className="flex items-center gap-3 p-3 rounded-md border hover:bg-muted/40 transition-colors group">
+                          <div className={cn("h-9 w-9 rounded-md flex items-center justify-center shrink-0", TONE_CLS[a.id === "allGood" ? "success" : a.tone])}>
+                            <Icon className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium">{txt.title}</p>
+                            <p className="text-xs text-muted-foreground">{txt.desc}</p>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0 rtl:rotate-180" />
+                        </Link>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </CardContent>
             </Card>
 
-            {/* Health Score */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="overflow-hidden border-primary/20">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><TrendingUp className="h-5 w-5 text-primary" /> Ma Startup Health Score</CardTitle>
-                  <CardDescription>Score global mis à jour en temps réel à chaque action.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-3 gap-6 items-center">
-                    <div className="h-56 relative">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <RadialBarChart innerRadius="70%" outerRadius="100%" data={gaugeData} startAngle={90} endAngle={-270}>
-                          <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
-                          <RadialBar dataKey="value" cornerRadius={10} background={{ fill: "hsl(var(--muted))" }} />
-                        </RadialBarChart>
-                      </ResponsiveContainer>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                        <motion.span key={healthScore} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring" }} className="text-5xl font-bold">{healthScore}</motion.span>
-                        <span className="text-sm text-muted-foreground">/100</span>
-                      </div>
-                    </div>
-                    <div className="md:col-span-2 space-y-3">
-                      {[
-                        { label: "Profil complet", val: scores.profile },
-                        { label: "Programmes", val: scores.programs },
-                        { label: "Sessions mentorat", val: scores.mentoring },
-                        { label: "Milestones", val: scores.milestones },
-                        { label: "Documents", val: scores.documents },
-                      ].map(s => (
-                        <div key={s.label}>
-                          <div className="flex justify-between text-sm mb-1">
-                            <span>{s.label}</span><span className="font-medium">{Math.round(s.val)}%</span>
-                          </div>
-                          <Progress value={s.val} className="h-2" />
-                        </div>
-                      ))}
-                    </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* 4. My project */}
+              <Card data-testid="mc-project">
+                <CardHeader className="pb-3 flex-row items-start justify-between gap-2 space-y-0">
+                  <div>
+                    <CardTitle className="flex items-center gap-2 text-base"><Layers className="h-4 w-4 text-primary" /> {t("missionControl.project.title")}</CardTitle>
+                    <CardDescription className="text-xs mt-1">{t("missionControl.project.desc")}</CardDescription>
                   </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Recommended actions */}
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                <Card className="h-full bg-gradient-to-br from-primary/10 to-gold/10 border-primary/30">
-                  <CardHeader>
-                    <Badge className="w-fit mb-2 bg-primary">Actions recommandées</Badge>
-                    <CardTitle>Prochaines étapes pour vous</CardTitle>
-                    <CardDescription>Personnalisé selon votre stade « {profile?.startup_stage} » et votre activité.</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    {recommendedActions.map((a, idx) => (
-                      <button key={idx} onClick={() => navigate(a.url)} className="w-full text-start flex items-center gap-3 p-2.5 rounded-md hover:bg-background/60 transition group">
-                        <div className={`h-9 w-9 rounded-md flex items-center justify-center shrink-0 ${a.priority === "high" ? "bg-destructive/15 text-destructive" : a.priority === "medium" ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : "bg-muted text-muted-foreground"}`}>
-                          <a.icon className="h-4 w-4" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="font-medium text-sm">{a.title}</p>
-                          <p className="text-xs text-muted-foreground truncate">{a.desc}</p>
-                        </div>
-                        <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition" />
-                      </button>
-                    ))}
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              {/* Upcoming sessions */}
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Calendar className="h-5 w-5 text-gold" /> Prochaines sessions</CardTitle>
-                    <CardDescription>Mentorat et rendez-vous à venir</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    {sessions.length === 0 ? (
-                      <div className="text-center py-6">
-                        <Calendar className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                        <p className="text-sm text-muted-foreground mb-3">Aucune session planifiée.</p>
-                        <Button size="sm" variant="outline" onClick={() => navigate("/mentors")}>Planifier maintenant</Button>
-                      </div>
-                    ) : (
-                      <ul className="space-y-2">
-                        {sessions.slice(0, 4).map(s => (
-                          <li key={s.id} className="flex justify-between items-center text-sm p-2.5 rounded-md bg-muted/30">
-                            <div className="min-w-0 flex-1">
-                              <p className="font-medium truncate">{s.topic || "Session"}</p>
-                              <p className="text-xs text-muted-foreground truncate">{s.mentor_name || "Mentor"}</p>
-                            </div>
-                            <div className="text-end shrink-0 ms-2">
-                              <p className="text-xs font-medium">{new Date(s.scheduled_at).toLocaleDateString("fr-FR")}</p>
-                              <p className="text-[10px] text-muted-foreground">{new Date(s.scheduled_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</p>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              {/* Milestones timeline */}
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Map className="h-5 w-5 text-primary" /> Mes milestones</CardTitle>
-                    <CardDescription>{milestones.filter(m => m.status === "completed").length}/{milestones.length || "?"} complétés</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    {milestones.length === 0 ? (
-                      <p className="text-sm text-muted-foreground">Aucun milestone défini. <Link to="/pole-strategique" className="text-primary underline">Démarrer</Link></p>
-                    ) : (
-                      <ul className="space-y-2 max-h-40 overflow-y-auto">
-                        {milestones.slice(0, 5).map(m => (
-                          <li key={m.id} className="text-sm flex items-center gap-2">
-                            <span className={`h-2 w-2 rounded-full ${m.status === "completed" ? "bg-primary" : "bg-muted-foreground/30"}`} />
-                            <span className={m.status === "completed" ? "line-through text-muted-foreground" : ""}>{m.title}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              {/* Recommended resources */}
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-gold" /> Ressources recommandées</CardTitle>
-                    <CardDescription>Sélection pour le stade « {profile?.startup_stage} »</CardDescription>
-                  </CardHeader>
-                  <CardContent>
+                  {hasStrategicAccess && projects.length > 0 && (
+                    <Button asChild size="sm" variant="ghost" className="text-xs gap-1">
+                      <Link to="/pole-strategique/new"><Plus className="h-3.5 w-3.5" /> {t("missionControl.project.new")}</Link>
+                    </Button>
+                  )}
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {projects.length === 0 ? (
+                    <div className="text-center py-4">
+                      <p className="text-sm text-muted-foreground mb-3">
+                        {hasStrategicAccess ? t("missionControl.project.empty") : t("missionControl.project.emptyNoAccess")}
+                      </p>
+                      {hasStrategicAccess && (
+                        <Button asChild size="sm" variant="outline"><Link to="/pole-strategique/new">{t("missionControl.project.emptyAccess")}</Link></Button>
+                      )}
+                    </div>
+                  ) : (
                     <ul className="space-y-2">
-                      {resources.map(r => (
-                        <li key={r.url}>
-                          <Link to={r.url} className="flex items-center justify-between p-2 rounded-md hover:bg-muted/50 text-sm">
-                            <span>{r.title}</span>
-                            <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                      {projects.slice(0, 4).map((p: any) => (
+                        <li key={p.id} className="rounded-md border">
+                          <Link to={`/pole-strategique/${p.id}`} className="flex items-center gap-3 p-3 hover:bg-muted/40 transition-colors group">
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-medium flex items-center gap-2 flex-wrap">
+                                <span className="truncate">{p.name || profile?.startup_name || t("missionControl.project.unnamed")}</span>
+                                {p.is_blocked && <Badge variant="outline" className="text-xs border-status-danger/40 text-status-danger">{t("missionControl.project.blocked")}</Badge>}
+                              </p>
+                              <p className="text-xs text-muted-foreground truncate">
+                                {joinFilled([p.sector || profile?.startup_sector, t("missionControl.project.step", { step: p.current_step || 1 }), `${Math.round(p.overall_progress || 0)}%`])}
+                              </p>
+                            </div>
+                            <Progress value={p.overall_progress || 0} className="w-16 h-1.5 shrink-0" />
+                            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0 rtl:rotate-180" />
                           </Link>
+                          {p.is_blocked && (
+                            <p className="px-3 pb-3 text-xs text-foreground/80">
+                              <b className="text-status-danger">{t("missionControl.project.blockedReason")}</b>{" "}
+                              {p.blocked_reason || t("missionControl.project.blockedNoReason")}
+                            </p>
+                          )}
                         </li>
                       ))}
                     </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
+                  )}
+                  {projects.length > 4 && (
+                    <Button asChild size="sm" variant="ghost" className="w-full text-xs">
+                      <Link to="/pole-strategique">{t("missionControl.project.seeAll", { count: projects.length })}</Link>
+                    </Button>
+                  )}
+
+                  {milestones.length > 0 && (
+                    <div className="pt-3 border-t">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+                        {t("missionControl.project.milestones")} · {t("missionControl.project.milestonesDone", { done: doneMilestones, total: milestones.length })}
+                      </p>
+                      <ul className="space-y-1.5">
+                        {milestones.slice(0, 5).map((m) => (
+                          <li key={m.id} className="text-sm flex items-center gap-2">
+                            <span className={cn("h-2 w-2 rounded-full shrink-0", m.status === "completed" ? "bg-status-success" : "bg-muted-foreground/30")} />
+                            <span className={cn("min-w-0 flex-1 truncate", m.status === "completed" && "line-through text-muted-foreground")}>{m.title}</span>
+                            {m.due_date && m.status !== "completed" && <span className="text-xs text-muted-foreground shrink-0">{fmtDate(m.due_date)}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Eligibility card: only while access is not validated */}
+                  {!hasStrategicAccess && (
+                    <div className="pt-3 border-t" data-testid="mc-eligibility">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="font-semibold text-sm">{t("missionControl.eligibility.title")}</p>
+                        <Badge
+                          variant="outline"
+                          className={cn("text-xs",
+                            eligibility.status === "pending" && "border-status-warning/40 text-status-warning",
+                            eligibility.status === "rejected" && "border-status-danger/40 text-status-danger")}
+                        >
+                          {t(`missionControl.eligibility.status.${eligibility.status}`)}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {eligibility.title
+                          ? joinFilled([eligibility.title, eligibility.theme, typeof eligibility.participants === "number" ? t("missionControl.eligibility.participants", { count: eligibility.participants }) : null])
+                          : t(`missionControl.eligibility.desc.${eligibility.status}`)}
+                      </p>
+                      {eligibility.status === "rejected" && (
+                        <p className="mt-2 text-xs text-foreground/80">
+                          <b className="text-status-danger">{t("missionControl.eligibility.reason")}</b>{" "}
+                          {eligibility.reason || t("missionControl.eligibility.noReason")}
+                        </p>
+                      )}
+                      <Button asChild size="sm" variant="outline" className="mt-3 gap-1">
+                        <Link to="/communaute/devenir-formateur">
+                          {eligibility.status === "rejected" ? t("missionControl.eligibility.resubmit") : t("missionControl.eligibility.manage")}
+                          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                        </Link>
+                      </Button>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* 5. Agenda */}
+              <Card data-testid="mc-agenda">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2 text-base"><Calendar className="h-4 w-4 text-primary" /> {t("missionControl.agenda.title")}</CardTitle>
+                  <CardDescription className="text-xs">{t("missionControl.agenda.desc")}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {sessions.length === 0 ? (
+                    <div className="text-center py-4">
+                      <p className="text-sm text-muted-foreground mb-3">{t("missionControl.agenda.empty")}</p>
+                      <Button asChild size="sm" variant="outline"><Link to="/mentors">{t("missionControl.agenda.plan")}</Link></Button>
+                    </div>
+                  ) : (
+                    <ul className="space-y-2">
+                      {sessions.slice(0, 4).map((s) => (
+                        <li key={s.id} className="flex justify-between items-center gap-3 text-sm p-3 rounded-md border">
+                          <div className="min-w-0 flex-1">
+                            <p className="font-medium truncate">{s.topic || t("missionControl.agenda.session")}</p>
+                            <p className="text-xs text-muted-foreground truncate">{s.mentor_name || t("missionControl.agenda.mentor")}</p>
+                          </div>
+                          <div className="text-end shrink-0">
+                            <p className="text-xs font-medium">{fmtDate(s.scheduled_at)}</p>
+                            <p className="text-xs text-muted-foreground">{fmtTime(s.scheduled_at)}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </CardContent>
+              </Card>
             </div>
-            </>
+
+            {/* 6. Quick access: one row of icons */}
+            <nav aria-label={t("missionControl.quick.title")} data-testid="mc-quick">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">{t("missionControl.quick.title")}</h2>
+              <ul className="flex gap-2 overflow-x-auto pb-1">
+                {QUICK.filter((q) => !q.needsStrategicAccess || hasStrategicAccess).map((q) => (
+                  <li key={q.key} className="shrink-0">
+                    <Link to={q.url} className="flex w-24 flex-col items-center gap-1.5 rounded-md border bg-card p-3 text-center hover:bg-muted/40 transition-colors">
+                      <q.icon className="h-5 w-5 text-primary" />
+                      <span className="text-xs leading-tight">{t(`missionControl.quick.${q.key}`)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* 7. Health score: collapsible, formula shown */}
+            <Collapsible open={scoreOpen} onOpenChange={setScoreOpen}>
+              <Card data-testid="mc-health">
+                <CollapsibleTrigger className="w-full flex items-center gap-3 p-4 text-start">
+                  <TrendingUp className="h-4 w-4 text-primary shrink-0" />
+                  <span className="font-semibold text-base flex-1">{t("missionControl.health.title")}</span>
+                  <span className="text-lg font-bold" style={{ color: tone === "neutral" ? undefined : GAUGE_FILL[tone] }} data-testid="mc-health-score" data-tone={tone}>{score}%</span>
+                  <span className="sr-only">{scoreOpen ? t("missionControl.health.hide") : t("missionControl.health.show")}</span>
+                  <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", scoreOpen && "rotate-180")} />
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <CardContent className="pt-0">
+                    <p className="text-xs text-muted-foreground mb-4">
+                      {t("missionControl.health.formula")}
+                      {tone === "neutral" && <> {t("missionControl.health.notStarted")}</>}
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                      <div className="relative h-48">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <RadialBarChart innerRadius="70%" outerRadius="100%" data={[{ name: "score", value: score, fill: GAUGE_FILL[tone] }]} startAngle={90} endAngle={-270}>
+                            <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                            <RadialBar background dataKey="value" cornerRadius={20} isAnimationActive={false} />
+                          </RadialBarChart>
+                        </ResponsiveContainer>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-4xl font-bold">{score}%</span>
+                        </div>
+                      </div>
+                      <ul className="space-y-3">
+                        {scoreParts.map((s) => (
+                          <li key={s.key}>
+                            <div className="flex justify-between text-sm mb-1 gap-2">
+                              <span>{t(`missionControl.health.parts.${s.key}`)} <span className="text-xs text-muted-foreground">({s.weight} %)</span></span>
+                              <span className="font-medium">{Math.round(parts[s.key])}%</span>
+                            </div>
+                            <Progress value={parts[s.key]} className="h-1.5" />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </CardContent>
+                </CollapsibleContent>
+              </Card>
+            </Collapsible>
           </main>
         </div>
       </div>
@@ -714,38 +655,4 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
   );
 };
 
-function MultiRoleHint({ count, children }: { count: number; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (count !== 1) return;
-    if (typeof window === "undefined") return;
-    if (localStorage.getItem("mc_multirole_hint_seen") === "1") return;
-    const t = setTimeout(() => setOpen(true), 800);
-    return () => clearTimeout(t);
-  }, [count]);
-  const dismiss = () => {
-    setOpen(false);
-    if (typeof window !== "undefined") localStorage.setItem("mc_multirole_hint_seen", "1");
-  };
-  if (count !== 1) return <>{children}</>;
-  return (
-    <Popover open={open} onOpenChange={(v) => { if (!v) dismiss(); else setOpen(true); }}>
-      <PopoverTrigger asChild><span>{children}</span></PopoverTrigger>
-      <PopoverContent align="end" className="w-72">
-        <p className="text-sm font-semibold mb-1">✨ Vous portez plusieurs casquettes ?</p>
-        <p className="text-xs text-muted-foreground mb-3">
-          Activez vos autres rôles (mentor, investisseur, incubateur) pour adapter Mission Control à toutes vos activités.
-        </p>
-        <div className="flex justify-end gap-2">
-          <Button size="sm" variant="ghost" onClick={dismiss}>Plus tard</Button>
-          <Button size="sm" asChild onClick={dismiss}>
-            <Link to="/profil/roles">Gérer mes rôles</Link>
-          </Button>
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-};
-
 export default StartuperMissionControl;
-

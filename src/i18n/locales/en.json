@@ -595,5 +595,178 @@
     "copilot": "AI Copilot",
     "account": "Profile",
     "notifications": "Notifications"
+  },
+  "missionControl": {
+    "title": "Mission Control",
+    "welcome": "Welcome, {{name}}",
+    "founder": "Founder",
+    "loading": "Loading your cockpit…",
+    "loadError": "Your cockpit could not be loaded. Check your connection, then try again.",
+    "retry": "Try again",
+    "logout": "Sign out",
+    "realtime": "Live",
+    "nav": {
+      "home": "Home",
+      "project": "My project",
+      "formations": "Courses",
+      "mentoring": "Mentoring",
+      "funding": "Funding",
+      "dealRoom": "Deal Room",
+      "community": "Community"
+    },
+    "roles": {
+      "startuper": "Founder",
+      "mentor": "Mentor",
+      "investor": "Investor",
+      "incubator": "Incubator",
+      "choose": "Choose a role",
+      "mine": "My roles",
+      "none": "No role set up. Add one to tailor your dashboard.",
+      "manage": "Manage my roles",
+      "multiHint": "Do you wear several hats? Turn on your other roles"
+    },
+    "stages": {
+      "idea": "Idea",
+      "mvp": "MVP",
+      "launched": "Launched"
+    },
+    "banner": {
+      "noProject": "Your project",
+      "stage": "Stage: {{stage}}",
+      "nextStep": "Next step"
+    },
+    "kpi": {
+      "step": "Project step",
+      "stepNone": "No project started",
+      "stepOf": "of 7 steps",
+      "deadline": "Next deadline",
+      "deadlineNone": "No deadline",
+      "applications": "Applications in progress",
+      "applicationsSub": "being prepared, submitted or at interview",
+      "kind": {
+        "milestone": "Milestone",
+        "application": "Application",
+        "session": "Mentoring session"
+      },
+      "today": "Today",
+      "inDays_one": "In {{count}} day",
+      "inDays_other": "In {{count}} days"
+    },
+    "week": {
+      "title": "To do this week",
+      "desc": "3 actions at most, most urgent first.",
+      "open": "Open"
+    },
+    "actions": {
+      "unblockProject": {
+        "title": "Unblock your project",
+        "desc": "“{{name}}” is blocked: read the reason and fix it."
+      },
+      "deadline": {
+        "title": "Prepare your next deadline",
+        "desc": "{{kind}} — {{date}}"
+      },
+      "completeProfile": {
+        "title": "Complete your startup profile",
+        "desc": "Get recommendations that fit you."
+      },
+      "startStrategic": {
+        "title": "Start the Strategic Pole",
+        "desc": "Validate your first incubation step."
+      },
+      "continueProject": {
+        "title": "Continue your project",
+        "desc": "Move forward on the current step of “{{name}}”."
+      },
+      "formation": {
+        "title": "Take a course",
+        "desc": "Strengthen your key skills."
+      },
+      "mentoring": {
+        "title": "Book a mentoring session",
+        "desc": "Talk with an expert."
+      },
+      "funding": {
+        "title": "Apply to a funding programme",
+        "desc": "See the calls open in Tunisia."
+      },
+      "dealRoom": {
+        "title": "Prepare your Deal Room",
+        "desc": "Structure your round and your talks with investors."
+      },
+      "market": {
+        "title": "Generate a Market Intel report",
+        "desc": "Get your market analysis."
+      },
+      "allGood": {
+        "title": "Everything is up to date",
+        "desc": "Keep validating your steps."
+      }
+    },
+    "project": {
+      "title": "My project",
+      "desc": "Your Strategic Pole projects",
+      "new": "New project",
+      "unnamed": "Untitled project",
+      "blocked": "Blocked",
+      "blockedReason": "Reason for the block:",
+      "blockedNoReason": "Not given.",
+      "step": "Step {{step}}/7",
+      "seeAll": "See all projects ({{count}})",
+      "empty": "No project yet.",
+      "emptyAccess": "Create my first project",
+      "emptyNoAccess": "Your projects will appear here once your access to the Strategic Pole is validated.",
+      "milestones": "Milestones",
+      "milestonesDone": "{{done}}/{{total}} done"
+    },
+    "eligibility": {
+      "title": "Strategic Pole eligibility",
+      "status": {
+        "none": "Not requested",
+        "pending": "Pending",
+        "rejected": "Declined"
+      },
+      "desc": {
+        "none": "Run a course (15 participants or more) to unlock access to the Strategic Pole.",
+        "pending": "Your course is being reviewed by an administrator.",
+        "rejected": "Your last request was not validated."
+      },
+      "participants": "{{count}} participants",
+      "reason": "Reason for refusal:",
+      "noReason": "Not given by the administrator.",
+      "resubmit": "Submit again",
+      "manage": "Manage my courses"
+    },
+    "agenda": {
+      "title": "Agenda",
+      "desc": "Upcoming sessions",
+      "empty": "No session planned.",
+      "plan": "Book a session",
+      "session": "Session",
+      "mentor": "Mentor"
+    },
+    "quick": {
+      "title": "Quick access",
+      "roadmap": "My journey",
+      "strategic": "Strategic Pole",
+      "market": "Market Intel",
+      "forum": "Forum",
+      "data": "My data",
+      "consent": "Consents"
+    },
+    "health": {
+      "title": "Health score",
+      "show": "Show details",
+      "hide": "Hide details",
+      "formula": "Formula: profile 25%, project 30%, mentoring 20%, courses 15%, documents 10%.",
+      "notStarted": "The score gets its colour with your first action (project, course, session or document).",
+      "parts": {
+        "profile": "Profile",
+        "project": "Project",
+        "mentoring": "Mentoring",
+        "formations": "Courses",
+        "documents": "Documents"
+      }
+    }
   }
 }

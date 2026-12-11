@@ -638,5 +638,178 @@
   "empty": {
     "noResults": "Rien à afficher pour le moment",
     "encourage": "Commence par créer ton premier projet 👇"
+  },
+  "missionControl": {
+    "title": "Mission Control",
+    "welcome": "Bienvenue, {{name}}",
+    "founder": "Founder",
+    "loading": "Chargement du cockpit…",
+    "loadError": "Impossible de charger votre cockpit. Vérifiez votre connexion, puis réessayez.",
+    "retry": "Réessayer",
+    "logout": "Déconnexion",
+    "realtime": "Temps réel",
+    "nav": {
+      "home": "Accueil",
+      "project": "Mon projet",
+      "formations": "Formations",
+      "mentoring": "Mentorat",
+      "funding": "Financement",
+      "dealRoom": "Deal Room",
+      "community": "Communauté"
+    },
+    "roles": {
+      "startuper": "Startuper",
+      "mentor": "Mentor",
+      "investor": "Investisseur",
+      "incubator": "Incubateur",
+      "choose": "Choisir un rôle",
+      "mine": "Mes casquettes",
+      "none": "Aucun rôle configuré. Ajoutez-en un pour personnaliser votre tableau de bord.",
+      "manage": "Gérer mes rôles",
+      "multiHint": "Vous portez plusieurs casquettes ? Activez vos autres rôles"
+    },
+    "stages": {
+      "idea": "Idée",
+      "mvp": "MVP",
+      "launched": "Lancée"
+    },
+    "banner": {
+      "noProject": "Votre projet",
+      "stage": "Stade : {{stage}}",
+      "nextStep": "Prochaine étape"
+    },
+    "kpi": {
+      "step": "Étape du projet",
+      "stepNone": "Aucun projet démarré",
+      "stepOf": "sur 7 étapes",
+      "deadline": "Prochaine échéance",
+      "deadlineNone": "Aucune échéance",
+      "applications": "Candidatures en cours",
+      "applicationsSub": "en préparation, soumises ou en entretien",
+      "kind": {
+        "milestone": "Jalon",
+        "application": "Candidature",
+        "session": "Session de mentorat"
+      },
+      "today": "Aujourd'hui",
+      "inDays_one": "Dans {{count}} jour",
+      "inDays_other": "Dans {{count}} jours"
+    },
+    "week": {
+      "title": "À faire cette semaine",
+      "desc": "3 actions au maximum, les plus urgentes d'abord.",
+      "open": "Ouvrir"
+    },
+    "actions": {
+      "unblockProject": {
+        "title": "Débloquer votre projet",
+        "desc": "« {{name}} » est bloqué : consultez le motif et corrigez-le."
+      },
+      "deadline": {
+        "title": "Préparer votre prochaine échéance",
+        "desc": "{{kind}} — {{date}}"
+      },
+      "completeProfile": {
+        "title": "Compléter votre profil startup",
+        "desc": "Personnalisez vos recommandations."
+      },
+      "startStrategic": {
+        "title": "Démarrer le Pôle Stratégique",
+        "desc": "Validez votre première étape d'incubation."
+      },
+      "continueProject": {
+        "title": "Poursuivre votre projet",
+        "desc": "Avancez sur l'étape en cours de « {{name}} »."
+      },
+      "formation": {
+        "title": "Suivre une formation",
+        "desc": "Renforcez vos compétences clés."
+      },
+      "mentoring": {
+        "title": "Planifier une session de mentorat",
+        "desc": "Échangez avec un expert."
+      },
+      "funding": {
+        "title": "Postuler à un programme de financement",
+        "desc": "Découvrez les appels ouverts en Tunisie."
+      },
+      "dealRoom": {
+        "title": "Préparer votre Deal Room",
+        "desc": "Structurez votre levée et vos échanges avec les investisseurs."
+      },
+      "market": {
+        "title": "Générer un rapport Market Intel",
+        "desc": "Obtenez vos analyses de marché."
+      },
+      "allGood": {
+        "title": "Tout est à jour",
+        "desc": "Continuez à valider vos étapes."
+      }
+    },
+    "project": {
+      "title": "Mon projet",
+      "desc": "Vos projets du Pôle Stratégique",
+      "new": "Nouveau projet",
+      "unnamed": "Projet sans nom",
+      "blocked": "Bloqué",
+      "blockedReason": "Motif du blocage :",
+      "blockedNoReason": "Non précisé.",
+      "step": "Étape {{step}}/7",
+      "seeAll": "Voir tous les projets ({{count}})",
+      "empty": "Aucun projet pour le moment.",
+      "emptyAccess": "Créer mon premier projet",
+      "emptyNoAccess": "Vos projets apparaîtront ici dès que votre accès au Pôle Stratégique sera validé.",
+      "milestones": "Jalons",
+      "milestonesDone": "{{done}}/{{total}} terminés"
+    },
+    "eligibility": {
+      "title": "Éligibilité au Pôle Stratégique",
+      "status": {
+        "none": "Non demandé",
+        "pending": "En attente",
+        "rejected": "Refusé"
+      },
+      "desc": {
+        "none": "Animez une formation (15 participants ou plus) pour débloquer l'accès au Pôle Stratégique.",
+        "pending": "Votre formation est en cours d'examen par un administrateur.",
+        "rejected": "Votre dernière demande n'a pas été validée."
+      },
+      "participants": "{{count}} participants",
+      "reason": "Raison du refus :",
+      "noReason": "Non précisée par l'administrateur.",
+      "resubmit": "Soumettre à nouveau",
+      "manage": "Gérer mes formations"
+    },
+    "agenda": {
+      "title": "Agenda",
+      "desc": "Sessions à venir",
+      "empty": "Aucune session planifiée.",
+      "plan": "Planifier une session",
+      "session": "Session",
+      "mentor": "Mentor"
+    },
+    "quick": {
+      "title": "Accès rapides",
+      "roadmap": "Mon parcours",
+      "strategic": "Pôle Stratégique",
+      "market": "Market Intel",
+      "forum": "Forum",
+      "data": "Mes données",
+      "consent": "Consentements"
+    },
+    "health": {
+      "title": "Score de santé",
+      "show": "Afficher le détail",
+      "hide": "Masquer le détail",
+      "formula": "Formule : profil 25 %, projet 30 %, mentorat 20 %, formations 15 %, documents 10 %.",
+      "notStarted": "Le score se colorera dès votre première action (projet, formation, session ou document).",
+      "parts": {
+        "profile": "Profil",
+        "project": "Projet",
+        "mentoring": "Mentorat",
+        "formations": "Formations",
+        "documents": "Documents"
+      }
+    }
   }
 }

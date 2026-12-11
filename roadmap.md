@@ -24,6 +24,18 @@
 - Not checked: with real saved data (database is empty); checked signed in with sample data, no write performed.
 - Not done: cockpit texts are French only.
 
+## Founder view of Mission Control (reorganised)
+- Completed: banner with single next step, 3 indicators, weekly actions (max 3, gated by access), projects with block reason, agenda, quick-access row, collapsible weighted health score, 7-entry menu (desktop only), fr/ar/en; checked signed in with sample data at 1440 and 390 px in the three languages.
+- Not done: the language switcher only offers French and Arabic, so English shows only when the browser or saved preference is English.
+- Not done: Strategic Pole access still follows the current rule (validated animated session or approved request); the "one completed course" rule belongs to the pending security/access plan.
+
+## Role views of Mission Control (mentor, investor, incubator) — plan shown, awaiting owner's go-ahead
+- Source brief: /mnt/user-uploads/projects/5e63dcca-d19d-44bd-89ba-6c9ac65521cc/Enrichis_les_trois_vues_par_rôle_de_Mission_pasted.md
+- Blocker to settle: funding_programs has no owner column and funding_applications are readable only by their author or an admin.
+
+## Pending plan (security, display fixes, access rule) — awaiting owner's "validé"
+- 8 display fixes, AI functions 401 + 30/day quota (429), dependency updates, single Strategic Pole access rule, free courses, Startup Act figure.
+
 ## Unified AI copilot, performance and offline
 - Completed: global UnifiedAICopilot (8 modes, 4 chosen from the page, 3 quick prompts, per-project history on the device, "Insérer dans mon projet" saved in Lovable Cloud and listed in the cockpit), legacy floating launchers replaced by entries in the copilot.
 - Completed: lazy routes and lazy search index (entry script 1.79 MB -> 1.0 MB, the 7 large data files out of it), single TunisiaMap, MvpTestsLibrary -> V2, offline indicator, Lean Canvas Lab drafts kept on the device.
