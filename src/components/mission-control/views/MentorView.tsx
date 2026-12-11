@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Calendar, Star, Users, ArrowRight, MessageSquare } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { completedSessionsCount, sessionStatusLabel, upcomingSessions } from "@/lib/missionControl";
 
 const MentorView = ({ userId }: { userId: string }) => {
   const [stats, setStats] = useState({ sessions: 0, pending: 0, rating: 0, reviews: 0 });
@@ -18,12 +19,12 @@ const MentorView = ({ userId }: { userId: string }) => {
         .select("*").eq("mentor_id", mentor.id).order("scheduled_at", { ascending: true });
       const list = sess || [];
       setStats({
-        sessions: list.filter(s => s.status === "completed").length,
+        sessions: completedSessionsCount(list),
         pending: list.filter(s => s.status === "pending").length,
         rating: Number(mentor.avg_rating || 0),
         reviews: mentor.reviews_count || 0,
       });
-      setUpcoming(list.filter(s => s.status === "confirmed" || s.status === "pending").slice(0, 5));
+      setUpcoming(upcomingSessions(list).slice(0, 5));
     })();
   }, [userId]);
 
@@ -93,11 +94,11 @@ const MentorView = ({ userId }: { userId: string }) => {
                 <li key={s.id} className="flex justify-between items-center text-sm p-2.5 rounded-md bg-muted/30">
                   <div className="min-w-0 flex-1">
                     <p className="font-medium truncate">{s.topic || "Session"}</p>
-                    <p className="text-xs text-muted-foreground truncate">{s.status}</p>
+                    <p className="text-xs text-muted-foreground truncate">{new Date(s.scheduled_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</p>
                   </div>
                   <div className="text-end shrink-0 ms-2">
                     <p className="text-xs font-medium">{new Date(s.scheduled_at).toLocaleDateString("fr-FR")}</p>
-                    <Badge variant="outline" className="text-[10px]">{s.status}</Badge>
+                    <Badge variant="outline" className="text-[10px]">{sessionStatusLabel(s.status)}</Badge>
                   </div>
                 </li>
               ))}

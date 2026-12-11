@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
-import { Map, FileText, GraduationCap, Users, Calendar, Wallet, Network, Settings, Sparkles, ArrowRight, TrendingUp, BookOpen, LogOut, Target, Layers, Activity, Flame, Briefcase, LineChart, ShieldCheck } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Map, FileText, GraduationCap, Users, Calendar, Wallet, Network, Sparkles, ArrowRight, TrendingUp, BookOpen, LogOut, Target, Layers, Activity, Flame, Briefcase, LineChart, ShieldCheck, LayoutDashboard, AlertTriangle, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -11,21 +11,23 @@ import { supabase } from "@/integrations/supabase/client";
 import { SidebarProvider, Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, SidebarHeader } from "@/components/ui/sidebar";
 import type { RoleType } from "@/hooks/useUserRoles";
 import RoleSwitcher from "@/components/mission-control/RoleSwitcher";
+import { completedSessionsCount, createThrottledRefresh, joinFilled, upcomingSessions } from "@/lib/missionControl";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 
 const NAV = [
+  { title: "Mission Control", icon: LayoutDashboard, url: "/mission-control" },
   { title: "Mon Parcours", icon: Map, url: "/roadmap" },
   { title: "Cockpit Projet", icon: Target, url: "/dashboard" },
-  { title: "Mon Dossier", icon: FileText, url: "/profil/donnees" },
+  { title: "Mes données", icon: FileText, url: "/profil/donnees" },
   { title: "Mes Programmes", icon: GraduationCap, url: "/formations" },
-  { title: "Mon Équipe", icon: Users, url: "/pole-strategique" },
+  { title: "Pôle Stratégique", icon: Layers, url: "/pole-strategique" },
   { title: "Mentorat", icon: Calendar, url: "/mentors" },
   { title: "Financement", icon: Wallet, url: "/financement" },
   { title: "Deal Room", icon: Briefcase, url: "/deal-room" },
   { title: "Communauté", icon: Network, url: "/communaute" },
   { title: "Market Intel", icon: LineChart, url: "/market-intelligence" },
-  { title: "Paramètres", icon: Settings, url: "/profil/consentement" },
+  { title: "Consentements", icon: ShieldCheck, url: "/profil/consentement" },
 ];
 
 const ALL_MODULES = [
@@ -97,8 +99,30 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
   }>({ status: "none" });
   const [strategicProjects, setStrategicProjects] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [retryKey, setRetryKey] = useState(0);
+  const location = useLocation();
+  // Latest profile for realtime refreshes, without re-subscribing when it changes.
+  const profileRef = useRef<Profile | null>(null);
+  const loadedOnce = useRef(false);
 
   const loadAll = useCallback(async (uid: string, prof: Profile) => {
+   try {
+    const results = await Promise.all([
+      supabase.from("formation_participants").select("id").eq("user_id", uid),
+      supabase.from("mentoring_sessions").select("*").eq("user_id", uid).order("scheduled_at", { ascending: true }),
+      supabase.from("incubation_milestones").select("*").eq("user_id", uid),
+      supabase.from("startup_documents").select("id").eq("user_id", uid),
+      supabase.from("startup_journey_progress").select("id, completed").eq("user_id", uid),
+      supabase.from("journey_streaks").select("*").eq("user_id", uid).maybeSingle(),
+      supabase.from("journey_badges").select("*").eq("user_id", uid),
+      supabase.from("funding_applications").select("id").eq("user_id", uid),
+      supabase.from("deal_room_deals").select("id").eq("user_id", uid),
+      supabase.from("community_posts").select("id").eq("user_id", uid),
+      supabase.from("market_intelligence_reports").select("id", { count: "exact", head: true }).eq("user_id", uid),
+    ]);
+    const failed = results.find((r) => r.error);
+    if (failed?.error) throw failed.error;
     const [
       { data: parts },
       { data: sess },
@@ -110,24 +134,16 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
       { data: apps },
       { data: deals },
       { data: posts },
-    ] = await Promise.all([
-      supabase.from("formation_participants").select("id").eq("user_id", uid),
-      supabase.from("mentoring_sessions").select("*").eq("user_id", uid).order("scheduled_at", { ascending: true }).limit(5),
-      supabase.from("incubation_milestones").select("*").eq("user_id", uid),
-      supabase.from("startup_documents").select("id").eq("user_id", uid),
-      supabase.from("startup_journey_progress").select("id, completed").eq("user_id", uid),
-      supabase.from("journey_streaks").select("*").eq("user_id", uid).maybeSingle(),
-      supabase.from("journey_badges").select("*").eq("user_id", uid),
-      supabase.from("funding_applications").select("id").eq("user_id", uid),
-      supabase.from("deal_room_deals").select("id").eq("user_id", uid),
-      supabase.from("community_posts").select("id").eq("user_id", uid),
-    ]);
+      { count: marketReports },
+    ] = results as any[];
 
     const profFields = ["startup_name", "startup_sector", "startup_stage", "wilaya", "problem_statement"];
     const filled = profFields.filter(k => (prof as any)[k]).length;
     const profileScore = (filled / profFields.length) * 100;
     const completedMils = (mils || []).filter((m: any) => m.status === "completed").length;
-    const completedSess = (sess || []).filter((s: any) => s.status === "completed").length;
+    // Finished sessions feed the score; only sessions still to come are listed and counted.
+    const completedSess = completedSessionsCount(sess || []);
+    const upcoming = upcomingSessions<any>(sess || []);
     const journeyCompleted = (journey || []).filter((j: any) => j.completed).length;
 
     setScores({
@@ -137,7 +153,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
       milestones: Math.min(100, completedMils * 20),
       documents: Math.min(100, (docs?.length || 0) * 20),
     });
-    setSessions(sess || []);
+    setSessions(upcoming);
     setMilestones(mils || []);
     setJourneyDone(journeyCompleted);
     setStreak(strk ? { current: strk.current_streak || 0, longest: strk.longest_streak || 0, points: strk.total_points || 0 } : { current: 0, longest: 0, points: 0 });
@@ -146,19 +162,22 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
       parcours: journeyCompleted,
       programs: parts?.length || 0,
       strategic: completedMils,
-      mentoring: sess?.length || 0,
+      mentoring: upcoming.length,
       funding: apps?.length || 0,
       dealroom: deals?.length || 0,
       community: posts?.length || 0,
-      market: 0,
+      market: marketReports || 0,
     });
 
     // Strategic Pole eligibility: trainer-animated sessions OR admin-approved access request
-    const [{ data: trainerSess }, { data: accessReqs }, { data: projects }] = await Promise.all([
+    const eligibility = await Promise.all([
       supabase.from("trainer_animated_sessions" as any).select("*").eq("trainer_user_id", uid).order("scheduled_date", { ascending: false }),
       supabase.from("strategic_access_requests" as any).select("*").eq("user_id", uid).order("created_at", { ascending: false }),
       supabase.from("incubation_projects").select("id, name, sector, stage, status, overall_progress, current_step, updated_at, is_blocked").eq("user_id", uid).order("updated_at", { ascending: false }),
     ]);
+    const failedEligibility = eligibility.find((r) => r.error);
+    if (failedEligibility?.error) throw failedEligibility.error;
+    const [{ data: trainerSess }, { data: accessReqs }, { data: projects }] = eligibility as any[];
     setStrategicProjects((projects as any[]) || []);
 
     const tList = (trainerSess || []) as any[];
@@ -186,31 +205,63 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
       setStrategicEligibility({ status: "none" });
     }
 
+    loadedOnce.current = true;
+    setLoadError(null);
+   } catch (err) {
+    console.error("Mission Control: chargement impossible", err);
+    // A failed background refresh keeps the data already on screen.
+    if (!loadedOnce.current) setLoadError("Impossible de charger votre cockpit. Vérifiez votre connexion, puis réessayez.");
+   } finally {
     setLoading(false);
+   }
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { navigate("/auth"); return; }
-      const { data: prof } = await supabase.from("profiles").select("*").eq("user_id", user.id).maybeSingle();
+     try {
+      setLoadError(null);
+      setLoading(true);
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (cancelled) return;
+      if (!user) {
+        // No session → sign-in page; any other failure is shown with a retry.
+        if (userError && userError.name !== "AuthSessionMissingError") throw userError;
+        navigate("/auth");
+        return;
+      }
+      const { data: prof, error: profError } = await supabase.from("profiles").select("*").eq("user_id", user.id).maybeSingle();
+      if (profError) throw profError;
+      if (cancelled) return;
       // First login (email or Google) without a chosen role → onboarding
       if (!prof || !(prof as any).role_type) {
         navigate("/onboarding");
         return;
       }
       const safeProf: Profile = prof as any;
+      profileRef.current = safeProf;
       setProfile(safeProf);
       setUserId(user.id);
       await loadAll(user.id, safeProf);
+     } catch (err) {
+      console.error("Mission Control: chargement impossible", err);
+      if (!cancelled) {
+        setLoadError("Impossible de charger votre cockpit. Vérifiez votre connexion, puis réessayez.");
+        setLoading(false);
+      }
+     }
     })();
-  }, [navigate, loadAll]);
+    return () => { cancelled = true; };
+  }, [navigate, loadAll, retryKey]);
 
 
-  // Realtime: any change in user data refreshes KPIs
+  // Realtime: changes in user data refresh the KPIs, grouped to one refresh per second.
   useEffect(() => {
-    if (!userId || !profile) return;
-    const reload = () => loadAll(userId, profile);
+    if (!userId) return;
+    const throttled = createThrottledRefresh(() => {
+      if (profileRef.current) loadAll(userId, profileRef.current);
+    }, 1000);
+    const reload = () => throttled.trigger();
     const channel = supabase
       .channel("mission-control-rt")
       .on("postgres_changes", { event: "*", schema: "public", table: "startup_journey_progress", filter: `user_id=eq.${userId}` }, reload)
@@ -223,9 +274,10 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
       .on("postgres_changes", { event: "*", schema: "public", table: "trainer_animated_sessions", filter: `trainer_user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "strategic_access_requests", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "incubation_projects", filter: `user_id=eq.${userId}` }, reload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "market_intelligence_reports", filter: `user_id=eq.${userId}` }, reload)
       .subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, [userId, profile, loadAll]);
+    return () => { throttled.cancel(); supabase.removeChannel(channel); };
+  }, [userId, loadAll]);
 
   const healthScore = useMemo(() => Math.round((scores.profile + scores.programs + scores.mentoring + scores.milestones + scores.documents) / 5), [scores]);
   const connectedModules = useMemo(() => Object.values(moduleCounts).filter(c => c > 0).length, [moduleCounts]);
@@ -249,9 +301,23 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
   const resources = RESOURCES_BY_STAGE[profile?.startup_stage || "Idée"] || [];
   const gaugeData = [{ name: "score", value: healthScore, fill: healthScore >= 75 ? "hsl(var(--primary))" : healthScore >= 50 ? "hsl(var(--accent))" : "hsl(var(--destructive))" }];
 
+  if (loadError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+        <div role="alert" className="max-w-sm text-center space-y-4">
+          <AlertTriangle className="h-8 w-8 mx-auto text-destructive" />
+          <p className="text-sm text-foreground">{loadError}</p>
+          <Button onClick={() => setRetryKey((k) => k + 1)} className="gap-2"><RefreshCw className="h-4 w-4" /> Réessayer</Button>
+        </div>
+      </div>
+    );
+  }
+
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center bg-background"><div className="animate-pulse text-muted-foreground">Chargement du cockpit…</div></div>;
   }
+
+  const headerLine = joinFilled([profile?.startup_name, profile?.startup_sector, profile?.wilaya]);
 
   const kpis = [
     { label: "Goals atteints", value: goalsReached, icon: Target, sub: `${badges.length} badge(s)`, color: "text-emerald-600 bg-emerald-500/10" },
@@ -274,16 +340,19 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
             <SidebarGroup>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {NAV.map(item => (
+                  {NAV.map(item => {
+                    const isActive = location.pathname === item.url || location.pathname.startsWith(`${item.url}/`);
+                    return (
                     <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton asChild>
-                        <Link to={item.url} className="flex items-center gap-2">
+                      <SidebarMenuButton asChild isActive={isActive} tooltip={item.title}>
+                        <Link to={item.url} aria-current={isActive ? "page" : undefined} className="flex items-center gap-2">
                           <item.icon className="h-4 w-4" />
                           <span>{item.title}</span>
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
-                  ))}
+                    );
+                  })}
                   <SidebarMenuItem>
                     <SidebarMenuButton onClick={async () => { await supabase.auth.signOut(); navigate("/auth"); }}>
                       <LogOut className="h-4 w-4" /><span>Déconnexion</span>
@@ -300,7 +369,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
             <SidebarTrigger />
             <div className="flex-1 min-w-0">
               <h1 className="font-semibold truncate">Bienvenue, {profile?.full_name || "Founder"} 👋</h1>
-              <p className="text-xs text-muted-foreground truncate">{profile?.startup_name} · {profile?.startup_sector} · {profile?.wilaya}</p>
+              {headerLine && <p className="text-xs text-muted-foreground truncate">{headerLine}</p>}
             </div>
             <Badge className="hidden sm:flex bg-primary/15 text-primary border-primary/30 gap-1">
               <Sparkles className="h-3 w-3" /> Stade : {profile?.startup_stage || "—"}
@@ -400,9 +469,6 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
                           <b className="text-destructive">Raison du refus : </b>
                           <span className="text-foreground/80">{e.reason || "Non précisée par l'administrateur."}</span>
                         </div>
-                      )}
-                      {e.status === "pending" && (
-                        <p className="text-[11px] text-amber-700 mt-1.5">⏳ Décision habituellement rendue sous 48–72h.</p>
                       )}
                     </div>
                     <Button asChild size="sm" variant={e.status === "validated" ? "default" : "outline"} className="shrink-0">
@@ -534,7 +600,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
               </Card>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Recommended actions */}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
                 <Card className="h-full bg-gradient-to-br from-primary/10 to-gold/10 border-primary/30">

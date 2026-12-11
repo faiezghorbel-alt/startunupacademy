@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useAuth } from "@/hooks/useAuth";
 import { Network, Users, BarChart3, FileText, ArrowRight, GraduationCap } from "lucide-react";
 
 const IncubatorView = () => {
+  const { isAdmin } = useAuth();
+  // The admin console is only offered to admins; everyone else works from applications and the directory.
   const shortcuts = [
-    { url: "/admin", icon: BarChart3, title: "Analytics cohorte", desc: "BI plateforme & indicateurs" },
+    ...(isAdmin ? [{ url: "/admin", icon: BarChart3, title: "Analytics cohorte", desc: "BI plateforme & indicateurs" }] : []),
     { url: "/candidatures", icon: FileText, title: "Candidatures programmes", desc: "Pipeline & sélection" },
     { url: "/financement", icon: GraduationCap, title: "Catalogue programmes", desc: "Gestion des appels" },
     { url: "/annuaire", icon: Users, title: "Annuaire écosystème", desc: "Partenaires & acteurs" },
@@ -40,7 +43,11 @@ const IncubatorView = () => {
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground space-y-2">
           <p>• Publiez vos appels à candidatures via le catalogue de programmes pour toucher les startups éligibles.</p>
-          <p>• Suivez vos KPI cohorte (taux de complétion, levée, emploi) depuis l'onglet BI admin.</p>
+          {isAdmin ? (
+            <p>• Suivez vos KPI cohorte (taux de complétion, levée, emploi) depuis <Link to="/admin" className="underline underline-offset-2">l'administration</Link>.</p>
+          ) : (
+            <p>• Suivez vos dossiers depuis les <Link to="/candidatures" className="underline underline-offset-2">candidatures</Link> et repérez vos partenaires dans l'<Link to="/annuaire" className="underline underline-offset-2">annuaire</Link>.</p>
+          )}
           <p>• Mettez à jour votre fiche dans l'annuaire de l'écosystème pour rester visible.</p>
         </CardContent>
       </Card>

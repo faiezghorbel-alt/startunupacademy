@@ -1,3 +1,4 @@
+import { sessionStatusLabel } from "@/lib/missionControl";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
@@ -136,7 +137,7 @@ export default function MentorWorkspace() {
                       <p className="text-sm mt-2"><strong>Agenda :</strong> {s.agenda}</p>
                     </div>
                     <div className="flex flex-col gap-2 items-end">
-                      <Badge>{s.status}</Badge>
+                      <Badge>{sessionStatusLabel(s.status)}</Badge>
                       {s.status === "pending" && <Button size="sm" onClick={() => updateSessionStatus(s, "confirmed")}>Confirmer</Button>}
                       {s.status === "confirmed" && <Button size="sm" variant="outline" onClick={() => updateSessionStatus(s, "completed")}>Marquer complétée</Button>}
                       <Button size="sm" variant="ghost" onClick={() => updateSessionStatus(s, "cancelled")}>Annuler</Button>
@@ -152,7 +153,7 @@ export default function MentorWorkspace() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
                     <p className="font-medium">{format(new Date(s.scheduled_at), "dd/MM/yyyy HH:mm")}</p>
-                    <Badge variant="outline">{s.status}</Badge>
+                    <Badge variant="outline">{sessionStatusLabel(s.status)}</Badge>
                     <Textarea className="mt-2 text-sm" placeholder="Notes de la session (privées)" defaultValue={s.mentor_notes || ""}
                       onBlur={(e) => supabase.from("mentor_sessions").update({ mentor_notes: e.target.value }).eq("id", s.id)} />
                   </div>

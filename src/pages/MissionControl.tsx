@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRoles, type RoleType } from "@/hooks/useUserRoles";
 import { parseAccompanistRole } from "@/lib/accompanistCockpit";
@@ -18,16 +19,34 @@ const MissionControl = () => {
   const [userId, setUserId] = useState<string | null>(null);
   const { roles, activeRole, setActiveRole, loading } = useUserRoles(userId);
 
+  const [loadError, setLoadError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
+
   useEffect(() => {
+    let cancelled = false;
     (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { navigate("/auth"); return; }
-      const { data: prof } = await supabase.from("profiles").select("role_type").eq("user_id", user.id).maybeSingle();
-      // First login without a chosen role → onboarding
-      if (!prof || !(prof as any).role_type) { navigate("/onboarding"); return; }
-      setUserId(user.id);
+      try {
+        setLoadError(false);
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        if (cancelled) return;
+        if (!user) {
+          if (userError && userError.name !== "AuthSessionMissingError") throw userError;
+          navigate("/auth");
+          return;
+        }
+        const { data: prof, error: profError } = await supabase.from("profiles").select("role_type").eq("user_id", user.id).maybeSingle();
+        if (profError) throw profError;
+        if (cancelled) return;
+        // First login without a chosen role → onboarding
+        if (!prof || !(prof as any).role_type) { navigate("/onboarding"); return; }
+        setUserId(user.id);
+      } catch (err) {
+        console.error("Mission Control: chargement impossible", err);
+        if (!cancelled) setLoadError(true);
+      }
     })();
-  }, [navigate]);
+    return () => { cancelled = true; };
+  }, [navigate, retryKey]);
 
   const changeRole = useCallback(
     (role: RoleType) => {
@@ -42,6 +61,17 @@ const MissionControl = () => {
     },
     [roles, setActiveRole, setParams]
   );
+
+  if (loadError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+        <div role="alert" className="max-w-sm text-center space-y-4">
+          <p className="text-sm text-foreground">Impossible de charger votre cockpit. Vérifiez votre connexion, puis réessayez.</p>
+          <Button onClick={() => setRetryKey((k) => k + 1)}>Réessayer</Button>
+        </div>
+      </div>
+    );
+  }
 
   if (!userId || loading) {
     return <div className="min-h-screen flex items-center justify-center bg-background"><div className="animate-pulse text-muted-foreground">Chargement du cockpit…</div></div>;

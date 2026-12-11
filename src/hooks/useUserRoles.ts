@@ -19,6 +19,23 @@ export const ROLE_DESCRIPTIONS: Record<RoleType, string> = {
 
 const LS_KEY = "mc_active_role";
 
+/** The active role is a per-device display choice: it lives in localStorage only. */
+const readStoredRole = (): RoleType | null => {
+  try {
+    return (window.localStorage.getItem(LS_KEY) as RoleType | null) ?? null;
+  } catch {
+    return null; // storage blocked (private mode, embedded preview)
+  }
+};
+
+const storeRole = (role: RoleType) => {
+  try {
+    window.localStorage.setItem(LS_KEY, role);
+  } catch {
+    /* storage unavailable: the choice holds for this visit only */
+  }
+};
+
 interface RoleRow {
   role_type: RoleType;
   is_primary: boolean;
@@ -44,7 +61,7 @@ export const useUserRoles = (userId: string | null) => {
       .eq("user_id", userId);
     const list = ((data as any) || []) as RoleRow[];
     setRoles(list);
-    const stored = typeof window !== "undefined" ? (localStorage.getItem(LS_KEY) as RoleType | null) : null;
+    const stored = readStoredRole();
     const fallback = list.find(r => r.is_primary)?.role_type || list[0]?.role_type || null;
     const chosen = stored && list.some(r => r.role_type === stored) ? stored : fallback;
     setActiveRoleState(chosen);
@@ -53,13 +70,11 @@ export const useUserRoles = (userId: string | null) => {
 
   useEffect(() => { load(); }, [load]);
 
+  // Never writes profiles.role_type: the primary role only changes from /profil/roles.
   const setActiveRole = useCallback(async (role: RoleType) => {
     setActiveRoleState(role);
-    if (typeof window !== "undefined") localStorage.setItem(LS_KEY, role);
-    if (userId) {
-      await supabase.from("profiles").update({ role_type: role as any }).eq("user_id", userId);
-    }
-  }, [userId]);
+    storeRole(role);
+  }, []);
 
   const addRole = useCallback(async (role: RoleType) => {
     if (!userId) return;

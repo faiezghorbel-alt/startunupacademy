@@ -1,3 +1,4 @@
+import { sessionStatusLabel } from "@/lib/missionControl";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -195,7 +196,7 @@ export default function CoachWorkspace() {
                             <p className="text-xs text-muted-foreground">{s.session_type} · {s.duration_minutes}min</p>
                             <p className="text-sm mt-1">{s.agenda}</p>
                           </div>
-                          <Badge variant={s.status === "completed" ? "default" : s.status === "cancelled" ? "destructive" : "secondary"}>{s.status}</Badge>
+                          <Badge variant={s.status === "completed" ? "default" : s.status === "cancelled" ? "destructive" : "secondary"}>{sessionStatusLabel(s.status)}</Badge>
                         </div>
                       ))}
                     </TabsContent>
