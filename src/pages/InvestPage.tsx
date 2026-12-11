@@ -1,3 +1,4 @@
+import { aiErrorMessage, aiFetch } from "@/lib/aiAuth";
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -109,7 +110,7 @@ const InvestPage = () => {
 
     try {
       const allMessages = messages.concat(userMsg).map(m => ({ role: m.role, content: m.content }));
-      const resp = await fetch(INVEST_URL, {
+      const resp = await aiFetch(INVEST_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -118,9 +119,9 @@ const InvestPage = () => {
         body: JSON.stringify({ messages: allMessages, mode, projectContext: null }),
       });
 
-      if (resp.status === 429) { toast({ title: "Limite atteinte", description: "Trop de requêtes.", variant: "destructive" }); return; }
+      if (resp.status === 429) { toast({ title: "Limite atteinte", description: await aiErrorMessage(resp, "Trop de requêtes."), variant: "destructive" }); return; }
       if (resp.status === 402) { toast({ title: "Crédits épuisés", description: "Rechargez vos crédits IA.", variant: "destructive" }); return; }
-      if (!resp.ok) throw new Error("Erreur IA");
+      if (!resp.ok) throw new Error(await aiErrorMessage(resp, "Erreur IA"));
       if (!resp.body) throw new Error("Pas de stream");
 
       const reader = resp.body.getReader();

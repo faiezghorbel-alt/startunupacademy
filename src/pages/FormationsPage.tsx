@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, Lightbulb, Target, TrendingUp, Briefcase, BarChart3, Settings, Crown, Scale, Clock, Layers, Sparkles, GraduationCap, ArrowRight, Users, ClipboardCheck, UserPlus, Rocket, BrainCircuit, Lock, Unlock } from "lucide-react";
+import { ArrowLeft, BookOpen, Lightbulb, Target, TrendingUp, Briefcase, BarChart3, Settings, Crown, Scale, Clock, Layers, Sparkles, GraduationCap, ArrowRight, Users, ClipboardCheck, UserPlus, Rocket, BrainCircuit, Unlock } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -19,18 +19,18 @@ const FormationsPage = () => {
   const [activeTab, setActiveTab] = useState("startunup");
 
   const startunupFormations = [
-    { title: t("formations.startupMontage"), description: t("formations.startupMontageDesc"), href: "/formation/startup-montage", icon: "🎓", gradient: "from-violet-600 via-purple-600 to-indigo-700", duration: "12 " + t("formationsPage.hours"), modules: 6, level: t("formationsPage.expert"), isNew: true, isFeatured: true, restricted: true },
-    { title: t("formationsPage.platformStrategy"), description: t("formationsPage.platformStrategyDesc"), href: "/formation/platform-strategy", icon: "🌐", gradient: "from-blue-600 via-indigo-600 to-blue-700", duration: "10 " + t("formationsPage.hours"), modules: 40, level: t("formationsPage.expert"), isNew: true, restricted: true },
-    { title: t("formationsPage.bmcVsLean"), description: t("formationsPage.bmcVsLeanDesc"), href: "/formation/bm-comparison", icon: "⚖️", gradient: "from-rose-600 via-pink-600 to-rose-700", duration: "4 " + t("formationsPage.hours"), modules: 5, level: t("formationsPage.expert"), restricted: true },
-    { title: "Design Thinking", description: t("formations.designThinkingDesc"), href: "/formation/design-thinking", icon: "🎨", gradient: "from-purple-600 via-fuchsia-600 to-purple-700", duration: "8 " + t("formationsPage.hours"), modules: 12, level: t("formationsPage.beginner"), restricted: true },
-    { title: "Lean Canvas", description: t("formations.leanCanvasDesc"), href: "/formation/lean-canvas", icon: "📋", gradient: "from-emerald-600 via-teal-600 to-emerald-700", duration: "6 " + t("formationsPage.hours"), modules: 10, level: t("formationsPage.intermediate"), restricted: true },
-    { title: "Growth Hacking", description: t("formations.growthHackingDesc"), href: "/formation/growth-hacking", icon: "🚀", gradient: "from-orange-600 via-amber-600 to-orange-700", duration: "16 " + t("formationsPage.hours"), modules: 14, level: t("formationsPage.advanced"), restricted: true },
-    { title: t("formationsPage.businessModel"), description: t("formationsPage.businessModelDesc"), href: "/formation/business-model", icon: "💼", gradient: "from-blue-600 via-sky-600 to-blue-700", duration: "12 " + t("formationsPage.hours"), modules: 15, level: t("formationsPage.intermediate"), restricted: true },
-    { title: t("formationsPage.marketingStartups"), description: t("formationsPage.marketingStartupsDesc"), href: "/formation/startup-marketing", icon: "📈", gradient: "from-pink-600 via-rose-600 to-pink-700", duration: "14 " + t("formationsPage.hours"), modules: 18, level: t("formationsPage.intermediate"), restricted: true },
-    { title: t("formationsPage.operatingModel"), description: t("formationsPage.operatingModelDesc"), href: "/formation/operating-model", icon: "⚙️", gradient: "from-indigo-600 via-blue-600 to-indigo-700", duration: "10 " + t("formationsPage.hours"), modules: 12, level: t("formationsPage.advanced"), restricted: true },
-    { title: t("formationsPage.cChief"), description: t("formationsPage.cChiefDesc"), href: "/c-chief", icon: "👑", gradient: "from-amber-600 via-yellow-600 to-amber-700", duration: "8 " + t("formationsPage.hours"), modules: 14, level: t("formationsPage.advanced"), restricted: true },
-    { title: t("formations.disciplined"), description: t("formations.disciplinedDesc"), href: "/formation/disciplined-entrepreneurship", icon: "🎯", gradient: "from-cyan-600 via-teal-600 to-cyan-700", duration: "8 " + t("formationsPage.hours"), modules: 22, level: t("formationsPage.expert"), isNew: true, restricted: true },
-    { title: t("formationsPage.aiBusiness"), description: t("formationsPage.aiBusinessDesc"), href: "/formation/ai-business", icon: "🤖", gradient: "from-violet-600 via-fuchsia-600 to-pink-700", duration: "6 " + t("formationsPage.hours"), modules: 8, level: t("formationsPage.intermediate"), isNew: true, restricted: true },
+    { title: t("formations.startupMontage"), description: t("formations.startupMontageDesc"), href: "/formation/startup-montage", icon: "🎓", gradient: "from-violet-600 via-purple-600 to-indigo-700", duration: "12 " + t("formationsPage.hours"), modules: 6, level: t("formationsPage.expert"), isNew: true, isFeatured: true },
+    { title: t("formationsPage.platformStrategy"), description: t("formationsPage.platformStrategyDesc"), href: "/formation/platform-strategy", icon: "🌐", gradient: "from-blue-600 via-indigo-600 to-blue-700", duration: "10 " + t("formationsPage.hours"), modules: 40, level: t("formationsPage.expert"), isNew: true },
+    { title: t("formationsPage.bmcVsLean"), description: t("formationsPage.bmcVsLeanDesc"), href: "/formation/bm-comparison", icon: "⚖️", gradient: "from-rose-600 via-pink-600 to-rose-700", duration: "4 " + t("formationsPage.hours"), modules: 5, level: t("formationsPage.expert") },
+    { title: "Design Thinking", description: t("formations.designThinkingDesc"), href: "/formation/design-thinking", icon: "🎨", gradient: "from-purple-600 via-fuchsia-600 to-purple-700", duration: "8 " + t("formationsPage.hours"), modules: 12, level: t("formationsPage.beginner") },
+    { title: "Lean Canvas", description: t("formations.leanCanvasDesc"), href: "/formation/lean-canvas", icon: "📋", gradient: "from-emerald-600 via-teal-600 to-emerald-700", duration: "6 " + t("formationsPage.hours"), modules: 10, level: t("formationsPage.intermediate") },
+    { title: "Growth Hacking", description: t("formations.growthHackingDesc"), href: "/formation/growth-hacking", icon: "🚀", gradient: "from-orange-600 via-amber-600 to-orange-700", duration: "16 " + t("formationsPage.hours"), modules: 14, level: t("formationsPage.advanced") },
+    { title: t("formationsPage.businessModel"), description: t("formationsPage.businessModelDesc"), href: "/formation/business-model", icon: "💼", gradient: "from-blue-600 via-sky-600 to-blue-700", duration: "12 " + t("formationsPage.hours"), modules: 15, level: t("formationsPage.intermediate") },
+    { title: t("formationsPage.marketingStartups"), description: t("formationsPage.marketingStartupsDesc"), href: "/formation/startup-marketing", icon: "📈", gradient: "from-pink-600 via-rose-600 to-pink-700", duration: "14 " + t("formationsPage.hours"), modules: 18, level: t("formationsPage.intermediate") },
+    { title: t("formationsPage.operatingModel"), description: t("formationsPage.operatingModelDesc"), href: "/formation/operating-model", icon: "⚙️", gradient: "from-indigo-600 via-blue-600 to-indigo-700", duration: "10 " + t("formationsPage.hours"), modules: 12, level: t("formationsPage.advanced") },
+    { title: t("formationsPage.cChief"), description: t("formationsPage.cChiefDesc"), href: "/c-chief", icon: "👑", gradient: "from-amber-600 via-yellow-600 to-amber-700", duration: "8 " + t("formationsPage.hours"), modules: 14, level: t("formationsPage.advanced") },
+    { title: t("formations.disciplined"), description: t("formations.disciplinedDesc"), href: "/formation/disciplined-entrepreneurship", icon: "🎯", gradient: "from-cyan-600 via-teal-600 to-cyan-700", duration: "8 " + t("formationsPage.hours"), modules: 22, level: t("formationsPage.expert"), isNew: true },
+    { title: t("formationsPage.aiBusiness"), description: t("formationsPage.aiBusinessDesc"), href: "/formation/ai-business", icon: "🤖", gradient: "from-violet-600 via-fuchsia-600 to-pink-700", duration: "6 " + t("formationsPage.hours"), modules: 8, level: t("formationsPage.intermediate"), isNew: true },
   ];
 
   const getLevelColor = (level: string) => {
@@ -116,9 +116,9 @@ const FormationsPage = () => {
                             <div className="flex flex-wrap gap-2 mb-5">
                               <Badge className="bg-white/20 text-white border-white/20 backdrop-blur-sm"><Sparkles className="h-3 w-3 mr-1.5" /> {t("formationsPage.eliteFormation")}</Badge>
                               <Badge className="bg-white/20 text-white border-white/20 backdrop-blur-sm">{t("common.new")}</Badge>
-                              <Badge className={`backdrop-blur-sm border-white/20 ${formation.restricted ? "bg-amber-500/20 text-amber-200" : "bg-emerald-500/20 text-emerald-200"}`}>
-                                {formation.restricted ? <Lock className="h-3 w-3 mr-1" /> : <Unlock className="h-3 w-3 mr-1" />}
-                                {formation.restricted ? t("formationsPage.restricted") : t("formationsPage.freeAccess")}
+                              <Badge className="backdrop-blur-sm border-white/20 bg-emerald-500/20 text-emerald-200">
+                                <Unlock className="h-3 w-3 me-1" />
+                                {t("formationsPage.freeAccess")}
                               </Badge>
                             </div>
                             <div className="text-5xl mb-4">{formation.icon}</div>
@@ -151,9 +151,6 @@ const FormationsPage = () => {
                           <div className={`h-1.5 bg-gradient-to-r ${formation.gradient}`} />
                           <div className="p-6">
                             {formation.isNew && <Badge className="absolute top-5 right-14 bg-rose-500/10 text-rose-500 border-rose-500/20 text-xs">{t("common.new")}</Badge>}
-                            <div className={`absolute top-5 right-5 flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${formation.restricted ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"}`}>
-                              {formation.restricted ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
-                            </div>
                             <div className="text-3xl mb-4">{formation.icon}</div>
                             <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{formation.title}</h3>
                             <p className="text-sm text-muted-foreground mb-5 line-clamp-2 leading-relaxed">{formation.description}</p>

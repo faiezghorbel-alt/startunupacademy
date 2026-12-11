@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -116,7 +117,7 @@ const NewIncubationProject = () => {
     }
     setChatLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke("disruption-chatbot", {
+      const { data, error } = await invokeAi("disruption-chatbot", {
         body: { keywords: chatKeywords, company: chatCompany, activity: chatActivity, sector: form.sector },
       });
       if (error) throw error;
@@ -147,7 +148,7 @@ const NewIncubationProject = () => {
     }
     setClassifyLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke("classify-bm", {
+      const { data, error } = await invokeAi("classify-bm", {
         body: {
           name: form.name,
           description: form.description,

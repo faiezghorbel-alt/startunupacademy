@@ -418,7 +418,7 @@ const ecosystemData = {
     }
   ],
   statistiques: {
-    startups_labellisees: 1500,
+    startups_labellisees: 1400,
     objectif_2026: 2000,
     incubateurs_accelerateurs: 85,
     coworking_spaces: 140,
@@ -616,8 +616,8 @@ const StartupActSection = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <Card className="text-center bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
               <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-primary">{ecosystemData.statistiques.startups_labellisees}+</div>
-                <div className="text-sm text-muted-foreground mt-1">Startups labellisées</div>
+                <div className="text-3xl font-bold text-primary">≈ 1 400</div>
+                <div className="text-sm text-muted-foreground mt-1">Environ 1 400 labels attribués depuis 2018, dont 162 retirés (source : Tunisie Numérique, 21/11/2026)</div>
               </CardContent>
             </Card>
             <Card className="text-center bg-gradient-to-br from-green-500/5 to-green-500/10 border-green-500/20">
@@ -924,7 +924,7 @@ const StartupActSection = () => {
               <Globe className="h-12 w-12 mx-auto mb-4 opacity-80" />
               <h3 className="text-2xl font-bold mb-2">Prêt à obtenir le label Startup ?</h3>
               <p className="opacity-90 mb-6 max-w-xl mx-auto">
-                Rejoignez les {ecosystemData.statistiques.startups_labellisees}+ startups tunisiennes qui bénéficient déjà des avantages du Startup Act.
+                Environ 1 400 labels attribués depuis 2018, dont 162 retirés (source : Tunisie Numérique, 21/11/2026).
               </p>
               <a 
                 href="https://www.smartcapital.tn" 

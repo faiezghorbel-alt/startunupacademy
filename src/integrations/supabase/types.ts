@@ -51,6 +51,28 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_usage_daily: {
+        Row: {
+          request_count: number
+          updated_at: string
+          usage_date: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          request_count?: number
+          updated_at?: string
+          usage_date: string
+          user_id: string
+        }
+        Update: {
+          request_count?: number
+          updated_at?: string
+          usage_date?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       api_test_logs: {
         Row: {
           created_at: string
@@ -4367,6 +4389,7 @@ export type Database = {
       }
     }
     Functions: {
+      consume_ai_quota: { Args: Record<PropertyKey, never>; Returns: Json }
       create_notification: {
         Args: {
           _link?: string
@@ -4444,6 +4467,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      has_strategic_access: {
+        Args: Record<PropertyKey, never>
         Returns: boolean
       }
       slugify: { Args: { _txt: string }; Returns: string }

@@ -58,6 +58,7 @@ const MarketplacePage = lazy(() => import("./pages/MarketplacePage"));
 const StartupDetailPage = lazy(() => import("./pages/StartupDetailPage"));
 const StartupPrivateSpace = lazy(() => import("./pages/StartupPrivateSpace"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
 const MyConsentPage = lazy(() => import("./pages/MyConsentPage"));
 const DataRightsCenter = lazy(() => import("./pages/DataRightsCenter"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
@@ -136,6 +137,7 @@ const App = () => (
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/legal/:slug" element={<LegalPage />} />
+          <Route path="/a-propos" element={<AboutPage />} />
           <Route path="/profil/consentement" element={<MyConsentPage />} />
           <Route path="/profil/donnees" element={<DataRightsCenter />} />
           <Route path="/onboarding" element={<OnboardingPage />} />

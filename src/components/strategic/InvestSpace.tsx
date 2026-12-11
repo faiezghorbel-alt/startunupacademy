@@ -1,3 +1,4 @@
+import { aiErrorMessage, aiFetch } from "@/lib/aiAuth";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import {
@@ -264,7 +265,7 @@ const InvestSpace = ({ projectId, projectName, sector, startupStage, messages: p
 
     try {
       const allMessages = chatMessages.concat(userMsg).map(m => ({ role: m.role, content: m.content }));
-      const resp = await fetch(INVEST_URL, {
+      const resp = await aiFetch(INVEST_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -386,7 +387,7 @@ Utilise TOUTES les données des phases stratégiques disponibles.`;
     contextMessages.push({ role: "user", content: prompt });
 
     try {
-      const resp = await fetch(INVEST_URL, {
+      const resp = await aiFetch(INVEST_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -398,7 +399,7 @@ Utilise TOUTES les données des phases stratégiques disponibles.`;
         }),
       });
 
-      if (!resp.ok || !resp.body) throw new Error("Erreur de génération");
+      if (!resp.ok || !resp.body) throw new Error(await aiErrorMessage(resp, "Erreur de génération"));
 
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();

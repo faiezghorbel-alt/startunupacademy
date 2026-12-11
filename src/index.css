@@ -340,8 +340,16 @@ html[dir="rtl"] .rtl-flip {
 
 /* Larger touch targets on mobile (WCAG 2.5.5) */
 @media (max-width: 480px) {
-  button, [role="button"], a.btn, .btn {
+  /* Radios, checkboxes and switches keep their own size: the clickable row (label) grows instead. */
+  button:not([role="radio"]):not([role="checkbox"]):not([role="switch"]),
+  [role="button"], a.btn, .btn {
     min-height: 40px;
+  }
+  label:has([role="radio"], [role="checkbox"], [role="switch"], input[type="radio"], input[type="checkbox"]),
+  [role="radio"] + label, [role="checkbox"] + label, [role="switch"] + label {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 

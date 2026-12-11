@@ -197,7 +197,7 @@ const AuthPage = () => {
         <Card className="backdrop-blur-xl bg-background/95 border-border/50 shadow-2xl">
           <CardHeader className="text-center space-y-4">
             <motion.div className="flex justify-center" initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200 }}>
-              <img src={logoStartunup} alt="StarTunUp" className="h-16 w-auto" />
+              <img src={logoStartunup} alt="StarTunUp Academy" className="h-16 w-auto" />
             </motion.div>
             <div>
               <CardTitle className="text-2xl font-bold">Star<span className="text-primary">TunUp</span> Academy</CardTitle>

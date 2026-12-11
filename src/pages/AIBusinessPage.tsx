@@ -95,7 +95,7 @@ const AIBusinessPage = () => {
                   <p className="text-white/50 text-sm">
                     Source : <strong className="text-amber-400">STACK/</strong> <strong className="text-white/80">Abdelrahman Sleem</strong>
                   </p>
-                  <p className="text-white/40 text-xs">Adapté et enrichi par <strong className="text-white/60">STARTUNUP Academy</strong></p>
+                  <p className="text-white/40 text-xs">Adapté et enrichi par <strong className="text-white/60">StarTunUp Academy</strong></p>
                 </div>
               </div>
               <div className="mt-6">

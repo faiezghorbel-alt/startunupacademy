@@ -1,3 +1,4 @@
+import { aiFetch } from "@/lib/aiAuth";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -56,7 +57,7 @@ const MindMapGenerator = ({ formations }: MindMapGeneratorProps) => {
         ? selected[0].name 
         : `Connexions: ${selected.map(f => f.name).join(" ↔ ")}`;
 
-      const resp = await fetch(INFOGRAPHIC_URL, {
+      const resp = await aiFetch(INFOGRAPHIC_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

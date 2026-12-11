@@ -61,15 +61,6 @@ const FormationsSection = () => {
       duration: "8h",
       students: 67,
     },
-    {
-      title: t("formations.aiBusiness"),
-      description: t("formations.aiBusinessDesc"),
-      icon: "🤖",
-      href: "/formation/ai-business",
-      modules: 6,
-      duration: "10h",
-      students: 112,
-    },
   ];
 
   return (

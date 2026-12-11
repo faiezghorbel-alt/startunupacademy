@@ -189,7 +189,7 @@ const DevenirFormateurPage = () => {
             <GraduationCap className="h-7 w-7" />
           </div>
           <h1 className="text-4xl font-bold bg-gradient-to-r from-primary via-purple-600 to-amber-500 bg-clip-text text-transparent mb-3">
-            Devenir Formateur STARTUNUP
+            Devenir Formateur StarTunUp Academy
           </h1>
           <p className="text-lg text-muted-foreground">
             Partagez votre expertise, animez une formation et débloquez l'accès complet au Pôle Stratégique.
@@ -309,7 +309,7 @@ const DevenirFormateurPage = () => {
                   <div className="flex items-start gap-2 p-3 rounded-md bg-muted/40 border">
                     <Checkbox id="accept" checked={accepted} onCheckedChange={v => setAccepted(!!v)} className="mt-0.5" />
                     <Label htmlFor="accept" className="text-sm leading-relaxed cursor-pointer">
-                      Je confirme assumer l'<b>entière responsabilité éditoriale</b> du contenu présenté, certifie l'exactitude des informations déclarées (date, participants) et accepte les règles d'éligibilité STARTUNUP.
+                      Je confirme assumer l'<b>entière responsabilité éditoriale</b> du contenu présenté, certifie l'exactitude des informations déclarées (date, participants) et accepte les règles d'éligibilité StarTunUp Academy.
                     </Label>
                   </div>
 
@@ -411,7 +411,7 @@ const DevenirFormateurPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" /> Prochaines formations</CardTitle>
-                  <CardDescription>Les {upcomingFormations.length} prochaines sessions programmées par la communauté STARTUNUP.</CardDescription>
+                  <CardDescription>Les {upcomingFormations.length} prochaines sessions programmées par la communauté StarTunUp Academy.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {upcomingFormations.length === 0 ? (

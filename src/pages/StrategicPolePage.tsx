@@ -1,3 +1,4 @@
+import { aiFetch } from "@/lib/aiAuth";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -76,6 +77,7 @@ const StrategicPolePage = ({ embedded = false }: { embedded?: boolean }) => {
   const [viewMode, setViewMode] = useState<"phases" | "incubation" | "business-plan" | "invest">("phases");
   const [formationAccess, setFormationAccess] = useState<{ hasAccess: boolean; score: number; level: string } | null>(null);
   const [checkingAccess, setCheckingAccess] = useState(true);
+  const [ruleAccess, setRuleAccess] = useState(false);
   const [accessRequest, setAccessRequest] = useState<{ status: string; id: string } | null>(null);
   const [requestForm, setRequestForm] = useState({ startup_name: "", sector: "", motivation: "" });
   const [submittingRequest, setSubmittingRequest] = useState(false);
@@ -91,11 +93,14 @@ const StrategicPolePage = ({ embedded = false }: { embedded?: boolean }) => {
     if (isAdmin) { setFormationAccess({ hasAccess: true, score: 100, level: "expert" }); setCheckingAccess(false); return; }
     const checkAccess = async () => {
       // Check formation score
+      // Single rule, decided by the server: at least one completed course, or authorised by the admin.
+      const { data: allowed } = await supabase.rpc("has_strategic_access");
+      setRuleAccess(allowed === true);
       const { data } = await supabase.from("formation_completions" as any).select("score, access_level")
-        .eq("user_id", user.id).gte("score", 70).order("score", { ascending: false }).limit(1);
-      if (data && (data as any[]).length > 0) {
-        const best = (data as any[])[0];
-        setFormationAccess({ hasAccess: true, score: best.score, level: best.access_level });
+        .eq("user_id", user.id).order("score", { ascending: false }).limit(1);
+      if (allowed === true) {
+        const best = (data as any[] | null)?.[0];
+        setFormationAccess({ hasAccess: true, score: best?.score ?? 0, level: best?.access_level ?? "none" });
       } else {
         setFormationAccess({ hasAccess: false, score: 0, level: "none" });
         setCheckingAccess(false);
@@ -190,7 +195,7 @@ const StrategicPolePage = ({ embedded = false }: { embedded?: boolean }) => {
     setDiscussionInput("");
   };
 
-  const hasStrategicAccess = isAdmin || accessRequest?.status === "approved";
+  const hasStrategicAccess = isAdmin || ruleAccess;
 
   // Listen for real-time approval updates
   useEffect(() => {
@@ -282,7 +287,7 @@ const StrategicPolePage = ({ embedded = false }: { embedded?: boolean }) => {
     const assistantId = crypto.randomUUID();
     try {
       const chatMessages = messages.concat(userMsg).map(m => ({ role: m.role, content: m.content }));
-      const resp = await fetch(CHAT_URL, {
+      const resp = await aiFetch(CHAT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
         body: JSON.stringify({ messages: chatMessages, phase: activePhase, startupStage: activeProject.startup_stage, hasIdea: activeProject.has_idea }),
@@ -337,7 +342,7 @@ const StrategicPolePage = ({ embedded = false }: { embedded?: boolean }) => {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-lg text-center p-8">
             <div className="p-4 rounded-full bg-amber-500/10 w-fit mx-auto mb-6"><GraduationCap className="h-12 w-12 text-amber-600" /></div>
             <h2 className="text-2xl font-bold mb-3">Formation requise</h2>
-            <p className="text-muted-foreground mb-6">Score minimum de <strong>70/100</strong> requis pour accéder au Pôle Stratégique.</p>
+            <p className="text-muted-foreground mb-6">Le Pôle Stratégique est ouvert à tout utilisateur connecté ayant terminé au moins une formation, ou autorisé par l'administrateur.</p>
             <div className="flex flex-col gap-3">
               <Button onClick={() => navigate("/formations")} className="gap-2"><GraduationCap className="h-4 w-4" /> Accéder aux formations</Button>
               <Button variant="ghost" onClick={() => navigate("/")}>Retour à l'accueil</Button>
@@ -367,7 +372,7 @@ const StrategicPolePage = ({ embedded = false }: { embedded?: boolean }) => {
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold mb-2">Demande d'accès requise</h2>
-                  <p className="text-muted-foreground">L'accès au Pôle Stratégique nécessite une validation par l'administrateur.</p>
+                  <p className="text-muted-foreground">Le Pôle Stratégique est ouvert à tout utilisateur connecté ayant terminé au moins une formation, ou autorisé par l'administrateur.</p>
                 </div>
                 <Card>
                   <CardContent className="pt-6 space-y-4">

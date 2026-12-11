@@ -276,7 +276,7 @@ const AdminDashboard = () => {
         <div className="container flex items-center justify-between h-16">
           <div className="flex items-center gap-4">
             <Link to="/" className="flex items-center gap-2">
-              <img src={logoStartunup} alt="StarTunUp" className="h-8 w-auto" />
+              <img src={logoStartunup} alt="StarTunUp Academy" className="h-8 w-auto" />
             </Link>
             <div className="h-6 w-px bg-border" />
             <div className="flex items-center gap-2 text-amber-500">

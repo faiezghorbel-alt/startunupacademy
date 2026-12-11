@@ -136,33 +136,33 @@ const CookieConsentBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 120, opacity: 0 }}
           transition={{ type: "spring", damping: 22 }}
-          className="fixed bottom-0 left-0 right-0 z-[100] p-3 sm:p-4"
+          className="fixed bottom-0 inset-x-0 z-[100] p-2 sm:p-4"
           dir={isAr ? "rtl" : "ltr"}
         >
-          <div className="mx-auto max-w-5xl rounded-2xl border border-border bg-background/95 p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
+          <div className="mx-auto max-w-5xl rounded-xl sm:rounded-2xl border border-border bg-background/95 p-3 sm:p-5 shadow-2xl backdrop-blur-xl">
+            <div className="flex flex-col gap-2 sm:gap-4 sm:flex-row sm:items-start">
+              <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
                 <Cookie className="h-5 w-5 text-primary" />
               </div>
-              <div className="flex-1 space-y-2">
-                <h3 className="text-sm font-semibold text-foreground sm:text-base">{texts.title}</h3>
-                <p className="text-xs text-muted-foreground sm:text-sm">
+              <div className="flex-1 space-y-1.5 sm:space-y-2">
+                <h3 className="hidden sm:block text-sm font-semibold text-foreground sm:text-base">{texts.title}</h3>
+                <p className="text-xs leading-snug text-muted-foreground sm:text-sm line-clamp-2 sm:line-clamp-none">
                   {texts.body}{" "}
                   <Link to="/legal/privacy" className="underline hover:text-primary">
                     {texts.policy}
                   </Link>
                   .
                 </p>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <Button size="sm" onClick={acceptAll}>
-                    <ShieldCheck className="mr-1.5 h-4 w-4" />
+                <div className="flex flex-nowrap gap-1.5 sm:gap-2 pt-1 sm:pt-2">
+                  <Button size="sm" className="h-9 flex-1 px-2 text-xs sm:flex-none sm:px-3 sm:text-sm" onClick={acceptAll}>
+                    <ShieldCheck className="me-1.5 hidden h-4 w-4 sm:inline" />
                     {texts.accept}
                   </Button>
-                  <Button size="sm" variant="outline" onClick={rejectAll}>
+                  <Button size="sm" variant="outline" className="h-9 flex-1 px-2 text-xs sm:flex-none sm:px-3 sm:text-sm" onClick={rejectAll}>
                     {texts.reject}
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => setOpenSettings(true)}>
-                    <Settings2 className="mr-1.5 h-4 w-4" />
+                  <Button size="sm" variant="ghost" className="h-9 flex-1 px-2 text-xs sm:flex-none sm:px-3 sm:text-sm" onClick={() => setOpenSettings(true)}>
+                    <Settings2 className="me-1.5 hidden h-4 w-4 sm:inline" />
                     {texts.customize}
                   </Button>
                 </div>

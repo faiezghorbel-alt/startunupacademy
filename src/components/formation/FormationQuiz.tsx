@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Brain, CheckCircle, XCircle, Loader2, ArrowRight, RotateCcw, Trophy } from "lucide-react";
@@ -74,7 +75,7 @@ const FormationQuiz = ({ formationId, formationTitle, formationDomain, formation
   const generateQuiz = async () => {
     setGenerating(true);
     try {
-      const { data, error } = await supabase.functions.invoke("generate-quiz", {
+      const { data, error } = await invokeAi("generate-quiz", {
         body: { formationTitle, formationDomain: formationDomain || "general", formationDescription },
       });
 

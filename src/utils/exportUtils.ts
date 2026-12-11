@@ -11,7 +11,7 @@ export const exportMetricsToPDF = (metrics: any[], categories: any[]) => {
   
   doc.setFontSize(10);
   doc.setTextColor(100);
-  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StartUnup.tn`, 14, 28);
+  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StarTunUp Academy`, 14, 28);
   
   let yPosition = 35;
   
@@ -54,7 +54,7 @@ export const exportPatternsToPDF = (patterns: any[], title: string, filename: st
   
   doc.setFontSize(10);
   doc.setTextColor(100);
-  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StartUnup.tn`, 14, 28);
+  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StarTunUp Academy`, 14, 28);
   
   autoTable(doc, {
     startY: 35,
@@ -89,7 +89,7 @@ export const exportEcosystemToPDF = (actors: any[], title: string, filename: str
   
   doc.setFontSize(10);
   doc.setTextColor(100);
-  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StartUnup.tn`, 14, 28);
+  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StarTunUp Academy`, 14, 28);
   
   autoTable(doc, {
     startY: 35,
@@ -126,7 +126,7 @@ export const exportCombosToPDF = (combos: any[]) => {
   
   doc.setFontSize(10);
   doc.setTextColor(100);
-  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StartUnup.tn`, 14, 28);
+  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StarTunUp Academy`, 14, 28);
   
   autoTable(doc, {
     startY: 35,
@@ -159,7 +159,7 @@ export const exportAllCardsToPDF = (
   // Title page
   doc.setFontSize(28);
   doc.setTextColor(79, 70, 229);
-  doc.text('StartUnup.tn', 105, 80, { align: 'center' });
+  doc.text('StarTunUp Academy', 105, 80, { align: 'center' });
   
   doc.setFontSize(18);
   doc.setTextColor(40, 40, 40);

@@ -40,11 +40,14 @@ const CommunityPage = () => {
       const { data: trainer } = await supabase.from("formation_trainers").select("full_name, expertise_domain, created_at, status").eq("user_id", user.id).eq("status", "approved").maybeSingle();
       if (trainer) { setTrainerBadge(trainer); setHasTrainerAccess(true); }
       if (!trainer) {
-        const { data: completion } = await supabase.from("formation_completions").select("domain, completed_at, score").eq("user_id", user.id).gte("score", 70).order("completed_at", { ascending: false }).limit(1).maybeSingle();
+        const { data: completion } = await supabase.from("formation_completions").select("domain, completed_at, score").eq("user_id", user.id).order("completed_at", { ascending: false }).limit(1).maybeSingle();
         if (completion) { setTrainerBadge({ full_name: user.email?.split("@")[0] || "Formateur", expertise_domain: completion.domain, created_at: completion.completed_at, status: "approved" }); setHasTrainerAccess(true); }
       }
       const { data: role } = await supabase.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle();
       if (role) setHasTrainerAccess(true);
+      // Single rule, decided by the server: at least one completed course, or authorised by the admin.
+      const { data: allowed } = await supabase.rpc("has_strategic_access");
+      if (allowed === true) setHasTrainerAccess(true);
 
       // Check existing access request
       const { data: reqData } = await supabase
@@ -150,7 +153,7 @@ const CommunityPage = () => {
 
   const spaces = [
     { title: t("community.forum"), description: t("community.forumDesc"), icon: MessageSquare, href: "/communaute/forum", color: "from-emerald-500/20 to-teal-500/20", iconColor: "text-emerald-500", borderColor: "border-emerald-500/30", features: ["Discussions", "Formations", "Calendrier", "Chat"], badge: t("community.openToAll"), badgeVariant: "default" as const, accessible: true },
-    { title: "Devenir Formateur STARTUNUP", description: "Animez une formation (15+ participants) et débloquez l'accès complet au Pôle Stratégique. Système d'évaluation intégré.", icon: Award, href: "/communaute/devenir-formateur", color: "from-primary/20 to-purple-500/20", iconColor: "text-primary", borderColor: "border-primary/40", features: ["≥ 15 participants", "Évaluation auto", "Délai 15j/thème", "Accès stratégique"], badge: "Nouveau", badgeVariant: "default" as const, accessible: true },
+    { title: "Devenir Formateur StarTunUp Academy", description: "Animez une formation (15+ participants) pour la communauté. Système d'évaluation intégré.", icon: Award, href: "/communaute/devenir-formateur", color: "from-primary/20 to-purple-500/20", iconColor: "text-primary", borderColor: "border-primary/40", features: ["≥ 15 participants", "Évaluation auto", "Délai 15j/thème", "Accès stratégique"], badge: "Nouveau", badgeVariant: "default" as const, accessible: true },
     { title: t("community.strategicPole"), description: t("community.strategicPoleDesc"), icon: Zap, href: "/pole-strategique", color: "from-violet-500/20 to-purple-500/20", iconColor: "text-violet-500", borderColor: "border-violet-500/30", features: ["7 phases + MVP", "Consultant IA", "Invest", "BI"], badge: hasTrainerAccess ? t("community.accessUnlocked") : t("community.badgeRequired"), badgeVariant: hasTrainerAccess ? ("default" as const) : ("secondary" as const), accessible: hasTrainerAccess },
     { title: t("community.leanCanvasLab"), description: t("community.leanCanvasLabDesc"), icon: FlaskConical, href: "/communaute/lean-canvas-lab", color: "from-emerald-500/20 to-teal-500/20", iconColor: "text-emerald-500", borderColor: "border-emerald-500/30", features: ["6 phases", "25 outils", "Coach IA", "MVP"], badge: hasTrainerAccess ? t("community.accessUnlocked") : t("community.badgeRequired"), badgeVariant: hasTrainerAccess ? ("default" as const) : ("secondary" as const), accessible: hasTrainerAccess },
     { title: t("community.marketIntelligence"), description: t("community.marketIntelligenceDesc"), icon: TrendingUp, href: "/market-intelligence", color: "from-violet-500/20 to-purple-500/20", iconColor: "text-violet-500", borderColor: "border-violet-500/30", features: ["Insights", "Hypothèses", "Stress-test", "Marché"], badge: hasTrainerAccess ? t("community.accessUnlocked") : t("community.badgeRequired"), badgeVariant: hasTrainerAccess ? ("default" as const) : ("secondary" as const), accessible: hasTrainerAccess },

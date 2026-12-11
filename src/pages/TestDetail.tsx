@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Save, Loader2, Brain, HelpCircle, BarChart3, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
@@ -139,7 +140,7 @@ const TestDetail = () => {
   const handleAnalyze = async () => {
     setAnalyzing(true);
     try {
-      const { data, error } = await supabase.functions.invoke("analyze-test-result", {
+      const { data, error } = await invokeAi("analyze-test-result", {
         body: {
           test_name: test.name,
           test_objective: test.objective,

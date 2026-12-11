@@ -125,8 +125,8 @@ const StartupsTunisie = () => {
           <h4 className="font-semibold mb-4 text-lg">L'écosystème startup tunisien en chiffres (2026)</h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <p className="text-3xl font-bold text-primary">1 500+</p>
-              <p className="text-sm text-muted-foreground">Startups labellisées</p>
+              <p className="text-3xl font-bold text-primary">≈ 1 400</p>
+              <p className="text-sm text-muted-foreground">Environ 1 400 labels attribués depuis 2018, dont 162 retirés (source : Tunisie Numérique, 21/11/2026)</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">$220M+</p>

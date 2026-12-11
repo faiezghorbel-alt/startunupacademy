@@ -1,3 +1,4 @@
+import { aiFetch } from "@/lib/aiAuth";
 import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Loader2, Bot, User, Trash2, Image, BrainCircuit, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ async function streamChat({
   onDone: () => void;
   onError: (msg: string) => void;
 }) {
-  const resp = await fetch(CHAT_URL, {
+  const resp = await aiFetch(CHAT_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -153,7 +154,7 @@ const FormationChatbot = ({ formationName, formationContext }: FormationChatbotP
       const contextLines = formationContext.split("\n").filter(l => l.trim().length > 10);
       const keyPoints = contextLines.slice(0, 12).map(l => l.replace(/^[-•*#]+\s*/, "").trim());
 
-      const resp = await fetch(INFOGRAPHIC_URL, {
+      const resp = await aiFetch(INFOGRAPHIC_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
@@ -73,7 +74,7 @@ export default function MarketToolsPanel({ sector }: { sector?: string }) {
     setResult("");
     setSource(null);
     try {
-      const { data, error } = await supabase.functions.invoke("market-intel-tools", { body: { type, inputs } });
+      const { data, error } = await invokeAi("market-intel-tools", { body: { type, inputs } });
       if (error) throw error;
       setResult(data.result);
       setSource(data.source);

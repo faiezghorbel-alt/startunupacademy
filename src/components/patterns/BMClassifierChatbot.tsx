@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useEffect, useRef, useState } from "react";
 import { useCopilotPageTool } from "@/lib/copilotStore";
 import { AnimatePresence, motion } from "framer-motion";
@@ -97,7 +98,7 @@ export const BMClassifierChatbot = () => {
     userText: string,
   ): Promise<{ content: string; classification?: ClassificationResult }> => {
     try {
-      const { data, error } = await supabase.functions.invoke("classify-bm", {
+      const { data, error } = await invokeAi("classify-bm", {
         body: {
           name: "Projet utilisateur",
           description: userText,

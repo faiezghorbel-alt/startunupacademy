@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, Target, AlertTriangle, TrendingUp, FileText, Sparkles, Plus, X, BarChart3, Loader2 } from "lucide-react";
@@ -88,7 +89,7 @@ const MarketIntelligencePage = () => {
 
     setIsAnalyzing(true);
     try {
-      const { data, error } = await supabase.functions.invoke("market-intelligence-chatbot", {
+      const { data, error } = await invokeAi("market-intelligence-chatbot", {
         body: { sources: dataSources, analysisType },
       });
       if (error) throw error;
@@ -96,7 +97,7 @@ const MarketIntelligencePage = () => {
       toast({ title: "Analyse terminée", description: "L'analyse a été générée avec succès" });
     } catch (error) {
       console.error("Analysis error:", error);
-      toast({ title: "Erreur", description: "Erreur lors de l'analyse", variant: "destructive" });
+      toast({ title: "Erreur", description: error instanceof Error ? error.message : "Erreur lors de l'analyse", variant: "destructive" });
     } finally {
       setIsAnalyzing(false);
     }

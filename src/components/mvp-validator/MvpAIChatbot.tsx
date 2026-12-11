@@ -1,3 +1,4 @@
+import { aiFetch } from "@/lib/aiAuth";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bot, Send, Loader2, Download, Sparkles, X, Upload, FileText, Link2, Image, FileSpreadsheet } from "lucide-react";
@@ -258,7 +259,7 @@ Fais une analyse complète structurée avec ces sections NUMÉROTÉES :
     const allMessages = [...messages, userMsg];
 
     try {
-      const resp = await fetch(CHAT_URL, {
+      const resp = await aiFetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

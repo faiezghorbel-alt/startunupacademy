@@ -34,25 +34,9 @@ const StrategicAccessGate = ({ children }: { children: ReactNode }) => {
     // Only block the UI on the very first check — silent re-checks keep pages mounted
     if (!checkedOnce.current) setChecking(true);
     try {
-      // 1) Approved trainer profile (granted by trigger when a session is validated)
-      const { data: trainer } = await supabase
-        .from("formation_trainers")
-        .select("status")
-        .eq("user_id", user.id)
-        .maybeSingle();
-      let trainerOk = trainer?.status === "approved";
-
-      // 2) At least one validated animated session
-      if (!trainerOk) {
-        const { data: sessions } = await supabase
-          .from("trainer_animated_sessions" as any)
-          .select("id")
-          .eq("trainer_user_id", user.id)
-          .eq("status", "validated")
-          .limit(1);
-        trainerOk = !!(sessions && (sessions as any[]).length > 0);
-      }
-      setHasFormationAccess(trainerOk);
+      // Single rule, decided by the server: at least one completed course, or authorised by the admin.
+      const { data: allowed } = await supabase.rpc("has_strategic_access");
+      setHasFormationAccess(allowed === true);
 
       // 3) Latest access request
       const { data: reqData } = await supabase
@@ -135,7 +119,7 @@ const StrategicAccessGate = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  const hasAccess = isAdmin || hasFormationAccess || request?.status === "approved";
+  const hasAccess = isAdmin || hasFormationAccess;
   if (hasAccess) return <>{children}</>;
 
   return (
@@ -148,10 +132,10 @@ const StrategicAccessGate = ({ children }: { children: ReactNode }) => {
               <div className="mx-auto h-16 w-16 rounded-2xl bg-gradient-to-br from-primary/20 to-purple-500/20 flex items-center justify-center mb-3">
                 <Lock className="h-8 w-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl md:text-3xl">Accès au Pôle Stratégique restreint</CardTitle>
+              <CardTitle className="text-2xl md:text-3xl">Accès au Pôle Stratégique</CardTitle>
               <CardDescription className="text-base mt-2">
-                Cet espace est réservé aux entrepreneurs ayant <strong>validé une formation animée</strong> ou
-                obtenu une <strong>autorisation spéciale</strong> de l'administrateur.
+                Le Pôle Stratégique est ouvert à tout utilisateur connecté ayant <strong>terminé au moins une formation</strong>,
+                ou <strong>autorisé par l'administrateur</strong>.
               </CardDescription>
             </CardHeader>
 
@@ -163,17 +147,16 @@ const StrategicAccessGate = ({ children }: { children: ReactNode }) => {
                     <span className="font-semibold">Voie 1 — Formation</span>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    Programmez et faites valider une formation (15+ participants).
-                    L'accès est octroyé automatiquement.
+                    Terminez au moins une formation : l'accès s'ouvre automatiquement.
                   </p>
                   <Button asChild size="sm" variant="outline" className="mt-3 w-full">
-                    <Link to="/communaute/devenir-formateur">Devenir formateur</Link>
+                    <Link to="/formations">Voir les formations</Link>
                   </Button>
                 </div>
                 <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <ShieldCheck className="h-5 w-5 text-primary" />
-                    <span className="font-semibold">Voie 2 — Demande spéciale</span>
+                    <span className="font-semibold">Voie 2 — Autorisation de l'administrateur</span>
                   </div>
                   <p className="text-sm text-muted-foreground">
                     Soumettez une demande motivée à l'administrateur ci-dessous.

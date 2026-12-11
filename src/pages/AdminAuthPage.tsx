@@ -186,7 +186,7 @@ const AdminAuthPage = () => {
               transition={{ type: "spring", stiffness: 200 }}
             >
               <div className="relative">
-                <img src={logoStartunup} alt="StarTunUp" className="h-16 w-auto" />
+                <img src={logoStartunup} alt="StarTunUp Academy" className="h-16 w-auto" />
                 <div className="absolute -top-2 -right-2 w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
                   <Shield className="h-4 w-4 text-white" />
                 </div>

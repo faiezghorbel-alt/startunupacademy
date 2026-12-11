@@ -1,3 +1,4 @@
+import { AI_SIGN_IN_MESSAGE } from "@/lib/aiAuth";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
@@ -340,6 +341,12 @@ export default function CopilotPanel() {
               Hors ligne : le Copilote IA reprendra dès le retour de la connexion.
             </p>
           )}
+          {!rec.signedIn && (
+            <p className="text-sm text-foreground" role="status" data-testid="copilot-sign-in">
+              {AI_SIGN_IN_MESSAGE}.{" "}
+              <Link to="/auth" className="font-medium text-primary underline">Se connecter</Link>
+            </p>
+          )}
           <form
             className="flex items-end gap-2"
             onSubmit={(e) => {
@@ -361,7 +368,7 @@ export default function CopilotPanel() {
               rows={2}
               className="min-h-[44px] resize-none"
             />
-            <Button type="submit" size="icon" className="h-11 w-11 shrink-0" disabled={busy || !online || !input.trim()} aria-label="Envoyer">
+            <Button type="submit" size="icon" className="h-11 w-11 shrink-0" disabled={busy || !online || !rec.signedIn || !input.trim()} aria-label="Envoyer">
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4 rtl:-scale-x-100" />}
             </Button>
           </form>

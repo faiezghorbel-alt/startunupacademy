@@ -1,20 +1,19 @@
 import { parseSse, type CopilotRequest } from "@/lib/aiCopilot";
+import { aiErrorMessage, aiFetch } from "@/lib/aiAuth";
 
 const BASE = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
-const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 /** Sends a copilot request and reports the answer piece by piece. Throws with a readable message on failure. */
 export async function runCopilotRequest(request: CopilotRequest, onDelta: (text: string) => void, signal?: AbortSignal): Promise<void> {
-  const resp = await fetch(`${BASE}/${request.fn}`, {
+  const resp = await aiFetch(`${BASE}/${request.fn}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}`, apikey: KEY },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(request.body),
     signal,
   });
 
   if (!resp.ok) {
-    const body = await resp.json().catch(() => ({}));
-    throw new Error(body.error || "Le service IA n'a pas répondu. Réessayez dans un instant.");
+    throw new Error(await aiErrorMessage(resp));
   }
 
   if (!request.stream) {

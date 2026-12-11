@@ -1,3 +1,4 @@
+import { aiFetch } from "@/lib/aiAuth";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -61,7 +62,7 @@ const BusinessPlanGenerator = ({ projectName, sector, messages, startupStage }: 
     });
 
     try {
-      const resp = await fetch(CHAT_URL, {
+      const resp = await aiFetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

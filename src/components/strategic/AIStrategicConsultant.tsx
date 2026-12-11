@@ -1,3 +1,4 @@
+import { aiErrorMessage, aiFetch } from "@/lib/aiAuth";
 import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -119,7 +120,7 @@ Compétences: ${skills}
 
     try {
       abortRef.current = new AbortController();
-      const resp = await fetch(CHAT_URL, {
+      const resp = await aiFetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -134,7 +135,7 @@ Compétences: ${skills}
       });
 
       if (resp.status === 429) {
-        toast({ title: "Trop de requêtes", description: "Réessayez dans quelques instants.", variant: "destructive" });
+        toast({ title: "Limite atteinte", description: await aiErrorMessage(resp, "Réessayez dans quelques instants."), variant: "destructive" });
         setIsAnalyzing(false);
         return;
       }
@@ -143,7 +144,7 @@ Compétences: ${skills}
         setIsAnalyzing(false);
         return;
       }
-      if (!resp.ok || !resp.body) throw new Error("Erreur du service IA");
+      if (!resp.ok || !resp.body) throw new Error(await aiErrorMessage(resp, "Erreur du service IA"));
 
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();

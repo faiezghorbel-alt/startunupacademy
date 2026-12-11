@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -714,7 +715,7 @@ const MvpTestsLibraryV2 = ({ project }: Props) => {
                     setAnalyzingVerdict(true);
                     setAiVerdict(null);
                     try {
-                      const { data, error } = await supabase.functions.invoke("analyze-test-result", {
+                      const { data, error } = await invokeAi("analyze-test-result", {
                         body: {
                           test_name: selectedTest.name,
                           test_objective: selectedTest.description,

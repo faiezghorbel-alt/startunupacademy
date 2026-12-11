@@ -1,6 +1,6 @@
 {
-  "name": "StartUp Academy Plus",
-  "short_name": "SAP",
+  "name": "StarTunUp Academy",
+  "short_name": "StarTunUp",
   "description": "La plateforme de référence des entrepreneurs tunisiens",
   "start_url": "/",
   "scope": "/",
@@ -10,14 +10,40 @@
   "theme_color": "#0B1120",
   "lang": "fr",
   "dir": "auto",
-  "categories": ["education", "business", "productivity"],
+  "categories": [
+    "education",
+    "business",
+    "productivity"
+  ],
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Roadmap", "url": "/roadmap", "description": "Votre feuille de route" },
-    { "name": "Mentors", "url": "/mentors", "description": "Trouver un mentor" },
-    { "name": "Funding", "url": "/funding", "description": "Programmes de financement" }
+    {
+      "name": "Roadmap",
+      "url": "/roadmap",
+      "description": "Votre feuille de route"
+    },
+    {
+      "name": "Mentors",
+      "url": "/mentors",
+      "description": "Trouver un mentor"
+    },
+    {
+      "name": "Financement",
+      "url": "/financement",
+      "description": "Programmes de financement"
+    }
   ]
 }

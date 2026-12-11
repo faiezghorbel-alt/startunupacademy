@@ -102,7 +102,7 @@ const WelcomeVideoModal = ({ onClose }: WelcomeVideoModalProps) => {
               <div className="absolute top-4 left-4 z-20">
                 <h2 className="text-white text-lg font-bold flex items-center gap-2">
                   <span className="text-2xl">🚀</span>
-                  Bienvenue sur StartUnUp
+                  Bienvenue sur StarTunUp Academy
                 </h2>
               </div>
 

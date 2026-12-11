@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -22,7 +23,7 @@ export const useAIReport = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fnError } = await supabase.functions.invoke("generate-report", {
+      const { data, error: fnError } = await invokeAi("generate-report", {
         body: { project_id: projectId, step_number: stepNumber, project_data: projectData },
       });
 

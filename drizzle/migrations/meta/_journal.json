@@ -29,6 +29,13 @@
       "when": 1796940975616,
       "tag": "0003_tune_project_ai_recommendations_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797020958758,
+      "tag": "0004_ai_quota_and_strategic_access_rule",
+      "breakpoints": true
     }
   ]
 }

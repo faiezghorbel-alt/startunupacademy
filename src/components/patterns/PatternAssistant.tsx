@@ -1,3 +1,4 @@
+import { aiFetch } from "@/lib/aiAuth";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, Send, X, Bot, User, Sparkles, Trash2 } from "lucide-react";
@@ -51,7 +52,7 @@ const PatternAssistant = ({ space, title, color, icon, suggestions }: PatternAss
     let assistantContent = "";
 
     try {
-      const resp = await fetch(CHAT_URL, {
+      const resp = await aiFetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

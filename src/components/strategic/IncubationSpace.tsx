@@ -1,3 +1,4 @@
+import { aiFetch } from "@/lib/aiAuth";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -249,7 +250,7 @@ const IncubationSpace = ({ projectId, projectName, userId, sector, startupStage 
 
     try {
       const allMessages = chatMessages.concat(userMsg).map(m => ({ role: m.role, content: m.content }));
-      const resp = await fetch(COACH_URL, {
+      const resp = await aiFetch(COACH_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
         body: JSON.stringify({
@@ -337,7 +338,7 @@ const IncubationSpace = ({ projectId, projectName, userId, sector, startupStage 
       });
 
       // Send to AI for analysis
-      const resp = await fetch(COACH_URL, {
+      const resp = await aiFetch(COACH_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -121,16 +121,17 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
         supabase.from("funding_applications").select("id, status, next_action, next_action_date").eq("user_id", uid),
         supabase.from("deal_room_deals").select("id").eq("user_id", uid),
         supabase.from("market_intelligence_reports").select("id", { count: "exact", head: true }).eq("user_id", uid),
-        // Strategic Pole access: a validated animated session or an approved access request.
         supabase.from("trainer_animated_sessions" as any).select("*").eq("trainer_user_id", uid).order("scheduled_date", { ascending: false }),
         supabase.from("strategic_access_requests" as any).select("*").eq("user_id", uid).order("created_at", { ascending: false }),
         supabase.from("incubation_projects").select("id, name, sector, stage, status, overall_progress, current_step, updated_at, is_blocked, blocked_reason").eq("user_id", uid).order("updated_at", { ascending: false }),
+        // Single access rule, decided by the server: one completed course, or authorised by the admin.
+        supabase.rpc("has_strategic_access"),
       ]);
       const failed = results.find((r) => r.error);
       if (failed?.error) throw failed.error;
       const [
         { data: formationRows }, { data: sess }, { data: mils }, { data: docs }, { data: apps }, { data: deals },
-        { count: marketReports }, { data: trainerSess }, { data: accessReqs }, { data: projectRows },
+        { count: marketReports }, { data: trainerSess }, { data: accessReqs }, { data: projectRows }, { data: accessAllowed },
       ] = results as any[];
 
       const profFields = ["startup_name", "startup_sector", "startup_stage", "wilaya", "problem_statement"];
@@ -160,7 +161,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
       const rejectedReq = rList.find((r) => r.status === "rejected");
       const rejectedTrainer = tList.find((s) => s.status === "rejected");
 
-      if (validatedTrainer || approvedReq) setEligibility({ status: "validated" });
+      if (accessAllowed === true || validatedTrainer || approvedReq) setEligibility({ status: "validated" });
       else if (pendingTrainer) setEligibility({ status: "pending", title: pendingTrainer.title, theme: pendingTrainer.theme, participants: pendingTrainer.participants_count });
       else if (pendingReq) setEligibility({ status: "pending", title: pendingReq.startup_name, theme: pendingReq.sector });
       else if (rejectedReq) setEligibility({ status: "rejected", title: rejectedReq.startup_name, theme: rejectedReq.sector, reason: rejectedReq.admin_response });
@@ -547,7 +548,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
                         </p>
                       )}
                       <Button asChild size="sm" variant="outline" className="mt-3 gap-1">
-                        <Link to="/communaute/devenir-formateur">
+                        <Link to="/formations">
                           {eligibility.status === "rejected" ? t("missionControl.eligibility.resubmit") : t("missionControl.eligibility.manage")}
                           <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         </Link>

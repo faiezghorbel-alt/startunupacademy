@@ -1,3 +1,4 @@
+import { aiErrorMessage, aiFetch } from "@/lib/aiAuth";
 import { useState } from "react";
 import { FileDown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,7 @@ const ReportExport = ({ projectName, sector, messages, startupStage }: ReportExp
         content: "Génère maintenant un RAPPORT STRATÉGIQUE COMPLET consolidé de ce projet. Inclus : résumé exécutif, analyse par phase avec tableaux de données, scores chiffrés, matrice de risques, métriques combinées, plan tactique 12 mois, budget estimatif et recommandations finales. Format structuré avec sections numérotées."
       });
 
-      const resp = await fetch(CHAT_URL, {
+      const resp = await aiFetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -37,7 +38,7 @@ const ReportExport = ({ projectName, sector, messages, startupStage }: ReportExp
         body: JSON.stringify({ messages: summaryMessages, mode: "export" }),
       });
 
-      if (!resp.ok || !resp.body) throw new Error("Erreur lors de la génération");
+      if (!resp.ok || !resp.body) throw new Error(await aiErrorMessage(resp, "Erreur lors de la génération"));
 
       // Collect full response
       const reader = resp.body.getReader();

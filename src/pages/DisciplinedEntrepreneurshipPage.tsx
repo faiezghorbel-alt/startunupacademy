@@ -153,7 +153,7 @@ const DisciplinedEntrepreneurshipPage = () => {
         doc.setPage(i);
         doc.setFontSize(8);
         doc.setTextColor(150, 150, 150);
-        doc.text(`StartUnUp Academy — Disciplined Entrepreneurship Tactics — Page ${i}/${totalPages}`, margin, 290);
+        doc.text(`StarTunUp Academy — Disciplined Entrepreneurship Tactics — Page ${i}/${totalPages}`, margin, 290);
       }
 
       doc.save("disciplined-entrepreneurship-startup-tactics.pdf");

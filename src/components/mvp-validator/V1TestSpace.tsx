@@ -1,3 +1,4 @@
+import { invokeAi } from "@/lib/aiAuth";
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
@@ -226,7 +227,7 @@ const V1TestSpace = ({ projectId, incubationProjectData, incubationSteps }: Prop
   const runAIAutoTest = async () => {
     setAiTesting(true);
     try {
-      const { data, error } = await supabase.functions.invoke("analyze-test-result", {
+      const { data, error } = await invokeAi("analyze-test-result", {
         body: {
           test_name: "V1 TEST — Validation automatique",
           test_objective: "Simuler la validation croisée hypothèses × fonctionnalités × personas",

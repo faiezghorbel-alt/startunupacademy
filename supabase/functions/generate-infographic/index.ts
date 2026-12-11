@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireAiUser } from "../_shared/ai-guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -219,6 +220,10 @@ function extractTextContent(content: unknown) {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  // Signed-in users only (401), within the daily quota (429).
+  const guard = await requireAiUser(req, corsHeaders);
+  if (guard instanceof Response) return guard;
 
   try {
     const { formationName, keyPoints, type } = await req.json();

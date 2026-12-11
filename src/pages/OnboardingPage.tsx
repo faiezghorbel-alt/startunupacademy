@@ -250,8 +250,8 @@ const OnboardingPage = () => {
             {step === 1 && (
               <motion.div key="s1" initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }}>
                 <div className="text-center mb-8">
-                  <h1 className="text-3xl md:text-5xl font-bold mb-2">Qui êtes-vous ?</h1>
-                  <p className="text-muted-foreground text-base md:text-lg">Choisissez votre profil pour personnaliser votre Mission Control.</p>
+                  <h1 className="text-3xl md:text-5xl font-bold mb-2 text-white">Qui êtes-vous ?</h1>
+                  <p className="text-white/85 text-base md:text-lg">Choisissez votre profil pour personnaliser votre Mission Control.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {ROLES.map((r, i) => {

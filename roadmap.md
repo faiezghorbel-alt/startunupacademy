@@ -27,14 +27,18 @@
 ## Founder view of Mission Control (reorganised)
 - Completed: banner with single next step, 3 indicators, weekly actions (max 3, gated by access), projects with block reason, agenda, quick-access row, collapsible weighted health score, 7-entry menu (desktop only), fr/ar/en; checked signed in with sample data at 1440 and 390 px in the three languages.
 - Not done: the language switcher only offers French and Arabic, so English shows only when the browser or saved preference is English.
-- Not done: Strategic Pole access still follows the current rule (validated animated session or approved request); the "one completed course" rule belongs to the pending security/access plan.
 
 ## Role views of Mission Control (mentor, investor, incubator) — plan shown, awaiting owner's go-ahead
 - Source brief: /mnt/user-uploads/projects/5e63dcca-d19d-44bd-89ba-6c9ac65521cc/Enrichis_les_trois_vues_par_rôle_de_Mission_pasted.md
 - Blocker to settle: funding_programs has no owner column and funding_applications are readable only by their author or an admin.
 
-## Pending plan (security, display fixes, access rule) — awaiting owner's "validé"
-- 8 display fixes, AI functions 401 + 30/day quota (429), dependency updates, single Strategic Pole access rule, free courses, Startup Act figure.
+## Display fixes, AI security and access rule (owner validated)
+- Completed: 8 display fixes (touch targets, onboarding contrast, manifest shortcut, /a-propos, duplicate card, footer, single name, compact cookie banner), checked at 390 px in French and Arabic.
+- Completed: 15 AI functions refuse anonymous calls (401) and enforce 30 requests per user per day (429, French message); app sends the session token; signed-out copilot shows the sign-in message; checked with a real call and a real refusal.
+- Completed: jspdf, dompurify, react-router-dom updated; two PDF exports checked in the browser.
+- Completed: single Strategic Pole access rule (server function + creation refused without access), texts harmonised, course cards without padlock, Startup Act figure replaced.
+- Not done (owner did not ask): a user can still declare a course as completed themselves, which opens the Strategic Pole; zod, i18next, lodash (recharts) and ws (backend client) advisories remain; the remaining react-router advisories are only fixed in version 7.
+- Not checked: the access gate for an account without access (the owner account is admin); the rule itself is enforced by the database.
 
 ## Unified AI copilot, performance and offline
 - Completed: global UnifiedAICopilot (8 modes, 4 chosen from the page, 3 quick prompts, per-project history on the device, "Insérer dans mon projet" saved in Lovable Cloud and listed in the cockpit), legacy floating launchers replaced by entries in the copilot.

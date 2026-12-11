@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireAiUser } from "../_shared/ai-guard.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
@@ -18,6 +19,10 @@ const STEP_PROMPTS: Record<number, string> = {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  // Signed-in users only (401), within the daily quota (429).
+  const guard = await requireAiUser(req, corsHeaders);
+  if (guard instanceof Response) return guard;
 
   try {
     const { project_id, step_number, project_data } = await req.json();

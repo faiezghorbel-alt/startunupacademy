@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, MapPin, Phone, Linkedin, Twitter, Youtube, Instagram } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import logoStartunup from "@/assets/logo_startunup_new.png";
 import TrustBadge from "@/components/legal/TrustBadge";
@@ -19,12 +19,6 @@ const Footer = () => {
             <p className="text-sm text-muted-foreground leading-relaxed">
               {t("footer.description")}
             </p>
-            <div className="flex gap-3">
-              <a href="#" className="p-2 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors"><Linkedin className="h-4 w-4" /></a>
-              <a href="#" className="p-2 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors"><Twitter className="h-4 w-4" /></a>
-              <a href="#" className="p-2 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors"><Youtube className="h-4 w-4" /></a>
-              <a href="#" className="p-2 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors"><Instagram className="h-4 w-4" /></a>
-            </div>
           </div>
 
           {/* Formation */}
@@ -55,7 +49,6 @@ const Footer = () => {
             <ul className="space-y-4 text-sm text-muted-foreground">
               <li className="flex items-start gap-3"><MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /><span>Tunis, Tunisie</span></li>
               <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary flex-shrink-0" /><a href="mailto:startunupacademy1@gmail.com" className="hover:text-primary transition-colors">startunupacademy1@gmail.com</a></li>
-              <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-primary flex-shrink-0" /><span>+216 XX XXX XXX</span></li>
             </ul>
           </div>
         </div>
