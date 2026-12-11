@@ -30,8 +30,10 @@
 
 ## Role views of Mission Control (mentor, investor, incubator)
 - Completed: three views (4 indicators, "À traiter", shortcuts, fr/ar/en); mentor accept/refuse; investor deadlines, NDAs and 5 latest public deals; incubator on owned programs (admin: all programs); program owner chosen by the admin in the programs manager.
-- Not checked: with real saved records (database is empty) — checked signed in with sample data and no write; the owner picker of the admin programs manager was not opened in the browser.
-- Not done: program owners read submitted applications without the founder's identity and cannot change their status; incubators cannot create programs themselves.
+- Not checked: with real saved records (database is empty) — checked signed in with sample data and no write; the owner picker opens in the admin programs manager but no owner was saved.
+- Completed: program owners see the founder's and startup's name and move applications to interview, accepted or rejected (confirmation before a decision); checked signed in with sample data.
+- Not checked: a real decision saved in the database (no application exists yet); anonymous calls are refused.
+- Not done: incubators cannot create programs themselves.
 
 ## Display fixes, AI security and access rule (owner validated)
 - Completed: 8 display fixes (touch targets, onboarding contrast, manifest shortcut, /a-propos, duplicate card, footer, single name, compact cookie banner), checked at 390 px in French and Arabic.
@@ -52,3 +54,7 @@
 - Not started: "Étudiant-Entrepreneur / PFE" onboarding profile, student-startup-lab resource link, tripartite evaluation grid delivering FormationBadge.
 - Not started: funding matching by stage with Tunisian mechanisms; SUARL vs SARL vs SA comparator and RNE / TIA-APII checklist in StartupMontagePage.
 - Source brief: /mnt/user-uploads/projects/5e63dcca-d19d-44bd-89ba-6c9ac65521cc/Agis_comme_un_Expert_de_l_Écosystème_pasted.md
+
+## Course access codes removed
+- Completed: no access-code prompt on course pages (Fondements 2 and its 4 modules, Running/Scaling Lean, C-Chief); admin "Licences" section and its overview card removed; checked signed out in the browser.
+- Kept on purpose: the license_keys table and validate_license_key function stay in the backend, unused (table is empty).

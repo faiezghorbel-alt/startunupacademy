@@ -6,41 +6,14 @@ import Footer from "@/components/Footer";
 import CChiefPeriodicTable from "@/components/CChiefPeriodicTable";
 import ExecutiveTeamDiagnostic from "@/components/ExecutiveTeamDiagnostic";
 import FractionalExecutives from "@/components/FractionalExecutives";
-import LicenseKeyModal from "@/components/LicenseKeyModal";
-import { useLicenseAccess } from "@/hooks/useLicenseAccess";
 import FormationChatbot from "@/components/formation/FormationChatbot";
 import { buildFormationContext } from "@/utils/formationContextBuilder";
 import { cSuiteRoles } from "@/data/cSuiteRolesData";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Loader2 } from "lucide-react";
-
-const CONTENT_SLUG = "c-chief";
-const CONTENT_NAME = "C-Chief Leadership";
 
 const CChiefPage = () => {
-  const { hasAccess, isChecking, grantAccess } = useLicenseAccess(CONTENT_SLUG);
-
-  // Show loading state while checking license
-  if (isChecking) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    );
-  }
-
-  // Show license key modal if no access
-  if (!hasAccess) {
-    return (
-      <LicenseKeyModal
-        contentSlug={CONTENT_SLUG}
-        contentName={CONTENT_NAME}
-        onSuccess={grantAccess}
-      />
-    );
-  }
   const sources = [
     {
       title: "Startup CEO",

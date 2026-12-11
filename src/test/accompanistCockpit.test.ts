@@ -135,3 +135,17 @@ describe("role views of Mission Control", () => {
     expect(applicationsToReview(apps).map((a) => a.id)).toEqual(["old", "new"]);
   });
 });
+
+import { nextApplicationStatuses } from "@/lib/accompanistCockpit";
+
+describe("decisions of a program owner on an application", () => {
+  it("lets a submitted application go to interview, be accepted or rejected", () => {
+    expect(nextApplicationStatuses("submitted")).toEqual(["interview", "accepted", "rejected"]);
+  });
+  it("lets an application in interview be accepted or rejected only", () => {
+    expect(nextApplicationStatuses("interview")).toEqual(["accepted", "rejected"]);
+  });
+  it("offers nothing on drafts, favourites and decided applications", () => {
+    for (const s of ["shortlist", "preparing", "accepted", "rejected", null]) expect(nextApplicationStatuses(s)).toEqual([]);
+  });
+});

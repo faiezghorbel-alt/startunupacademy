@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import LicenseKeyManager from "@/components/admin/LicenseKeyManager";
 import AdminProjectsList from "@/components/admin/AdminProjectsList";
 import AdminOverviewDashboard from "@/components/admin/AdminOverviewDashboard";
 import logoStartunup from "@/assets/logo_startunup_new.png";
@@ -73,11 +72,10 @@ const ADMIN_NAV = [
     ],
   },
   {
-    label: "Programmes, Licences & Partenaires",
+    label: "Programmes & Partenaires",
     items: [
       { id: "programs", label: "Programmes de financement", icon: Briefcase },
       { id: "pipeline", label: "Candidatures", icon: Kanban },
-      { id: "licenses", label: "Licences", icon: Key },
       { id: "partners", label: "Partenaires", icon: Users },
       { id: "access", label: "Accès Pôle Stratégique", icon: ShieldCheck },
       { id: "dealroom", label: "Deal Room", icon: Shield },
@@ -416,10 +414,6 @@ const AdminDashboard = () => {
 
             <TabsContent value="access">
               <StrategicAccessManager />
-            </TabsContent>
-
-            <TabsContent value="licenses">
-              <LicenseKeyManager />
             </TabsContent>
 
             <TabsContent value="users">

@@ -13,7 +13,6 @@ import {
   Globe
 } from "lucide-react";
 import DownloadableResources from "@/components/DownloadableResources";
-import InlineLicenseGate from "@/components/InlineLicenseGate";
 import PatternsSpace from "@/components/patterns/PatternsSpace";
 import GreenBMPresentation from "@/components/GreenBMPresentation";
 import BMCGuidePresentation from "@/components/BMCGuidePresentation";

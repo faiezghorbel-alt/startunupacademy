@@ -1,8 +1,5 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { useLicenseAccess } from "@/hooks/useLicenseAccess";
-import LicenseKeyModal from "@/components/LicenseKeyModal";
-import InlineLicenseGate from "@/components/InlineLicenseGate";
 import { 
   ArrowLeft, 
   TrendingUp, 
@@ -151,7 +148,6 @@ const startupCharacteristics = [
 ];
 
 const StartupsPage = () => {
-  const { hasAccess: hasFondements2Access, isChecking: isCheckingF2, grantAccess: grantF2Access } = useLicenseAccess("fondements");
   const [activeTab, setActiveTab] = useState<'fondements1' | 'fondements2'>('fondements1');
   const [activePole1, setActivePole1] = useState<'entrepreneuriat' | 'startups'>('entrepreneuriat');
   const [activePole2, setActivePole2] = useState<'disruptive' | 'frugale' | 'leanstartup' | 'effectuation' | 'program'>('disruptive');
@@ -498,14 +494,6 @@ const StartupsPage = () => {
 
               {/* Fondements 2: Innovation Disruptive + Frugale + Effectuation + Startup Program */}
               <TabsContent value="fondements2" className="space-y-8">
-                {!hasFondements2Access ? (
-                  <LicenseKeyModal
-                    contentSlug="fondements"
-                    contentName="Fondements 2 — Théories de l'Innovation"
-                    onSuccess={grantF2Access}
-                  />
-                ) : (
-                <>
                 <div className="text-center mb-8">
                   <h2 className="text-2xl font-bold mb-2">Théories de l'Innovation</h2>
                   <p className="text-muted-foreground">
@@ -593,39 +581,29 @@ const StartupsPage = () => {
                 {/* Innovation Disruptive */}
                 {activePole2 === 'disruptive' && (
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <InlineLicenseGate contentSlug="fondements-disruptive" contentName="Innovation Disruptive">
                       <InnovationDisruptive />
-                    </InlineLicenseGate>
                   </motion.div>
                 )}
 
                 {/* Lean Startup */}
                 {activePole2 === 'leanstartup' && (
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <InlineLicenseGate contentSlug="fondements-leanstartup" contentName="Lean Startup">
                       <LeanStartup />
-                    </InlineLicenseGate>
                   </motion.div>
                 )}
 
                 {/* Innovation Frugale */}
                 {activePole2 === 'frugale' && (
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <InlineLicenseGate contentSlug="fondements-frugale" contentName="Innovation Frugale">
                       <InnovationFrugale />
-                    </InlineLicenseGate>
                   </motion.div>
                 )}
 
                 {/* Startup Program */}
                 {activePole2 === 'program' && (
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <InlineLicenseGate contentSlug="fondements-program" contentName="Startup Program">
                       <StartupProgramPresentation />
-                    </InlineLicenseGate>
                   </motion.div>
-                )}
-                </>
                 )}
               </TabsContent>
             </Tabs>

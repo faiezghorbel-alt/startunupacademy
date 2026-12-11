@@ -4426,6 +4426,22 @@ export type Database = {
           updated_at: string
         }[]
       }
+      get_owned_program_applications_detailed: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          amount_requested_tnd: number
+          created_at: string
+          founder_name: string
+          id: string
+          program_id: string
+          program_name: string
+          stage_at_submission: string
+          startup_name: string
+          status: string
+          submission_date: string
+          updated_at: string
+        }[]
+      }
       get_quiz_questions_safe: {
         Args: { p_formation_id: string }
         Returns: Json
@@ -4489,6 +4505,10 @@ export type Database = {
       has_strategic_access: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      set_owned_application_status: {
+        Args: { _application_id: string; _status: string }
+        Returns: undefined
       }
       slugify: { Args: { _txt: string }; Returns: string }
       unaccent_safe: { Args: { _txt: string }; Returns: string }

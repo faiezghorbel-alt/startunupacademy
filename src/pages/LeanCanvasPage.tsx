@@ -2,7 +2,6 @@ import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { ArrowLeft, PlayCircle, FileText, BookOpen, Rocket, TrendingUp, Wrench, Calculator } from "lucide-react";
-import InlineLicenseGate from "@/components/InlineLicenseGate";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -61,7 +60,6 @@ const LeanCanvasPage = () => {
                     <TabsTrigger value="scaling" className="gap-2">📙 {t("leanCanvas.scalingLean")}</TabsTrigger>
                   </TabsList>
                   <TabsContent value="running" className="space-y-6">
-                    <InlineLicenseGate contentSlug="lc-running-lean" contentName="Running Lean">
                       <div className="text-center mb-8">
                         <Badge className="bg-blue-600 text-white mb-4">60 {t("common.slides")}</Badge>
                         <h2 className="text-2xl font-bold mb-2">{t("leanCanvas.ideaToFit")}</h2>
@@ -83,10 +81,8 @@ const LeanCanvasPage = () => {
                           </Card>
                         ))}
                       </div>
-                    </InlineLicenseGate>
                   </TabsContent>
                   <TabsContent value="scaling" className="space-y-6">
-                    <InlineLicenseGate contentSlug="lc-scaling-lean" contentName="Scaling Lean">
                       <div className="text-center mb-8">
                         <Badge className="bg-indigo-600 text-white mb-4">38 {t("common.slides")}</Badge>
                         <h2 className="text-2xl font-bold mb-2">{t("leanCanvas.masterGrowth")}</h2>
@@ -119,7 +115,6 @@ const LeanCanvasPage = () => {
                         </div>
                         <AdvancedMetricsCalculator />
                       </div>
-                    </InlineLicenseGate>
                   </TabsContent>
                 </Tabs>
                 <div className="text-center mt-8">

@@ -947,7 +947,27 @@
         "waiting_zero": "في الانتظار منذ {{count}} أيام",
         "waiting_two": "في الانتظار منذ {{count}} أيام",
         "waiting_few": "في الانتظار منذ {{count}} أيام",
-        "waiting_many": "في الانتظار منذ {{count}} أيام"
+        "waiting_many": "في الانتظار منذ {{count}} أيام",
+        "founder": "المؤسس: {{name}}",
+        "startup": "الشركة الناشئة: {{name}}",
+        "founderUnknown": "المؤسس: الاسم غير مذكور",
+        "toInterview": "تحويل إلى مقابلة",
+        "accept": "قبول",
+        "reject": "رفض",
+        "interviewTitle": "في المقابلة",
+        "interviewDesc": "ترشحات تنتظر قرارك",
+        "confirmTitle": {
+          "accepted": "قبول هذا الترشح؟",
+          "rejected": "رفض هذا الترشح؟"
+        },
+        "confirmDesc": "سيتم إشعار المؤسس ولن يمكن تغيير القرار من هنا.",
+        "cancel": "إلغاء",
+        "saved": {
+          "interview": "تم تحويل الترشح إلى مقابلة",
+          "accepted": "تم قبول الترشح",
+          "rejected": "تم رفض الترشح"
+        },
+        "saveError": "تعذّر حفظ الحالة. حاول مجددًا."
       }
     }
   }

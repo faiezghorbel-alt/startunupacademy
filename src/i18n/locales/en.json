@@ -888,7 +888,27 @@
         "scDirectory": "Ecosystem directory",
         "scDirectoryDesc": "Partners and stakeholders",
         "scMarket": "Startup Marketplace",
-        "scMarketDesc": "Approved startups"
+        "scMarketDesc": "Approved startups",
+        "founder": "Founder: {{name}}",
+        "startup": "Startup: {{name}}",
+        "founderUnknown": "Founder: name not provided",
+        "toInterview": "Move to interview",
+        "accept": "Accept",
+        "reject": "Reject",
+        "interviewTitle": "In interview",
+        "interviewDesc": "Applications waiting for your decision",
+        "confirmTitle": {
+          "accepted": "Accept this application?",
+          "rejected": "Reject this application?"
+        },
+        "confirmDesc": "The founder will be notified and the decision can no longer be changed here.",
+        "cancel": "Cancel",
+        "saved": {
+          "interview": "Application moved to interview",
+          "accepted": "Application accepted",
+          "rejected": "Application rejected"
+        },
+        "saveError": "The status could not be saved. Try again."
       }
     }
   }

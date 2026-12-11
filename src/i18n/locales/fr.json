@@ -931,7 +931,27 @@
         "scDirectory": "Annuaire de l'écosystème",
         "scDirectoryDesc": "Partenaires et acteurs",
         "scMarket": "Marketplace startups",
-        "scMarketDesc": "Startups approuvées"
+        "scMarketDesc": "Startups approuvées",
+        "founder": "Fondateur : {{name}}",
+        "startup": "Startup : {{name}}",
+        "founderUnknown": "Fondateur : nom non renseigné",
+        "toInterview": "Passer en entretien",
+        "accept": "Accepter",
+        "reject": "Refuser",
+        "interviewTitle": "En entretien",
+        "interviewDesc": "Candidatures en attente de votre décision",
+        "confirmTitle": {
+          "accepted": "Accepter cette candidature ?",
+          "rejected": "Refuser cette candidature ?"
+        },
+        "confirmDesc": "Le fondateur sera notifié et la décision ne pourra plus être modifiée ici.",
+        "cancel": "Annuler",
+        "saved": {
+          "interview": "Candidature passée en entretien",
+          "accepted": "Candidature acceptée",
+          "rejected": "Candidature refusée"
+        },
+        "saveError": "Le statut n'a pas pu être enregistré. Réessayez."
       }
     }
   }

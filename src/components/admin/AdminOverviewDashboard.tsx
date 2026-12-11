@@ -13,7 +13,6 @@ import { supabase } from "@/integrations/supabase/client";
 
 interface PlatformStats {
   users: { total: number; admins: number; recent7d: number };
-  licenses: { total: number; active: number; expired: number; totalUses: number };
   formations: { total: number; active: number; participants: number; completions: number; quizzes: number; evaluations: number; trainers: number };
   incubation: { projects: number; activeProjects: number; steps: number; completedSteps: number; reports: number; milestones: number; completedMilestones: number; activities: number };
   marketplace: { startups: number; approved: number; pending: number; votes: number; comments: number; ecosystems: number; founders: number; fundingRounds: number; pitchDecks: number; bookmarks: number; programs: number };
@@ -40,7 +39,7 @@ const AdminOverviewDashboard = ({ onNavigateTab }: Props) => {
   const fetchAllStats = async () => {
     try {
       const [
-        profilesRes, rolesRes, licensesRes,
+        profilesRes, rolesRes,
         formationsRes, formParticipantsRes, formCompletionsRes, formQuizzesRes, formEvalsRes, formTrainersRes,
         incProjectsRes, incStepsRes, incReportsRes, incMilestonesRes, incActivitiesRes,
         mkStartupsRes, mkVotesRes, mkCommentsRes, mkEcosRes, mkFoundersRes, mkFundingRes, mkPitchRes, mkBookmarksRes, mkProgramsRes,
@@ -52,7 +51,6 @@ const AdminOverviewDashboard = ({ onNavigateTab }: Props) => {
       ] = await Promise.all([
         supabase.from("profiles").select("created_at", { count: "exact", head: false }),
         supabase.from("user_roles").select("role", { count: "exact", head: false }),
-        supabase.from("license_keys").select("is_active, current_uses, expires_at", { count: "exact", head: false }),
         supabase.from("formations").select("is_active", { count: "exact", head: false }),
         supabase.from("formation_participants").select("id", { count: "exact", head: true }),
         supabase.from("formation_completions").select("id", { count: "exact", head: true }),
@@ -93,10 +91,6 @@ const AdminOverviewDashboard = ({ onNavigateTab }: Props) => {
       const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const recentUsers = profilesRes.data?.filter(p => p.created_at > sevenDaysAgo).length || 0;
 
-      const totalLicenseUses = licensesRes.data?.reduce((sum, l) => sum + (l.current_uses || 0), 0) || 0;
-      const activeLicenses = licensesRes.data?.filter(l => l.is_active).length || 0;
-      const expiredLicenses = licensesRes.data?.filter(l => l.expires_at && new Date(l.expires_at) < now).length || 0;
-
       const activeFormations = formationsRes.data?.filter(f => f.is_active).length || 0;
 
       const activeIncProjects = incProjectsRes.data?.filter(p => p.status === 'active').length || 0;
@@ -115,12 +109,6 @@ const AdminOverviewDashboard = ({ onNavigateTab }: Props) => {
           total: profilesRes.count || profilesRes.data?.length || 0,
           admins: rolesRes.data?.filter(r => r.role === 'admin').length || 0,
           recent7d: recentUsers,
-        },
-        licenses: {
-          total: licensesRes.count || licensesRes.data?.length || 0,
-          active: activeLicenses,
-          expired: expiredLicenses,
-          totalUses: totalLicenseUses,
         },
         formations: {
           total: formationsRes.count || formationsRes.data?.length || 0,
@@ -202,7 +190,6 @@ const AdminOverviewDashboard = ({ onNavigateTab }: Props) => {
   const kpiCards: { label: string; value: number; icon: any; color: string; bg: string; sub?: string; tab?: string }[] = [
     { label: "Utilisateurs", value: stats.users.total, icon: Users, color: "text-blue-600", bg: "from-blue-500/10 to-blue-600/5", sub: `${stats.users.recent7d} nouveaux (7j)`, tab: "users" },
     { label: "Administrateurs", value: stats.users.admins, icon: Award, color: "text-amber-600", bg: "from-amber-500/10 to-amber-600/5", tab: "users" },
-    { label: "Clés de Licence", value: stats.licenses.total, icon: Key, color: "text-emerald-600", bg: "from-emerald-500/10 to-emerald-600/5", sub: `${stats.licenses.active} actives · ${stats.licenses.totalUses} utilisations`, tab: "licenses" },
     { label: "Formations", value: stats.formations.total, icon: BookOpen, color: "text-purple-600", bg: "from-purple-500/10 to-purple-600/5", sub: `${stats.formations.active} actives` },
     { label: "Participants", value: stats.formations.participants, icon: GraduationCap, color: "text-indigo-600", bg: "from-indigo-500/10 to-indigo-600/5", sub: `${stats.formations.completions} certifications` },
     { label: "Formateurs", value: stats.formations.trainers, icon: Briefcase, color: "text-teal-600", bg: "from-teal-500/10 to-teal-600/5", sub: `${stats.formations.evaluations} évaluations` },

@@ -179,3 +179,16 @@ export const applicationsToReview = <T extends OwnedApplication>(apps: T[]): T[]
   apps
     .filter((a) => lower(a.status) === "submitted")
     .sort((a, b) => (a.submission_date || a.created_at || "").localeCompare(b.submission_date || b.created_at || ""));
+
+export type ApplicationDecision = "interview" | "accepted" | "rejected";
+
+/**
+ * Statuses a program owner may give an application: a submitted one can go to interview, be accepted or rejected;
+ * one in interview can be accepted or rejected; anything else is no longer (or not yet) theirs to decide.
+ * The set_owned_application_status database function enforces the same rule.
+ */
+export function nextApplicationStatuses(status?: string | null): ApplicationDecision[] {
+  if (lower(status) === "submitted") return ["interview", "accepted", "rejected"];
+  if (lower(status) === "interview") return ["accepted", "rejected"];
+  return [];
+}
