@@ -2,6 +2,7 @@
 
 - Never delete or alter existing Cloud tables, Drizzle migrations, Edge Functions, or RLS policies; preserve the backend and its migration history.
 - Keep live Cloud access tests under tests/security with the Node-only vitest.security.config.ts; src/test stays isolated from live services.
+- Scope forum reply reads through get_safe_forum_threads and community comment reads through visible community_posts, so child records cannot outlive their parent visibility.
 - Preserve shared-feature visibility unless the owner approves a restrictive security change; address only findings selected for the request.
 - Keep a <Navigate /> redirect for every legacy route that is redesigned, so existing links remain usable.
 - Connect operational tools to the active project through useProjectContext and display <ProjectContextBadge />, so actions retain their project context.

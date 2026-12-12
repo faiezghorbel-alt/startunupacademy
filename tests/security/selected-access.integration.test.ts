@@ -70,6 +70,12 @@ describe("selected Cloud read protections", () => {
     expect(await anonymousRead("marketplace_forum_replies")).toEqual([]);
   });
 
+  it.each(["forum_posts", "forum_chat_messages", "community_posts", "community_post_comments"])(
+    "requires sign-in before reading %s", async (table) => {
+      expect(await anonymousRead(table)).toEqual([]);
+    },
+  );
+
   it.each([
     ["get_safe_forum_threads", {}],
     ["get_latest_quiz_id", { p_formation_id: "00000000-0000-0000-0000-000000000000" }],

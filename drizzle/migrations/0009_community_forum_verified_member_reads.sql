@@ -1,0 +1,4 @@
+ALTER POLICY "Auth users can view posts" ON public.community_posts TO authenticated USING ((select auth.uid()) IS NOT NULL);
+ALTER POLICY "Anyone can view chat" ON public.forum_chat_messages TO authenticated USING ((select auth.uid()) IS NOT NULL);
+ALTER POLICY "View comments" ON public.community_post_comments TO authenticated USING ((select auth.uid()) IS NOT NULL AND EXISTS (SELECT 1 FROM public.community_posts p WHERE p.id = community_post_comments.post_id));
+ALTER POLICY "Anyone can view posts" ON public.forum_posts TO authenticated USING ((select auth.uid()) IS NOT NULL AND thread_id IN (SELECT t.id FROM public.get_safe_forum_threads() t));

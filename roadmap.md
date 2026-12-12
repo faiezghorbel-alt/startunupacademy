@@ -2,7 +2,8 @@
 
 ## Security (selected findings)
 - Completed: both batches of selected fixes; signed-in cross-user checks await test accounts and representative records.
-- Await owner's decision on six selected findings whose data is the shared content itself: forum posts, forum chat, community posts, community comments, marketplace forum posts and replies.
+- Selected shared-content rules: forum replies and community comments require a readable parent (confirmed by re-scan); marketplace forum requires sign-in. Anonymous tests pass; signed-in reads pass on empty tables.
+- Await owner's choice for four remaining shared-content alerts (marketplace forum posts/replies, community posts, forum chat): keep sharing among all members, or restrict to defined groups. Re-scan still flags member-wide reading; no findings ignored.
 - Leave every unselected finding unchanged.
 
 ## Design system refactor (60/30/10)
