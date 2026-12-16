@@ -81,6 +81,7 @@ describe("selected Cloud read protections", () => {
     ["get_latest_quiz_id", { p_formation_id: "00000000-0000-0000-0000-000000000000" }],
     ["get_startup_legal_status", { _user_id: "00000000-0000-0000-0000-000000000000" }],
     ["get_comment_vote_counts", { _comment_ids: [] }],
+    ["is_community_member", {}],
   ])("refuses anonymous calls to %s", async (fn, body) => {
     const response = await fetch(`${baseUrl}/rest/v1/rpc/${fn}`, {
       method: "POST",

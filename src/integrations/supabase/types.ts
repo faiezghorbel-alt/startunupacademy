@@ -4506,6 +4506,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      is_community_member: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       set_owned_application_status: {
         Args: { _application_id: string; _status: string }
         Returns: undefined

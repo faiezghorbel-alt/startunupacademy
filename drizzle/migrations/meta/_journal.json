@@ -71,6 +71,13 @@
       "when": 1797060899718,
       "tag": "0009_community_forum_verified_member_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797450806315,
+      "tag": "0010_community_reads_onboarded_members",
+      "breakpoints": true
     }
   ]
 }
