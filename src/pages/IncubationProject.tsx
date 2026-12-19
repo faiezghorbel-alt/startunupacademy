@@ -167,13 +167,17 @@ const IncubationProject = () => {
     if (!project) return;
     setGeneratingStep(stepData.step_number);
     try {
-      await generateReport(project.id, stepData.step_number, {
+      const report = await generateReport(project.id, stepData.step_number, {
         name: project.name, description: project.description, sector: project.sector,
         stage: project.stage, problem_description: project.problem_description,
         solution_description: project.solution_description, target_customers: project.target_customers,
         business_model: project.business_model, competitors: project.competitors,
         differentiator: project.differentiator,
       });
+      if (!report) {
+        toast.error("Analyse indisponible pour le moment. Aucun rapport n'a été enregistré : réessayez plus tard.");
+        return;
+      }
       toast.success("Rapport généré avec succès !");
       fetchData();
     } catch (err) {

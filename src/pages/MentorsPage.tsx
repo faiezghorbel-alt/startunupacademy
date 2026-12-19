@@ -54,7 +54,7 @@ export default function MentorsPage() {
     if (!form.full_name.trim() || form.full_name.length > 120) { toast.error("Nom requis (max 120)"); return; }
     if (form.bio && form.bio.length > 1000) { toast.error("Bio trop longue (max 1000)"); return; }
     setSubmitting(true);
-    const { error } = await supabase.from("mentors").upsert({
+    const { data: saved, error } = await supabase.from("mentors").upsert({
       user_id: user.id,
       full_name: form.full_name.trim(),
       bio: form.bio.trim() || null,
@@ -66,10 +66,18 @@ export default function MentorsPage() {
       languages: form.languages,
       sectors: form.sectors,
       is_active: true,
-    }, { onConflict: "user_id" });
+    }, { onConflict: "user_id" }).select("is_active").maybeSingle();
+    if (error) { setSubmitting(false); toast.error(error.message); return; }
+    // The entry is listed only once an administrator validated the Mentor role: ask for it if needed.
+    if (!saved?.is_active) {
+      await supabase.from("user_role_types").upsert(
+        { user_id: user.id, role_type: "mentor" },
+        { onConflict: "user_id,role_type", ignoreDuplicates: true }
+      );
+    }
     setSubmitting(false);
-    if (error) { toast.error(error.message); return; }
-    toast.success("Profil mentor publié 🎉");
+    if (saved?.is_active) toast.success("Profil mentor publié");
+    else toast.info("Fiche enregistrée. Elle apparaîtra dans l'annuaire après validation de votre rôle Mentor par un administrateur.");
     setOpen(false);
     loadMentors();
   }

@@ -77,3 +77,48 @@ describe("next best action", () => {
     expect(b.to).toBe("/strategic-console/abc");
   });
 });
+
+import { projectDeliverables, projectSummary, teamCoverage } from "@/lib/founderWorkspace";
+
+describe("project deliverables", () => {
+  const noLegal = startupActEligibility(null);
+  it("sequences Lean Canvas, Startup Act then Pitch and averages their real completion", () => {
+    const start = projectDeliverables({ project: { id: "p1", source: "mvp", bmValidated: false }, legal: noLegal, pitchDocuments: 0 });
+    expect(start.items.map((d) => d.state)).toEqual(["current", "upcoming", "upcoming"]);
+    expect(start.progress).toBe(0);
+
+    const mid = projectDeliverables({
+      project: { id: "p1", source: "mvp", bmValidated: true },
+      legal: startupActEligibility({ rne_registered: true, patente_obtained: true }), // 2 of 5
+      pitchDocuments: 0,
+    });
+    expect(mid.items.map((d) => d.state)).toEqual(["done", "current", "upcoming"]);
+    expect(mid.progress).toBe(47); // (1 + 0.4 + 0) / 3
+
+    const done = projectDeliverables({ project: { id: "p1", source: "mvp", bmValidated: true }, legal: startupActEligibility(allLegal), pitchDocuments: 2 });
+    expect(done.items.every((d) => d.state === "done")).toBe(true);
+    expect(done.progress).toBe(100);
+  });
+
+  it("counts nothing without a project", () => {
+    expect(projectDeliverables({ project: null, legal: noLegal, pitchDocuments: 0 }).progress).toBe(0);
+  });
+
+  it("reports which key roles the team covers", () => {
+    const r = teamCoverage([{ role: "CEO" }, { role: "Developer" }, { role: "cto" }]);
+    expect([r.done, r.total]).toEqual([2, 3]);
+    expect(r.missing).toEqual(["CMO"]);
+  });
+
+  it("exports only saved values in the summary", () => {
+    const deliverables = projectDeliverables({ project: { id: "p1", source: "mvp", bmValidated: true }, legal: noLegal, pitchDocuments: 0 });
+    const sections = projectSummary({
+      project: { name: "AgriTN", sector: "AgriTech", stage: "Seed" }, maturity: 20, deliverables,
+      legal: noLegal, experiments: experimentProgress([]), dealRoom: dealRoomReadiness([]), applications: 0,
+      team: [], nextAction: { title: "Compléter : Immatriculation au RNE" },
+    });
+    expect(sections[0].rows[0]).toEqual(["Nom", "AgriTN"]);
+    expect(sections[1].title).toBe("Livrables — 33 %");
+    expect(sections[3].rows).toEqual([["Équipe", "Aucun membre enregistré"]]);
+  });
+});

@@ -192,3 +192,25 @@ export function nextApplicationStatuses(status?: string | null): ApplicationDeci
   if (lower(status) === "interview") return ["accepted", "rejected"];
   return [];
 }
+
+export type RoleStatus = "pending" | "approved" | "rejected";
+export interface RoleGrant {
+  role_type: string;
+  status?: RoleStatus | string | null;
+}
+export type RoleViewAccess = "open" | "pending" | "rejected" | "missing";
+
+/** Roles an administrator validated; the startuper role is validated as soon as it is added. */
+export const approvedRoles = <T extends RoleGrant>(roles: T[]): T[] => roles.filter((r) => r.status === "approved");
+
+/**
+ * A mentor, investor or incubator view opens only once an administrator validated that role
+ * (administrators open every view). The database decides the status; this only reads it.
+ */
+export function roleViewAccess(role: AccompanistRole, roles: RoleGrant[], isAdmin: boolean): RoleViewAccess {
+  if (isAdmin) return "open";
+  const grant = roles.find((r) => r.role_type === role);
+  if (!grant) return "missing";
+  if (grant.status === "approved") return "open";
+  return grant.status === "rejected" ? "rejected" : "pending";
+}

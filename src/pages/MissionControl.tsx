@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRoles, type RoleType } from "@/hooks/useUserRoles";
-import { parseAccompanistRole } from "@/lib/accompanistCockpit";
+import { ACCOMPANIST_ROLES, parseAccompanistRole, roleViewAccess } from "@/lib/accompanistCockpit";
+import RoleValidationNotice from "@/components/mission-control/RoleValidationNotice";
 import AccompanistCockpit from "@/components/mission-control/AccompanistCockpit";
 import StartuperMissionControl from "@/components/mission-control/StartuperMissionControl";
 
@@ -17,7 +18,8 @@ const MissionControl = () => {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [userId, setUserId] = useState<string | null>(null);
-  const { roles, activeRole, setActiveRole, loading } = useUserRoles(userId);
+  const { roles, approved, activeRole, setActiveRole, loading } = useUserRoles(userId);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const [loadError, setLoadError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
@@ -39,6 +41,9 @@ const MissionControl = () => {
         if (cancelled) return;
         // First login without a chosen role → onboarding
         if (!prof || !(prof as any).role_type) { navigate("/onboarding"); return; }
+        const { data: admin } = await supabase.rpc("has_role", { _user_id: user.id, _role: "admin" });
+        if (cancelled) return;
+        setIsAdmin(admin === true);
         setUserId(user.id);
       } catch (err) {
         console.error("Mission Control: chargement impossible", err);
@@ -56,10 +61,10 @@ const MissionControl = () => {
         p.delete("tab");
         return p;
       }, { replace: true });
-      // Remember the choice only for a role the account really holds.
-      if (roles.some((r) => r.role_type === role)) setActiveRole(role);
+      // Remember the choice only for a validated role of the account.
+      if (approved.some((r) => r.role_type === role)) setActiveRole(role);
     },
-    [roles, setActiveRole, setParams]
+    [approved, setActiveRole, setParams]
   );
 
   if (loadError) {
@@ -78,18 +83,34 @@ const MissionControl = () => {
   }
 
   const requested = params.get("role");
-  const viewRole = requested === "startuper" ? null : parseAccompanistRole(requested) ?? (requested ? null : parseAccompanistRole(activeRole));
+  // An account whose only role still awaits validation is told so instead of landing on an empty founder view.
+  const awaited = approved.length === 0 ? parseAccompanistRole(roles.find((r) => r.is_primary)?.role_type ?? roles[0]?.role_type) : null;
+  const viewRole = requested === "startuper" ? null : parseAccompanistRole(requested) ?? (requested ? null : parseAccompanistRole(activeRole) ?? awaited);
 
   if (!viewRole) {
-    const shown: RoleType | null = roles.some((r) => r.role_type === "startuper") ? "startuper" : parseAccompanistRole(activeRole) ? null : activeRole;
-    return <StartuperMissionControl roles={roles} activeRole={shown} onRoleChange={changeRole} />;
+    const shown: RoleType | null = approved.some((r) => r.role_type === "startuper") ? "startuper" : parseAccompanistRole(activeRole) ? null : activeRole;
+    return <StartuperMissionControl roles={approved} activeRole={shown} onRoleChange={changeRole} />;
   }
+
+  const access = roleViewAccess(viewRole, roles, isAdmin);
+  if (access !== "open") {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-1 container py-6 md:py-8 pb-24 md:pb-10">
+          <RoleValidationNotice role={viewRole} access={access} />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+  const openRoles = ACCOMPANIST_ROLES.filter((r) => roleViewAccess(r, roles, isAdmin) === "open");
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1 container py-6 md:py-8 pb-24 md:pb-10">
-        <AccompanistCockpit userId={userId} role={viewRole} roles={roles} activeRole={viewRole} onRoleChange={changeRole} />
+        <AccompanistCockpit userId={userId} role={viewRole} roles={approved} openRoles={openRoles} activeRole={viewRole} onRoleChange={changeRole} />
       </main>
       <Footer />
     </div>

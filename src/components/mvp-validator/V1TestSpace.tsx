@@ -230,33 +230,21 @@ const V1TestSpace = ({ projectId, incubationProjectData, incubationSteps }: Prop
       const { data, error } = await invokeAi("analyze-test-result", {
         body: {
           test_name: "V1 TEST — Validation automatique",
-          test_objective: "Simuler la validation croisée hypothèses × fonctionnalités × personas",
+          test_objective: "Commenter la validation croisée hypothèses × fonctionnalités × personas à partir des résultats saisis",
           target_metrics: { tvh: "≥60%", tvf: "≥50%", tvp: "≥40%" },
           qualitative_result: `${hypotheses.length} hypothèses, ${features.length} fonctionnalités, ${personas.length} personas définis. Secteur: ${incubationProjectData?.sector || "Non défini"}.`,
           quantitative_result: `TVH=${tvh}%, TVF=${tvf}%, TVP=${tvp}%, TVG=${tvg}%`,
-          estimated_duration: "Simulation IA",
+          estimated_duration: "Analyse IA",
           sector: incubationProjectData?.sector || "Générique",
           phase: "V1 TEST",
         },
       });
       if (error) throw error;
 
-      const simScores = generateSimulatedScores(hypotheses, features, personas, incubationProjectData);
-      for (const h of hypotheses) {
-        const simScore = simScores.hypotheses[h.id] || Math.floor(Math.random() * 40 + 30);
-        await supabase.from("mvp_hypotheses" as any).update({ confidence_score: simScore, validation_status: simScore >= 60 ? "validé" : simScore >= 40 ? "partiellement_validé" : "non_testé" } as any).eq("id", h.id);
-      }
-      for (const f of features) {
-        const simCompletion = simScores.features[f.id] || Math.floor(Math.random() * 50 + 20);
-        await supabase.from("mvp_features" as any).update({ completion_percentage: simCompletion, tested: true, test_result: simCompletion >= 60 ? "success" : "partial" } as any).eq("id", f.id);
-      }
-      for (const p of personas) {
-        const sim = simScores.personas[p.id] || {};
-        await supabase.from("mvp_personas" as any).update({ interviews_done: sim.interviews || Math.floor(Math.random() * 10 + 3), conversion_rate: sim.conversion || Math.floor(Math.random() * 30 + 10), satisfaction_score: sim.satisfaction || Math.floor(Math.random() * 4 + 4) } as any).eq("id", p.id);
-      }
-
-      setAiTestResults(data?.verdict || { interpretation: "Test automatique terminé", verdict: "Partiel" });
-      toast({ title: "🤖 V1 TEST terminé", description: "Scores de validation initiale générés par l'IA." });
+      // The analysis comments the scores entered by the team; it never writes scores of its own.
+      if (!data?.verdict) throw new Error("Analyse indisponible pour le moment. Vos données ne sont pas modifiées.");
+      setAiTestResults(data.verdict);
+      toast({ title: "Analyse terminée", description: "L'IA commente vos résultats saisis ; vos scores ne changent qu'avec vos propres tests." });
       await loadData();
     } catch (e: any) {
       toast({ title: "Erreur", description: e.message || "Erreur lors du test IA", variant: "destructive" });
@@ -344,7 +332,7 @@ const V1TestSpace = ({ projectId, incubationProjectData, incubationSteps }: Prop
           <div className="flex flex-wrap gap-2 mt-4">
             <Button onClick={runAIAutoTest} disabled={aiTesting || (hypotheses.length === 0 && features.length === 0)} className="gap-2">
               {aiTesting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Brain className="h-4 w-4" />}
-              {aiTesting ? "Test IA en cours..." : "🤖 Lancer V1 TEST automatique"}
+              {aiTesting ? "Analyse en cours…" : "Analyser mes résultats avec l'IA"}
             </Button>
             {incubationProjectData && (
               <Button variant="outline" onClick={importFromIncubation} className="gap-2"><Upload className="h-4 w-4" /> Réimporter</Button>
@@ -693,30 +681,5 @@ const V1TestSpace = ({ projectId, incubationProjectData, incubationSteps }: Prop
     </div>
   );
 };
-
-// Simulated scores generator
-function generateSimulatedScores(hypotheses: Hypothesis[], features: Feature[], personas: Persona[], projectData: any) {
-  const sectorMultiplier: Record<string, number> = { tech: 1.1, fintech: 0.95, healthtech: 0.9, edtech: 1.05, agritech: 0.85, ecommerce: 1.0 };
-  const mult = sectorMultiplier[projectData?.sector?.toLowerCase()] || 1.0;
-
-  const hScores: Record<string, number> = {};
-  hypotheses.forEach(h => {
-    let base = h.type === "risque_marché" ? 40 + Math.floor(Math.random() * 25) : h.type === "risque_produit" ? 35 + Math.floor(Math.random() * 30) : 30 + Math.floor(Math.random() * 20);
-    hScores[h.id] = Math.min(Math.round(base * mult), 95);
-  });
-
-  const fScores: Record<string, number> = {};
-  features.forEach(f => {
-    let base = f.priority === "core" ? 30 + Math.floor(Math.random() * 35) : 20 + Math.floor(Math.random() * 25);
-    fScores[f.id] = Math.min(Math.round(base * mult), 90);
-  });
-
-  const pScores: Record<string, any> = {};
-  personas.forEach(p => {
-    pScores[p.id] = { interviews: Math.floor(Math.random() * 8 + 3), conversion: Math.floor(Math.random() * 25 + 8), satisfaction: Math.floor(Math.random() * 3 + 5) };
-  });
-
-  return { hypotheses: hScores, features: fScores, personas: pScores };
-}
 
 export default V1TestSpace;

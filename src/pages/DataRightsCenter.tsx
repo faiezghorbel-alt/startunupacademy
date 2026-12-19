@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { Download, Trash2, ScrollText, ShieldCheck, Loader2, AlertTriangle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,6 +18,7 @@ type DeletionReq = { status: string; scheduled_deletion_at: string; reason: stri
 
 const DataRightsCenter = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [logs, setLogs] = useState<AccessLog[]>([]);
@@ -28,7 +30,7 @@ const DataRightsCenter = () => {
 
   const load = async () => {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
+    if (!user) { navigate("/auth"); return; }
     const [{ data: logsData }, { data: delData }] = await Promise.all([
       supabase.from("data_access_log").select("id, access_type, resource_type, created_at").order("created_at", { ascending: false }).limit(50),
       supabase.from("account_deletion_requests").select("status, scheduled_deletion_at, reason").eq("user_id", user.id).maybeSingle(),

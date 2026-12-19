@@ -26,8 +26,7 @@ import {
 
 const ApplicationsPipeline = lazy(() => import("@/components/admin/ApplicationsPipeline"));
 const CohortAnalytics = lazy(() => import("@/components/admin/CohortAnalytics"));
-const MentorWorkspace = lazy(() => import("@/components/mission-control/MentorWorkspace"));
-const CoachWorkspace = lazy(() => import("@/components/mission-control/CoachWorkspace"));
+const MentorSpace = lazy(() => import("@/components/mission-control/MentorSpace"));
 const FormationEvaluationSpace = lazy(() => import("@/components/formation/FormationEvaluationSpace"));
 const PeerReviewCaseStudy = lazy(() => import("@/components/formation/PeerReviewCaseStudy"));
 const DealsPipeline = lazy(() => import("@/components/deal-room/DealsPipeline"));
@@ -40,6 +39,8 @@ interface Props {
   userId: string;
   role: AccompanistRole;
   roles: { role_type: RoleType; is_primary: boolean }[];
+  /** Role views this account may open (validated roles; every role for an administrator). */
+  openRoles: AccompanistRole[];
   activeRole: RoleType | null;
   onRoleChange: (role: RoleType) => void;
 }
@@ -82,7 +83,7 @@ function PeerReviewPanel() {
 }
 
 /** Support cockpit for incubators, mentors and investors: banner, four indicators, three operational tabs. */
-export default function AccompanistCockpit({ userId, role, roles, activeRole, onRoleChange }: Props) {
+export default function AccompanistCockpit({ userId, role, roles, openRoles, activeRole, onRoleChange }: Props) {
   const [params, setParams] = useSearchParams();
   const programId = params.get("program");
   const tab = parseCockpitTab(params.get("tab")) ?? DEFAULT_TAB[role];
@@ -114,7 +115,7 @@ export default function AccompanistCockpit({ userId, role, roles, activeRole, on
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <div role="group" aria-label="Rôle actif" className="inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1">
-              {ACCOMPANIST_ROLES.map((r) => {
+              {ACCOMPANIST_ROLES.filter((r) => openRoles.includes(r)).map((r) => {
                 const Icon = ROLE_ICON[r];
                 const on = r === role;
                 return (
@@ -190,11 +191,8 @@ export default function AccompanistCockpit({ userId, role, roles, activeRole, on
 
           <TabsContent value="sessions" className="mt-4 space-y-4">
             {role === "mentor" && <MentorView userId={userId} />}
-            <Foldable id="sessions-disponibilites" title="Sessions, disponibilités et avis" defaultOpen={role === "mentor"}>
-              <MentorWorkspace />
-            </Foldable>
-            <Foldable id="startups-accompagnees" title="Startups accompagnées et notes privées" defaultOpen={role === "mentor"}>
-              <CoachWorkspace />
+            <Foldable id="sessions-disponibilites" title="Sessions, retours, startups accompagnées et disponibilités" defaultOpen={role === "mentor"}>
+              <MentorSpace userId={userId} />
             </Foldable>
             <Foldable title="Évaluation des formations" defaultOpen={role !== "mentor"}>
               <FormationEvaluationSpace />

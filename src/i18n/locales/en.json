@@ -751,7 +751,9 @@
       "empty": "No session planned.",
       "plan": "Book a session",
       "session": "Session",
-      "mentor": "Mentor"
+      "mentor": "Mentor",
+      "feedbackTitle": "Feedback from my mentors",
+      "feedbackFrom": "{{mentor}} · {{date}}"
     },
     "quick": {
       "title": "Quick access",
@@ -917,6 +919,15 @@
         },
         "saveError": "The status could not be saved. Try again."
       }
+    },
+    "roleGate": {
+      "pendingTitle": "{{role}} role awaiting validation",
+      "pendingText": "Your request was sent. An administrator must validate this role before its view opens; you will receive a notification.",
+      "rejectedTitle": "{{role}} role not validated",
+      "rejectedText": "Your request for this role was declined. You can remove it and ask again from your roles page.",
+      "missingTitle": "{{role}} role not activated",
+      "missingText": "Request this role from your roles page; an administrator will validate it before its view opens.",
+      "founderView": "Open my founder view"
     }
   }
 }

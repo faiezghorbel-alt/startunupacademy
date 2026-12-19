@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, BookOpen, Beaker, Clock, Wrench, X, ChevronDown, Filter, Target, Zap } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -11,9 +11,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { knowledgeBaseTests, seedKnowledgeBase, KnowledgeBaseTest } from "@/data/knowledgeBaseTests";
+import { knowledgeBaseTests, KnowledgeBaseTest } from "@/data/knowledgeBaseTests";
 import KnowledgeBaseDownloadButton from "@/components/strategic/KnowledgeBaseDownloadButton";
-import { useToast } from "@/hooks/use-toast";
 import { getAdjustedDuration, getDurationContext } from "@/utils/testDurationUtils";
 
 const PHASES = [
@@ -60,21 +59,10 @@ const stepLabels: Record<number, string> = {
 };
 
 const KnowledgeBase = () => {
-  const { toast } = useToast();
   const [search, setSearch] = useState("");
   const [selectedSectors, setSelectedSectors] = useState<string[]>([]);
   const [selectedTest, setSelectedTest] = useState<KnowledgeBaseTest | null>(null);
   const [selectedSector, setSelectedSector] = useState<string>("");
-  const [seeding, setSeeding] = useState(false);
-
-  useEffect(() => {
-    // Auto-seed on first visit
-    seedKnowledgeBase().then(result => {
-      if (result.success && result.message?.includes("Seeded")) {
-        toast({ title: "Base de connaissances", description: result.message });
-      }
-    });
-  }, []);
 
   const toggleSector = (sector: string) => {
     setSelectedSectors(prev =>
@@ -105,17 +93,6 @@ const KnowledgeBase = () => {
     });
     return grouped;
   }, [filteredTests]);
-
-  const handleSeed = async () => {
-    setSeeding(true);
-    const result = await seedKnowledgeBase();
-    toast({
-      title: result.success ? "Succès" : "Erreur",
-      description: result.message || result.error,
-      variant: result.success ? "default" : "destructive",
-    });
-    setSeeding(false);
-  };
 
   return (
     <div className="min-h-screen bg-background">

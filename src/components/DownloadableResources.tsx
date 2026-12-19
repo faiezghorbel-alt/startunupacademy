@@ -122,7 +122,6 @@ const DownloadableResources = ({ category, showTitle = true, maxItems }: Downloa
 
   const handleDownload = (resource: Resource) => {
     // In a real app, this would trigger a file download
-    console.log(`Downloading: ${resource.title}`);
     // For demo purposes, show a toast or alert
     alert(`Le téléchargement de "${resource.title}" commencerait ici dans une application réelle.`);
   };

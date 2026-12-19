@@ -2848,6 +2848,8 @@ export type Database = {
           duration_minutes: number
           id: string
           meet_link: string | null
+          mentor_feedback: string | null
+          mentor_feedback_at: string | null
           mentor_id: string
           mentor_notes: string | null
           scheduled_at: string
@@ -2864,6 +2866,8 @@ export type Database = {
           duration_minutes?: number
           id?: string
           meet_link?: string | null
+          mentor_feedback?: string | null
+          mentor_feedback_at?: string | null
           mentor_id: string
           mentor_notes?: string | null
           scheduled_at: string
@@ -2879,6 +2883,8 @@ export type Database = {
           duration_minutes?: number
           id?: string
           meet_link?: string | null
+          mentor_feedback?: string | null
+          mentor_feedback_at?: string | null
           mentor_id?: string
           mentor_notes?: string | null
           scheduled_at?: string
@@ -4337,20 +4343,29 @@ export type Database = {
         Row: {
           activated_at: string
           is_primary: boolean
+          reviewed_at: string | null
+          reviewed_by: string | null
           role_type: Database["public"]["Enums"]["user_role_type"]
+          status: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
           activated_at?: string
           is_primary?: boolean
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           role_type: Database["public"]["Enums"]["user_role_type"]
+          status?: string
           user_id: string
         }
         Update: {
           activated_at?: string
           is_primary?: boolean
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           role_type?: Database["public"]["Enums"]["user_role_type"]
+          status?: string
           user_id?: string
         }
         Relationships: []

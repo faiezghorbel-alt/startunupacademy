@@ -78,6 +78,13 @@
       "when": 1797450806315,
       "tag": "0010_community_reads_onboarded_members",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797685852761,
+      "tag": "0011_role_validation_and_mentor_feedback",
+      "breakpoints": true
     }
   ]
 }

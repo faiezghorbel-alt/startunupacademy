@@ -18,7 +18,7 @@ import type { RoleType } from "@/hooks/useUserRoles";
 import RoleSwitcher from "@/components/mission-control/RoleSwitcher";
 import {
   completedSessionsCount, createThrottledRefresh, daysUntil, healthScore, healthTone, joinFilled, nextDeadline,
-  openApplicationsCount, upcomingSessions, weeklyActions,
+  latestFeedbacks, openApplicationsCount, upcomingSessions, weeklyActions,
   type ActionTone, type HealthParts, type HealthTone, type WeeklyActionId,
 } from "@/lib/missionControl";
 import { cn } from "@/lib/utils";
@@ -97,6 +97,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
   const [userId, setUserId] = useState<string | null>(null);
   const [parts, setParts] = useState<HealthParts>(EMPTY_PARTS);
   const [sessions, setSessions] = useState<any[]>([]);
+  const [feedbacks, setFeedbacks] = useState<any[]>([]);
   const [milestones, setMilestones] = useState<any[]>([]);
   const [applications, setApplications] = useState<any[]>([]);
   const [counts, setCounts] = useState({ formations: 0, deals: 0, market: 0 });
@@ -115,7 +116,8 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
     try {
       const results = await Promise.all([
         supabase.from("formation_participants").select("id").eq("user_id", uid),
-        supabase.from("mentoring_sessions").select("*").eq("user_id", uid).order("scheduled_at", { ascending: true }),
+        // Sessions booked with a mentor (the table the booking page and the mentor space write to).
+        supabase.from("mentor_sessions").select("id, scheduled_at, status, agenda, duration_minutes, meet_link, mentor_feedback, mentor_feedback_at, mentors(full_name)").eq("startup_user_id", uid).order("scheduled_at", { ascending: true }),
         supabase.from("incubation_milestones").select("*").eq("user_id", uid),
         supabase.from("startup_documents").select("id").eq("user_id", uid),
         supabase.from("funding_applications").select("id, status, next_action, next_action_date").eq("user_id", uid),
@@ -147,6 +149,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
         documents: Math.min(100, (docs?.length || 0) * 20),
       });
       setSessions(upcomingSessions<any>(sess || []));
+      setFeedbacks(latestFeedbacks<any>(sess || []));
       setMilestones(mils || []);
       setApplications(apps || []);
       setCounts({ formations: formationRows?.length || 0, deals: deals?.length || 0, market: marketReports || 0 });
@@ -228,7 +231,7 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
     const channel = supabase
       .channel("mission-control-rt")
       .on("postgres_changes", { event: "*", schema: "public", table: "incubation_milestones", filter: `user_id=eq.${userId}` }, reload)
-      .on("postgres_changes", { event: "*", schema: "public", table: "mentoring_sessions", filter: `user_id=eq.${userId}` }, reload)
+      .on("postgres_changes", { event: "*", schema: "public", table: "mentor_sessions", filter: `startup_user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "funding_applications", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "deal_room_deals", filter: `user_id=eq.${userId}` }, reload)
       .on("postgres_changes", { event: "*", schema: "public", table: "trainer_animated_sessions", filter: `trainer_user_id=eq.${userId}` }, reload)
@@ -575,8 +578,14 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
                       {sessions.slice(0, 4).map((s) => (
                         <li key={s.id} className="flex justify-between items-center gap-3 text-sm p-3 rounded-md border">
                           <div className="min-w-0 flex-1">
-                            <p className="font-medium truncate">{s.topic || t("missionControl.agenda.session")}</p>
-                            <p className="text-xs text-muted-foreground truncate">{s.mentor_name || t("missionControl.agenda.mentor")}</p>
+                            <p className="font-medium truncate">{s.agenda || t("missionControl.agenda.session")}</p>
+                            <p className="text-xs text-muted-foreground truncate">
+                              {s.mentors?.full_name || t("missionControl.agenda.mentor")}
+                              {" · "}
+                              <span className={s.status === "pending" ? "font-medium text-status-warning" : "font-medium text-status-success"} data-testid="mc-session-status">
+                                {String(t(`missionControl.views.status.${s.status}`, { defaultValue: s.status }))}
+                              </span>
+                            </p>
                           </div>
                           <div className="text-end shrink-0">
                             <p className="text-xs font-medium">{fmtDate(s.scheduled_at)}</p>
@@ -585,6 +594,21 @@ const StartuperMissionControl = ({ roles, activeRole, onRoleChange }: Props) => 
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {feedbacks.length > 0 && (
+                    <div className="mt-4 border-t pt-3" data-testid="mc-mentor-feedback">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">{t("missionControl.agenda.feedbackTitle")}</h3>
+                      <ul className="space-y-2">
+                        {feedbacks.map((s) => (
+                          <li key={s.id} className="rounded-md border p-3 text-sm">
+                            <p className="text-xs text-muted-foreground">
+                              {t("missionControl.agenda.feedbackFrom", { mentor: s.mentors?.full_name || t("missionControl.agenda.mentor"), date: fmtDate(s.mentor_feedback_at) })}
+                            </p>
+                            <p className="mt-1 whitespace-pre-wrap break-words">{s.mentor_feedback}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                 </CardContent>
               </Card>

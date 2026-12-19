@@ -162,17 +162,8 @@ const TestDetail = () => {
       setTest((prev: any) => ({ ...prev, ai_verdict: verdict }));
       toast.success("Analyse IA terminée !");
     } catch (err) {
-      console.error(err);
-      const mockVerdict = {
-        interpretation: "Résultat analysé par rapport à la métrique cible. Les données indiquent une tendance positive.",
-        verdict: "Partiel",
-        recommendation: "Continuer avec ajustements mineurs",
-        next_actions: ["Élargir l'échantillon de test", "Affiner la métrique de succès", "Retester dans 2 semaines"],
-        is_demo: true,
-      };
-      await supabase.from("mvp_tests").update({ ai_verdict: mockVerdict }).eq("id", testId!);
-      setTest((prev: any) => ({ ...prev, ai_verdict: mockVerdict }));
-      toast.info("Rapport de démonstration généré");
+      // No stand-in verdict: the entered result is kept, the analysis can be run again later.
+      toast.error("Analyse indisponible pour le moment. Votre résultat est conservé : relancez l'analyse plus tard.");
     } finally { setAnalyzing(false); }
   };
 

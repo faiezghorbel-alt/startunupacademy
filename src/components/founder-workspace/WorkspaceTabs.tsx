@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, ChevronDown, FlaskConical, LineChart, Loader2, Scale, Wallet } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ import type { WorkspaceTab } from "@/lib/founderWorkspace";
 const ScrumBoard = lazy(() => import("@/components/mvp-validator/ScrumBoard"));
 const V1TestSpace = lazy(() => import("@/components/mvp-validator/V1TestSpace"));
 const MvpValidationDashboard = lazy(() => import("@/components/mvp-validator/MvpValidationDashboard"));
+const MvpTeamEvaluation = lazy(() => import("@/components/mvp-validator/MvpTeamEvaluation"));
 const MvpMetricsDashboard = lazy(() => import("@/components/mvp-validator/MvpMetricsDashboard"));
 const StartupActMaturityDashboard = lazy(() => import("@/components/mvp-validator/StartupActMaturityDashboard"));
 const MvpReportPDF = lazy(() => import("@/components/mvp-validator/MvpReportPDF"));
@@ -110,6 +111,7 @@ function useIncubationProject(data: FounderWorkspaceData) {
 
 function ExecutionTab({ data }: { data: FounderWorkspaceData }) {
   const { mvpProject, fieldTests } = data;
+  const queryClient = useQueryClient();
   const incubation = useIncubationProject(data);
   if (!mvpProject) return <NoMvpSpace data={data} />;
   return (
@@ -122,6 +124,9 @@ function ExecutionTab({ data }: { data: FounderWorkspaceData }) {
       </Foldable>
       <Foldable title="Hypothèses, fonctionnalités et personas">
         <MvpValidationDashboard projectId={mvpProject.id} />
+      </Foldable>
+      <Foldable title="Fiche équipe — rôles, compétences et disponibilité">
+        <MvpTeamEvaluation projectId={mvpProject.id} onChange={() => queryClient.invalidateQueries({ queryKey: ["founder-workspace", "team"] })} />
       </Foldable>
     </div>
   );

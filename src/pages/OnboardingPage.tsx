@@ -207,13 +207,17 @@ const OnboardingPage = () => {
         { user_id: userId, role_type: v.role, is_primary: true },
         { onConflict: "user_id,role_type" }
       );
-      if (typeof window !== "undefined") localStorage.setItem("mc_active_role", v.role);
+      if (typeof window !== "undefined" && v.role === "startuper") localStorage.setItem("mc_active_role", v.role);
     } catch (e) {
       // Non-blocking — Mission Control fallbacks to profiles.role_type
     }
 
     setLoading(false);
-    toast({ title: "🚀 Mission Control activé", description: "Votre cockpit est prêt." });
+    toast(
+      v.role === "startuper"
+        ? { title: "Mission Control activé", description: "Votre cockpit est prêt." }
+        : { title: "Demande de rôle envoyée", description: "Un administrateur doit valider ce rôle avant l'ouverture de sa vue." }
+    );
     navigate("/mission-control");
   };
 

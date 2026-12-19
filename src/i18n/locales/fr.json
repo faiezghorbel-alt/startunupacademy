@@ -793,7 +793,9 @@
       "empty": "Aucune session planifiée.",
       "plan": "Planifier une session",
       "session": "Session",
-      "mentor": "Mentor"
+      "mentor": "Mentor",
+      "feedbackTitle": "Retours de mes mentors",
+      "feedbackFrom": "{{mentor}} · {{date}}"
     },
     "quick": {
       "title": "Accès rapides",
@@ -959,6 +961,15 @@
         },
         "saveError": "Le statut n'a pas pu être enregistré. Réessayez."
       }
+    },
+    "roleGate": {
+      "pendingTitle": "Rôle {{role}} en attente de validation",
+      "pendingText": "Votre demande a été transmise. Un administrateur doit valider ce rôle avant l'ouverture de sa vue ; vous recevrez une notification.",
+      "rejectedTitle": "Rôle {{role}} non validé",
+      "rejectedText": "Votre demande pour ce rôle n'a pas été retenue. Vous pouvez la retirer puis la refaire depuis la page de vos rôles.",
+      "missingTitle": "Rôle {{role}} non activé",
+      "missingText": "Demandez ce rôle depuis la page de vos rôles ; un administrateur le validera avant l'ouverture de sa vue.",
+      "founderView": "Ouvrir ma vue porteur de projet"
     }
   }
 }

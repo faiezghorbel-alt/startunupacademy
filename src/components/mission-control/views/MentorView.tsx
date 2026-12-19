@@ -51,8 +51,8 @@ const MentorView = ({ userId }: { userId: string }) => {
   const shortcuts = (
     <Shortcuts
       items={[
-        { to: `${SESSIONS_TAB}#startups-accompagnees`, onClick: scrollToSection("startups-accompagnees"), icon: Users, title: v("mentor.scStartups"), desc: v("mentor.scStartupsDesc") },
-        { to: `${SESSIONS_TAB}#sessions-disponibilites`, onClick: scrollToSection("sessions-disponibilites"), icon: Calendar, title: v("mentor.scAgenda"), desc: v("mentor.scAgendaDesc") },
+        { to: `${SESSIONS_TAB}&panel=startups#sessions-disponibilites`, onClick: scrollToSection("sessions-disponibilites"), icon: Users, title: v("mentor.scStartups"), desc: v("mentor.scStartupsDesc") },
+        { to: `${SESSIONS_TAB}&panel=availability#sessions-disponibilites`, onClick: scrollToSection("sessions-disponibilites"), icon: Calendar, title: v("mentor.scAgenda"), desc: v("mentor.scAgendaDesc") },
         { to: "/mentors", icon: GraduationCap, title: v("mentor.scDirectory"), desc: v("mentor.scDirectoryDesc") },
       ]}
     />

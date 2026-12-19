@@ -1,4 +1,3 @@
-import { supabase } from "@/integrations/supabase/client";
 
 export interface KnowledgeBaseTest {
   test_number: number;
@@ -2615,55 +2614,3 @@ export const knowledgeBaseTests: KnowledgeBaseTest[] = [
     tags: ["benchmark", "efficacité", "opérations"], applicable_sectors: ALL_SECTORS, difficulty_level: "medium", estimated_duration: "1 semaine", associated_step: 0
   },
 ];
-
-export async function seedKnowledgeBase() {
-  // Check if table is already populated
-  const { count, error: countError } = await supabase
-    .from("knowledge_base_tests")
-    .select("id", { count: "exact", head: true });
-
-  if (countError) {
-    console.error("Error checking knowledge base:", countError);
-    return { success: false, error: countError.message };
-  }
-
-  if (count && count > 0) {
-    console.log(`Knowledge base already has ${count} tests, skipping seed.`);
-    return { success: true, message: `Already seeded with ${count} tests` };
-  }
-
-  // Insert in batches of 20
-  const batchSize = 20;
-  let inserted = 0;
-
-  for (let i = 0; i < knowledgeBaseTests.length; i += batchSize) {
-    const batch = knowledgeBaseTests.slice(i, i + batchSize).map(test => ({
-      test_number: test.test_number,
-      name: test.name,
-      phase: test.phase,
-      category: test.category,
-      description: test.description,
-      objective: test.objective,
-      detailed_protocol: test.detailed_protocol as any,
-      target_metrics: test.target_metrics as any,
-      recommended_tools: test.recommended_tools,
-      tags: test.tags,
-      applicable_sectors: test.applicable_sectors,
-      difficulty_level: test.difficulty_level,
-      estimated_duration: test.estimated_duration,
-      associated_step: test.associated_step,
-    }));
-
-    const { error } = await supabase
-      .from("knowledge_base_tests")
-      .insert(batch);
-
-    if (error) {
-      console.error(`Error inserting batch ${i / batchSize}:`, error);
-      return { success: false, error: error.message, inserted };
-    }
-    inserted += batch.length;
-  }
-
-  return { success: true, message: `Seeded ${inserted} tests` };
-}

@@ -122,3 +122,17 @@ describe("Founder view: score, indicators and weekly actions", () => {
     expect(acts.map((a) => a.id)).toEqual(["allGood"]);
   });
 });
+
+import { latestFeedbacks } from "@/lib/missionControl";
+
+describe("mentor feedback shown to the founder", () => {
+  it("keeps only dated feedback, most recent first", () => {
+    const sessions = [
+      { id: "a", mentor_feedback: "Clarifier la cible", mentor_feedback_at: "2026-11-02T10:00:00Z" },
+      { id: "b", mentor_feedback: "  ", mentor_feedback_at: "2026-12-01T10:00:00Z" },
+      { id: "c", mentor_feedback: null, mentor_feedback_at: null },
+      { id: "d", mentor_feedback: "Bon pitch", mentor_feedback_at: "2026-12-10T10:00:00Z" },
+    ];
+    expect(latestFeedbacks(sessions).map((s) => s.id)).toEqual(["d", "a"]);
+  });
+});

@@ -13,6 +13,7 @@ import { Star, Linkedin, ArrowLeft, Calendar } from "lucide-react";
 import { toast } from "sonner";
 import { format, addDays, startOfWeek } from "date-fns";
 import Header from "@/components/Header";
+import { bookingErrors, type BookingForm } from "@/lib/mentorBooking";
 
 const SESSION_TYPES = [
   { id: "discovery_30", label: "Discovery (30 min)", duration: 30 },
@@ -28,11 +29,14 @@ export default function MentorProfilePage() {
   const [reviews, setReviews] = useState<any[]>([]);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
-  const [form, setForm] = useState({ sessionType: "discovery_30", date: "", time: "10:00", agenda: "" });
+  const [form, setForm] = useState<BookingForm>({ sessionType: "discovery_30", date: "", time: "10:00", agenda: "" });
+  const [errors, setErrors] = useState<Partial<Record<keyof BookingForm, string>>>({});
+  const [loaded, setLoaded] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null));
-    if (!id) return;
+    if (!id) { setLoaded(true); return; }
     Promise.all([
       supabase.from("mentors").select("*").eq("id", id).maybeSingle(),
       supabase.from("mentor_availability").select("*").eq("mentor_id", id),
@@ -41,6 +45,7 @@ export default function MentorProfilePage() {
       setMentor(m.data);
       setAvailability(a.data || []);
       setReviews(r.data || []);
+      setLoaded(true);
     });
   }, [id]);
 
@@ -52,8 +57,12 @@ export default function MentorProfilePage() {
   }
 
   async function submitBooking() {
-    if (!userId || !mentor) { toast.error("Connexion requise"); return; }
-    if (!form.date || !form.agenda.trim()) { toast.error("Date et agenda requis"); return; }
+    if (!mentor) return;
+    if (!userId) { toast.error("Connectez-vous pour demander une session."); navigate("/auth"); return; }
+    const found = bookingErrors(form);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+    setSubmitting(true);
     const scheduled = new Date(`${form.date}T${form.time}:00`).toISOString();
     const type = SESSION_TYPES.find(t => t.id === form.sessionType)!;
     const { error } = await supabase.from("mentor_sessions").insert({
@@ -62,16 +71,30 @@ export default function MentorProfilePage() {
       session_type: form.sessionType,
       scheduled_at: scheduled,
       duration_minutes: type.duration,
-      agenda: form.agenda,
+      agenda: form.agenda.trim(),
       status: "pending",
     });
-    if (error) { toast.error("Échec de la réservation"); return; }
-    toast.success("Demande envoyée — le mentor recevra une notification");
+    setSubmitting(false);
+    if (error) { toast.error("La demande n'a pas pu être envoyée. Réessayez."); return; }
+    toast.success("Demande envoyée : son statut (en attente, confirmée, terminée) est suivi dans l'agenda de Mission Control.");
     setBookingOpen(false);
   }
 
   if (!mentor) return (
-    <div className="min-h-screen"><Header /><div className="container py-8">Chargement…</div></div>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <div className="container py-16 text-center">
+        {loaded ? (
+          <div className="space-y-4" data-testid="mentor-not-found">
+            <h1 className="text-2xl font-bold">Mentor introuvable</h1>
+            <p className="text-muted-foreground">Cette fiche n'existe pas ou n'est plus publiée.</p>
+            <Button asChild><Link to="/mentors">Voir tous les mentors</Link></Button>
+          </div>
+        ) : (
+          <p role="status" className="text-muted-foreground">Chargement…</p>
+        )}
+      </div>
+    </div>
   );
 
   return (
@@ -158,23 +181,31 @@ export default function MentorProfilePage() {
           <div className="space-y-3">
             <div>
               <Label>Type de session</Label>
-              <Select value={form.sessionType} onValueChange={(v) => setForm({ ...form, sessionType: v })}>
+              <Select value={form.sessionType} onValueChange={(v) => setForm({ ...form, sessionType: v as BookingForm["sessionType"] })}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>{SESSION_TYPES.map(t => <SelectItem key={t.id} value={t.id}>{t.label}</SelectItem>)}</SelectContent>
               </Select>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div><Label>Date</Label><Input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} /></div>
-              <div><Label>Heure</Label><Input type="time" value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} /></div>
+              <div>
+                <Label htmlFor="booking-date">Date</Label>
+                <Input id="booking-date" type="date" value={form.date} aria-invalid={!!errors.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+              </div>
+              <div>
+                <Label htmlFor="booking-time">Heure</Label>
+                <Input id="booking-time" type="time" value={form.time} aria-invalid={!!errors.time} onChange={(e) => setForm({ ...form, time: e.target.value })} />
+              </div>
             </div>
+            {(errors.date || errors.time) && <p role="alert" className="text-xs text-status-danger">{errors.date || errors.time}</p>}
             <div>
-              <Label>Agenda / Questions <span className="text-destructive">*</span></Label>
-              <Textarea required value={form.agenda} onChange={(e) => setForm({ ...form, agenda: e.target.value })} placeholder="Décrivez précisément ce que vous voulez aborder…" rows={4} />
+              <Label htmlFor="booking-agenda">Agenda / Questions <span className="text-destructive">*</span></Label>
+              <Textarea id="booking-agenda" required maxLength={1000} aria-invalid={!!errors.agenda} value={form.agenda} onChange={(e) => setForm({ ...form, agenda: e.target.value })} placeholder="Décrivez précisément ce que vous voulez aborder…" rows={4} />
+              {errors.agenda && <p role="alert" className="mt-1 text-xs text-status-danger">{errors.agenda}</p>}
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setBookingOpen(false)}>Annuler</Button>
-            <Button onClick={submitBooking}>Confirmer la demande</Button>
+            <Button onClick={submitBooking} disabled={submitting}>Confirmer la demande</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

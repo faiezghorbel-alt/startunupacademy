@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import WelcomeVideoModal from "./components/WelcomeVideoModal";
-import ProtectedFormation from "./components/ProtectedFormation";
 import StrategicAccessGate from "./components/strategic/StrategicAccessGate";
 
 import CookieConsentBanner from "./components/legal/CookieConsentBanner";
@@ -97,24 +96,24 @@ const App = () => (
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/auth" element={<AdminAuthPage />} />
           <Route path="/formations" element={<FormationsPage />} />
-          <Route path="/formation/design-thinking" element={<ProtectedFormation contentSlug="design-thinking" contentName="Design Thinking"><DesignThinkingPage /></ProtectedFormation>} />
-          <Route path="/formation/lean-canvas" element={<ProtectedFormation contentSlug="lean-canvas" contentName="Lean Canvas"><LeanCanvasPage /></ProtectedFormation>} />
-          <Route path="/formation/growth-hacking" element={<ProtectedFormation contentSlug="growth-hacking" contentName="Growth Hacking"><GrowthHackingPage /></ProtectedFormation>} />
-          <Route path="/formation/business-model" element={<ProtectedFormation contentSlug="business-model" contentName="Business Model"><BusinessModelPage /></ProtectedFormation>} />
-          <Route path="/formation/bm-comparison" element={<ProtectedFormation contentSlug="bm-comparison" contentName="BMC vs Lean Canvas"><BMComparisonPage /></ProtectedFormation>} />
-          <Route path="/formation/croissance" element={<ProtectedFormation contentSlug="croissance" contentName="Croissance & Métriques"><CroissancePage /></ProtectedFormation>} />
-          <Route path="/formation/startup-marketing" element={<ProtectedFormation contentSlug="startup-marketing" contentName="Marketing Startups"><StartupMarketingPage /></ProtectedFormation>} />
-          <Route path="/formation/operating-model" element={<ProtectedFormation contentSlug="operating-model" contentName="Operating Model"><OperatingModelPage /></ProtectedFormation>} />
-          <Route path="/formation/mental-models" element={<ProtectedFormation contentSlug="mental-models" contentName="Mental Models"><MentalModelsPage /></ProtectedFormation>} />
-          <Route path="/formation/platform-strategy" element={<ProtectedFormation contentSlug="platform-strategy" contentName="Platform Strategy"><PlatformStrategyPage /></ProtectedFormation>} />
-          <Route path="/formation/startup-montage" element={<ProtectedFormation contentSlug="startup-montage" contentName="Montage des Startups"><StartupMontagePage /></ProtectedFormation>} />
-          <Route path="/formation/disciplined-entrepreneurship" element={<ProtectedFormation contentSlug="disciplined-entrepreneurship" contentName="Disciplined Entrepreneurship"><DisciplinedEntrepreneurshipPage /></ProtectedFormation>} />
-          <Route path="/ecosysteme" element={<ProtectedFormation contentSlug="ecosysteme" contentName="Écosystème Startup Tunisien"><EcosystemPage /></ProtectedFormation>} />
+          <Route path="/formation/design-thinking" element={<DesignThinkingPage />} />
+          <Route path="/formation/lean-canvas" element={<LeanCanvasPage />} />
+          <Route path="/formation/growth-hacking" element={<GrowthHackingPage />} />
+          <Route path="/formation/business-model" element={<BusinessModelPage />} />
+          <Route path="/formation/bm-comparison" element={<BMComparisonPage />} />
+          <Route path="/formation/croissance" element={<CroissancePage />} />
+          <Route path="/formation/startup-marketing" element={<StartupMarketingPage />} />
+          <Route path="/formation/operating-model" element={<OperatingModelPage />} />
+          <Route path="/formation/mental-models" element={<MentalModelsPage />} />
+          <Route path="/formation/platform-strategy" element={<PlatformStrategyPage />} />
+          <Route path="/formation/startup-montage" element={<StartupMontagePage />} />
+          <Route path="/formation/disciplined-entrepreneurship" element={<DisciplinedEntrepreneurshipPage />} />
+          <Route path="/ecosysteme" element={<EcosystemPage />} />
           <Route path="/startups" element={<StartupsPage />} />
-          <Route path="/formation/effectuation" element={<ProtectedFormation contentSlug="effectuation" contentName="Effectuation"><EffectuationPage /></ProtectedFormation>} />
+          <Route path="/formation/effectuation" element={<EffectuationPage />} />
           <Route path="/fondements/effectuation" element={<Navigate to="/formation/effectuation" replace />} />
-          <Route path="/c-chief" element={<ProtectedFormation contentSlug="c-chief" contentName="C-CHIEF Leadership"><CChiefPage /></ProtectedFormation>} />
-          <Route path="/formation/ai-business" element={<ProtectedFormation contentSlug="ai-business" contentName="AI Business"><AIBusinessPage /></ProtectedFormation>} />
+          <Route path="/c-chief" element={<CChiefPage />} />
+          <Route path="/formation/ai-business" element={<AIBusinessPage />} />
           <Route path="/recherche" element={<SearchPage />} />
           <Route path="/pole-strategique" element={<StrategicAccessGate><IncubationDashboard /></StrategicAccessGate>} />
           <Route path="/pole-strategique/new" element={<StrategicAccessGate><NewIncubationProject /></StrategicAccessGate>} />
@@ -122,7 +121,7 @@ const App = () => (
           <Route path="/pole-strategique/:projectId/test/:testId" element={<StrategicAccessGate><TestDetail /></StrategicAccessGate>} />
           <Route path="/strategic-console/:projectId" element={<StrategicAccessGate><StrategicConsolePage /></StrategicAccessGate>} />
           <Route path="/dashboard" element={<FounderWorkspace />} />
-          <Route path="/incubation-dashboard" element={<FounderWorkspace />} />
+          <Route path="/incubation-dashboard" element={<Navigate to="/dashboard" replace />} />
           <Route path="/mvp-validator" element={<Navigate to="/dashboard" replace />} />
           <Route path="/project-context-hub" element={<Navigate to="/dashboard" replace />} />
           <Route path="/communaute" element={<CommunityPage />} />

@@ -9,6 +9,7 @@ import {
   experimentProgress,
   journeyStats,
   nextBestAction,
+  projectDeliverables,
   startupActEligibility,
 } from "@/lib/founderWorkspace";
 
@@ -69,6 +70,16 @@ export function useFounderWorkspace() {
     },
   });
 
+  const team = useQuery({
+    queryKey: ["founder-workspace", "team", mvpId],
+    enabled: !!mvpId,
+    queryFn: async () => {
+      const { data, error } = await db.from("mvp_team_members").select("id,name,role").eq("project_id", mvpId).order("created_at");
+      if (error) throw error;
+      return (data || []) as Array<{ id: string; name: string | null; role: string | null }>;
+    },
+  });
+
   const dossier = useQuery({
     queryKey: ["founder-workspace", "dossier", userId],
     enabled: !!userId,
@@ -118,6 +129,16 @@ export function useFounderWorkspace() {
   const fieldTests = useMemo(() => experimentProgress(mvpId ? experiments.data : []), [mvpId, experiments.data]);
   const readiness = useMemo(() => dealRoomReadiness(dossier.data?.docs), [dossier.data]);
   const applications = dossier.data?.applications ?? 0;
+  const pitchDocuments = useMemo(() => (dossier.data?.docs || []).filter((d: any) => d.category === "pitch").length, [dossier.data]);
+  const deliverables = useMemo(
+    () =>
+      projectDeliverables({
+        project: active ? { id: active.projectId, source: active.source, bmValidated: active.bmValidated } : null,
+        legal: eligibility,
+        pitchDocuments,
+      }),
+    [active, eligibility, pitchDocuments]
+  );
 
   const loading =
     authLoading ||
@@ -143,7 +164,7 @@ export function useFounderWorkspace() {
     user,
     authLoading,
     loading,
-    failed: journey.isError || legal.isError || dossier.isError || programs.isError || mvpProject.isError || experiments.isError,
+    failed: journey.isError || legal.isError || dossier.isError || programs.isError || mvpProject.isError || experiments.isError || team.isError,
     projects,
     active,
     setActiveId,
@@ -156,6 +177,9 @@ export function useFounderWorkspace() {
     matched,
     applications,
     action,
+    deliverables,
+    team: mvpId ? team.data || [] : [],
+    mvpId,
   };
 }
 

@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { Briefcase, GraduationCap, Network, Rocket, Crown, ArrowLeft } from "lucide-react";
+import { Briefcase, GraduationCap, Network, Rocket, Crown, ArrowLeft, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRoles, RoleType, ROLE_LABELS, ROLE_DESCRIPTIONS } from "@/hooks/useUserRoles";
 import { useToast } from "@/hooks/use-toast";
@@ -38,7 +38,8 @@ const UserRolesPage = () => {
     if (enabled) {
       const err = await addRole(role);
       if (err) toast({ title: "Erreur", description: err.message, variant: "destructive" });
-      else toast({ title: `Rôle ${ROLE_LABELS[role]} activé` });
+      else if (role === "startuper") toast({ title: `Rôle ${ROLE_LABELS[role]} activé` });
+      else toast({ title: `Demande envoyée pour le rôle ${ROLE_LABELS[role]}`, description: "Un administrateur doit le valider avant l'ouverture de sa vue." });
     } else {
       if (roles.length <= 1) {
         toast({ title: "Action impossible", description: "Vous devez conserver au moins un rôle actif.", variant: "destructive" });
@@ -61,7 +62,7 @@ const UserRolesPage = () => {
       <div className="container max-w-4xl py-8 space-y-6">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={() => navigate("/mission-control")}>
-            <ArrowLeft className="h-4 w-4 mr-1" /> Mission Control
+            <ArrowLeft className="h-4 w-4 me-1 rtl:rotate-180" /> Mission Control
           </Button>
         </div>
 
@@ -75,7 +76,8 @@ const UserRolesPage = () => {
         <Card className="border-primary/30 bg-primary/5">
           <CardContent className="p-4 text-sm space-y-1.5">
             <p className="font-semibold">Comment fonctionnent les rôles ?</p>
-            <ul className="text-muted-foreground space-y-1 list-disc pl-5">
+            <ul className="text-muted-foreground space-y-1 list-disc ps-5">
+              <li>Les rôles <b>Mentor, Investisseur et Incubateur</b> sont validés par un administrateur avant l'ouverture de leur vue.</li>
               <li>Le <b>rôle principal</b> détermine la vue par défaut à l'ouverture de Mission Control.</li>
               <li>Basculez d'un rôle à l'autre via le <b>sélecteur en haut</b> du cockpit — votre choix est mémorisé.</li>
               <li>Activer ou désactiver un rôle ne supprime <b>jamais</b> vos données associées.</li>
@@ -99,8 +101,14 @@ const UserRolesPage = () => {
                         <Icon className="h-5 w-5 text-primary" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <CardTitle className="text-base flex items-center gap-2">
+                        <CardTitle className="text-base flex flex-wrap items-center gap-2">
                           {ROLE_LABELS[role]}
+                          {active && active.status === "pending" && (
+                            <Badge variant="outline" className="gap-1 border-status-warning text-status-warning" data-testid={`role-status-${role}`}><Clock className="h-3 w-3" /> En attente de validation</Badge>
+                          )}
+                          {active && active.status === "rejected" && (
+                            <Badge variant="outline" className="border-status-danger text-status-danger" data-testid={`role-status-${role}`}>Non validé</Badge>
+                          )}
                           {active?.is_primary && (
                             <Badge variant="secondary" className="gap-1"><Crown className="h-3 w-3 text-amber-500" /> Principal</Badge>
                           )}
@@ -108,13 +116,14 @@ const UserRolesPage = () => {
                         <CardDescription>{ROLE_DESCRIPTIONS[role]}</CardDescription>
                       </div>
                       <Switch
+                        aria-label={`Rôle ${ROLE_LABELS[role]}`}
                         checked={!!active}
                         disabled={working === role}
                         onCheckedChange={(v) => toggleRole(role, v)}
                       />
                     </div>
                   </CardHeader>
-                  {active && !active.is_primary && (
+                  {active && !active.is_primary && active.status === "approved" && (
                     <CardContent className="pt-0">
                       <Button size="sm" variant="outline" onClick={() => promote(role)} className="gap-1">
                         <Crown className="h-3 w-3" /> Définir comme principal
@@ -129,7 +138,7 @@ const UserRolesPage = () => {
 
         <Card className="bg-muted/30 border-dashed">
           <CardContent className="p-4 text-xs text-muted-foreground space-y-1">
-            <p>• Activer le rôle <b>Mentor</b> crée automatiquement votre fiche dans l'annuaire des mentors.</p>
+            <p>• Une fois le rôle <b>Mentor</b> validé, votre fiche apparaît dans l'annuaire des mentors.</p>
             <p>• Retirer un rôle désactive l'accès aux fonctionnalités correspondantes (vos données restent conservées).</p>
             <p>• Le rôle principal détermine la vue par défaut à l'ouverture de Mission Control.</p>
           </CardContent>

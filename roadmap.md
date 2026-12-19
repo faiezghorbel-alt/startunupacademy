@@ -59,3 +59,12 @@
 ## Course access codes removed
 - Completed: no access-code prompt on course pages (Fondements 2 and its 4 modules, Running/Scaling Lean, C-Chief); admin "Licences" section and its overview card removed; checked signed out in the browser.
 - Kept on purpose: the license_keys table and validate_license_key function stay in the backend, unused (table is empty).
+
+## Audit, cleanup and missing pieces (owner confirmed)
+- Completed (cleanup): 5 orphan files, 14 unused UI components and 13 unused dependencies removed; three mentor spaces merged into MentorSpace; /incubation-dashboard redirects to /dashboard; empty ProtectedFormation wrapper, page-load seed of the knowledge base and console.log removed.
+- Completed (roles): mentor, investor and incubator roles need an administrator's validation (status guarded by the database, admin screen "Rôles à valider", notification); real check: a non-admin account cannot approve itself nor list its mentor entry. Owner account given the admin role at the owner's request.
+- Completed (relations): founder agenda reads mentor_sessions with status and dated mentor feedback; session request validated; unknown mentor page; /profil/donnees redirects when signed out.
+- Completed (entrepreneurial): no invented report, verdict or score when the AI fails; deliverables (Lean Canvas, Startup Act, Pitch) with real progress, key team roles, team sheet in the cockpit, PDF summary export.
+- Not checked: with real saved records (sessions, feedback, team) — checked signed in with sample data; guards and admin screen checked on the real database.
+- Not done: /partenaires kept (it opens the directory on its partners filter); schema validation only added to the session request and the team sheet, other forms keep their own checks; Lean Canvas Lab drafts stay on the device; the three Lean Canvas contents were not merged; unsourced figures (FractionalExecutives, EcosystemPreview) left; self-declared course completion still opens the Strategic Pole; mentor_notes remain readable by the founder through the session row; about 600 `any` and 135 files with left/right classes remain.
+

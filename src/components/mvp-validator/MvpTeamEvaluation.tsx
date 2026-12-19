@@ -24,7 +24,7 @@ type TeamMember = {
   skills: Record<string, number>; availability_percent: number; experience_years: number;
 };
 
-const MvpTeamEvaluation = ({ projectId }: { projectId: string }) => {
+const MvpTeamEvaluation = ({ projectId, onChange }: { projectId: string; onChange?: () => void }) => {
   const { toast } = useToast();
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [showForm, setShowForm] = useState(false);
@@ -38,14 +38,28 @@ const MvpTeamEvaluation = ({ projectId }: { projectId: string }) => {
   };
 
   const addMember = async () => {
-    if (!form.name) return;
-    const { error } = await supabase.from("mvp_team_members" as any).insert({ ...form, project_id: projectId } as any);
+    const name = form.name.trim();
+    if (name.length < 2 || name.length > 80) {
+      toast({ title: "Nom du membre requis", description: "Indiquez un nom de 2 à 80 caractères.", variant: "destructive" });
+      return;
+    }
+    const { error } = await supabase.from("mvp_team_members" as any).insert({ ...form, name, project_id: projectId } as any);
+    if (error) {
+      toast({ title: "Le membre n'a pas pu être ajouté", description: "Réessayez dans un instant.", variant: "destructive" });
+      return;
+    }
+    onChange?.();
     if (!error) { loadMembers(); setShowForm(false); setForm({ name: "", role: "Developer", availability_percent: 100, experience_years: 0, skills: Object.fromEntries(SKILL_KEYS.map(k => [k, 50])) }); toast({ title: "Membre ajouté" }); }
   };
 
   const deleteMember = async (id: string) => {
-    await supabase.from("mvp_team_members" as any).delete().eq("id", id);
+    const { error } = await supabase.from("mvp_team_members" as any).delete().eq("id", id);
+    if (error) {
+      toast({ title: "Le membre n'a pas pu être retiré", variant: "destructive" });
+      return;
+    }
     setMembers(prev => prev.filter(m => m.id !== id));
+    onChange?.();
   };
 
   const teamRadarData = useMemo(() => {

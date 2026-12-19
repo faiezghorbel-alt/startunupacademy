@@ -268,3 +268,39 @@ export const exportAllCardsToPDF = (
   
   doc.save('startunup-referentiel-complet.pdf');
 };
+
+// Project summary of the founder cockpit: one table per section, values as saved.
+export const exportProjectSummaryToPDF = (
+  projectName: string,
+  sections: Array<{ title: string; rows: Array<[string, string]> }>
+) => {
+  const doc = new jsPDF();
+  doc.setFontSize(18);
+  doc.setTextColor(40, 40, 40);
+  doc.text(`Récapitulatif du projet — ${projectName}`, 14, 20, { maxWidth: 180 });
+  doc.setFontSize(10);
+  doc.setTextColor(100);
+  doc.text(`Exporté le ${new Date().toLocaleDateString('fr-FR')} - StarTunUp Academy`, 14, 30);
+
+  let y = 38;
+  sections.forEach((section) => {
+    if (y > 250) {
+      doc.addPage();
+      y = 20;
+    }
+    doc.setFontSize(13);
+    doc.setTextColor(40, 40, 40);
+    doc.text(section.title, 14, y);
+    autoTable(doc, {
+      startY: y + 3,
+      body: section.rows,
+      styles: { fontSize: 9, cellPadding: 2 },
+      columnStyles: { 0: { cellWidth: 65, fontStyle: 'bold' } },
+      margin: { left: 14, right: 14 },
+    });
+    y = (doc as any).lastAutoTable.finalY + 12;
+  });
+
+  const safe = projectName.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase() || 'projet';
+  doc.save(`recapitulatif-${safe}.pdf`);
+};

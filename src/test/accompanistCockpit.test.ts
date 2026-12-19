@@ -149,3 +149,25 @@ describe("decisions of a program owner on an application", () => {
     for (const s of ["shortlist", "preparing", "accepted", "rejected", null]) expect(nextApplicationStatuses(s)).toEqual([]);
   });
 });
+
+import { approvedRoles, roleViewAccess } from "@/lib/accompanistCockpit";
+
+describe("role views need an administrator's validation", () => {
+  const roles = [
+    { role_type: "startuper", status: "approved" },
+    { role_type: "mentor", status: "pending" },
+    { role_type: "investor", status: "rejected" },
+  ];
+  it("keeps mentor, investor and incubator views closed until the role is validated", () => {
+    expect(roleViewAccess("mentor", roles, false)).toBe("pending");
+    expect(roleViewAccess("investor", roles, false)).toBe("rejected");
+    expect(roleViewAccess("incubator", roles, false)).toBe("missing");
+    expect(roleViewAccess("mentor", [{ role_type: "mentor", status: "approved" }], false)).toBe("open");
+  });
+  it("opens every view to an administrator", () => {
+    expect(roleViewAccess("incubator", [], true)).toBe("open");
+  });
+  it("lists only validated roles as usable", () => {
+    expect(approvedRoles(roles).map((r) => r.role_type)).toEqual(["startuper"]);
+  });
+});

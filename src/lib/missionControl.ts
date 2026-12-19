@@ -28,6 +28,14 @@ export function upcomingSessions<T extends SessionLike>(sessions: T[], now: Date
 /** Finished sessions, kept apart from the upcoming ones: they feed the health score. */
 export const completedSessionsCount = (sessions: SessionLike[]) => sessions.filter(isCompletedSession).length;
 
+/** Dated feedback a mentor shared after a session, most recent first. */
+export function latestFeedbacks<T extends { mentor_feedback?: string | null; mentor_feedback_at?: string | null }>(sessions: T[], max = 3): T[] {
+  return sessions
+    .filter((s) => (s.mentor_feedback ?? "").trim() && s.mentor_feedback_at)
+    .sort((a, b) => new Date(b.mentor_feedback_at!).getTime() - new Date(a.mentor_feedback_at!).getTime())
+    .slice(0, max);
+}
+
 const STATUS_LABELS: Record<string, string> = {
   pending: "En attente",
   scheduled: "Planifiée",
@@ -129,7 +137,7 @@ export interface Deadline {
 interface DeadlineSources {
   milestones?: Array<{ status?: string | null; due_date?: string | null; title?: string | null }>;
   applications?: Array<{ status?: string | null; next_action_date?: string | null; next_action?: string | null }>;
-  sessions?: Array<SessionLike & { topic?: string | null }>;
+  sessions?: Array<SessionLike & { topic?: string | null; agenda?: string | null }>;
 }
 
 /** Soonest date still to come among open milestones, next actions of open applications and upcoming sessions. */
@@ -144,7 +152,7 @@ export function nextDeadline(src: DeadlineSources, now: Date = new Date()): Dead
     if (a.next_action_date && isOpenApplication(a)) all.push({ kind: "application", date: a.next_action_date, title: a.next_action ?? null });
   }
   for (const s of upcomingSessions(src.sessions ?? [], now)) {
-    all.push({ kind: "session", date: s.scheduled_at!, title: s.topic ?? null });
+    all.push({ kind: "session", date: s.scheduled_at!, title: s.topic ?? s.agenda ?? null });
   }
   const future = all
     .filter((d) => {

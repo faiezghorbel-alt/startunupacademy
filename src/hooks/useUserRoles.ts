@@ -36,10 +36,14 @@ const storeRole = (role: RoleType) => {
   }
 };
 
+export type RoleStatus = "pending" | "approved" | "rejected";
+
 interface RoleRow {
   role_type: RoleType;
   is_primary: boolean;
   activated_at: string;
+  /** Decided by an administrator (startuper is approved at once); the database guards it. */
+  status: RoleStatus;
 }
 
 export const useUserRoles = (userId: string | null) => {
@@ -57,13 +61,15 @@ export const useUserRoles = (userId: string | null) => {
     setLoading(true);
     const { data } = await supabase
       .from("user_role_types" as any)
-      .select("role_type, is_primary, activated_at")
+      .select("role_type, is_primary, activated_at, status")
       .eq("user_id", userId);
     const list = ((data as any) || []) as RoleRow[];
     setRoles(list);
+    // Only a validated role can become the active one.
+    const usable = list.filter(r => r.status === "approved");
     const stored = readStoredRole();
-    const fallback = list.find(r => r.is_primary)?.role_type || list[0]?.role_type || null;
-    const chosen = stored && list.some(r => r.role_type === stored) ? stored : fallback;
+    const fallback = usable.find(r => r.is_primary)?.role_type || usable[0]?.role_type || null;
+    const chosen = stored && usable.some(r => r.role_type === stored) ? stored : fallback;
     setActiveRoleState(chosen);
     setLoading(false);
   }, [userId]);
@@ -99,7 +105,7 @@ export const useUserRoles = (userId: string | null) => {
     await supabase.from("user_role_types" as any).delete()
       .eq("user_id", userId).eq("role_type", role);
     if (activeRole === role) {
-      const fallback = roles.find(r => r.role_type !== role)?.role_type || null;
+      const fallback = roles.find(r => r.role_type !== role && r.status === "approved")?.role_type || null;
       if (fallback) await setActiveRole(fallback);
     }
     await load();
@@ -113,5 +119,7 @@ export const useUserRoles = (userId: string | null) => {
     await load();
   }, [userId, load]);
 
-  return { roles, activeRole, setActiveRole, addRole, removeRole, setPrimary, loading, reload: load };
+  const approved = roles.filter(r => r.status === "approved");
+
+  return { roles, approved, activeRole, setActiveRole, addRole, removeRole, setPrimary, loading, reload: load };
 };

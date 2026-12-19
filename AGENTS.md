@@ -31,3 +31,7 @@
 - Build the role views (src/components/mission-control/views, shared pieces in ViewParts.tsx) on the pure rules at the end of src/lib/accompanistCockpit.ts with texts under `missionControl.views` in fr/ar/en; the incubator view reads applications only through get_owned_program_applications_detailed() and decides them only through set_owned_application_status() (owner of the program or admin, sent statuses, no private notes; allowed changes mirrored by nextApplicationStatuses), never through a wider policy on funding_applications, so founders' drafts and notes stay private.
 - Never gate course content behind an access code: no license-key prompt, hook or admin screen (license_keys and validate_license_key remain in the backend, unused), so courses stay open.
 - Gate shared community reads (community_posts, forum_chat_messages, marketplace forum) with is_community_member() (admin or completed onboarding) plus own rows, so fresh sign-ups cannot read shared spaces.
+- Open mentor/investor/incubator views only via roleViewAccess on user_role_types.status (set by the guard trigger or an admin in RoleRequestsManager), so unvalidated roles stay closed.
+- Keep mentor work in MentorSpace and read sessions from mentor_sessions (mentoring_sessions is retired), so both sides see the same session.
+- Never save a stand-in AI report, verdict or score on failure; show "analyse indisponible", so indicators come from saved inputs.
+- Compute deliverables, team coverage and the summary export in src/lib/founderWorkspace.ts, so screen and export agree.
