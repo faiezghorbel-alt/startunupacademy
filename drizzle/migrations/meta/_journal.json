@@ -85,6 +85,13 @@
       "when": 1797685852761,
       "tag": "0011_role_validation_and_mentor_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797686670268,
+      "tag": "0012_mentor_session_feedback_guard_fix",
+      "breakpoints": true
     }
   ]
 }
