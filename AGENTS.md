@@ -33,5 +33,5 @@
 - Gate shared community reads (community_posts, forum_chat_messages, marketplace forum) with is_community_member() (admin or completed onboarding) plus own rows, so fresh sign-ups cannot read shared spaces.
 - Open mentor/investor/incubator views only via roleViewAccess on user_role_types.status (set by the guard trigger or an admin in RoleRequestsManager), so unvalidated roles stay closed.
 - Keep mentor work in MentorSpace and read sessions from mentor_sessions (mentoring_sessions is retired), so both sides see the same session.
-- Never save a stand-in AI report, verdict or score on failure; show "analyse indisponible", so indicators come from saved inputs.
-- Compute deliverables, team coverage and the summary export in src/lib/founderWorkspace.ts, so screen and export agree.
+- Never save a stand-in AI report, verdict or score on failure, so indicators come from saved inputs.
+- Compute deliverables and the summary export in src/lib/founderWorkspace.ts, so screen and export agree.
