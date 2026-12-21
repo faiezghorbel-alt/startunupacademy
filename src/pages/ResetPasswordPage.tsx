@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 import { useTranslation } from "react-i18next";
 
 const ResetPasswordPage = () => {
@@ -53,7 +53,7 @@ const ResetPasswordPage = () => {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <Card className="backdrop-blur-xl bg-background/95 border-border/50 shadow-2xl">
           <CardHeader className="text-center space-y-4">
-            <img src={logoStartunup} alt="StarTunUp" className="h-12 w-auto mx-auto" />
+            <Logo alt="StarTunUp" className="h-12 w-auto mx-auto" />
             <CardTitle className="text-xl">{t("auth.resetTitle")}</CardTitle>
             <CardDescription>{t("auth.resetDesc")}</CardDescription>
           </CardHeader>

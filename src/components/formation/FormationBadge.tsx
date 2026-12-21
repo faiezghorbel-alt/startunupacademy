@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Award, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 
 type Props = {
   fullName: string;
@@ -91,7 +91,7 @@ const FormationBadge = ({ fullName, formationTitle, quizScore, caseStudyScore, d
       <div ref={badgeRef} className="bg-gradient-to-br from-[hsl(var(--primary)/0.05)] to-[hsl(var(--accent)/0.1)] p-8">
         <div className="text-center space-y-4">
           {/* Logo */}
-          <img src={logoStartunup} alt="STARTUNUP" className="h-12 mx-auto" />
+          <Logo alt="STARTUNUP" className="h-12 mx-auto" />
 
           {/* Award icon */}
           <div className={`w-20 h-20 mx-auto rounded-full bg-gradient-to-br ${level.color} flex items-center justify-center`}>

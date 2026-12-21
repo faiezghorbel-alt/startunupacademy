@@ -929,5 +929,123 @@
       "missingText": "Request this role from your roles page; an administrator will validate it before its view opens.",
       "founderView": "Open my founder view"
     }
+  },
+  "home": {
+    "hero": {
+      "badge": "Incubation · Testing · Support",
+      "title1": "From idea to startup:",
+      "titleHighlight": "incubate, test,",
+      "title2": "and move forward with support",
+      "description": "A 7-step incubation path, tests to check your idea with real customers, and mentors from the Tunisian ecosystem by your side.",
+      "cta": "Start my project",
+      "secondary": "See the path",
+      "exampleLabel": "Illustrative example",
+      "exampleProject": "AgriTN — connected irrigation",
+      "exampleStep": "Step 3 of 7 · Running Lean",
+      "exampleHypotheses": "Validated hypotheses",
+      "exampleInterviews": "Customer interviews",
+      "exampleMentor": "Next session with a mentor",
+      "exampleMentorValue": "Thursday at 10 am",
+      "exampleNext": "Next action: test the price with 5 farmers."
+    },
+    "pillars": {
+      "badge": "The core of the platform",
+      "title": "Three services to move your project forward",
+      "description": "Everything starts from your project: you structure it, confront it with the field, and never move alone.",
+      "items": [
+        {
+          "title": "Incubation path",
+          "desc": "Seven guided steps, from the value proposition to a 12-month action plan.",
+          "points": [
+            "A cockpit that shows the next step",
+            "Deliverables produced at each step",
+            "A project summary you can export as a PDF"
+          ],
+          "cta": "Open my cockpit"
+        },
+        {
+          "title": "Tests and validation",
+          "desc": "Check your hypotheses before investing time and money.",
+          "points": [
+            "Hypotheses, personas and MVP features",
+            "Customer interviews and first-version tests",
+            "Indicators computed from your real results"
+          ],
+          "cta": "Test my idea"
+        },
+        {
+          "title": "Support",
+          "desc": "Mentors and support organisations that follow your progress.",
+          "points": [
+            "Mentor directory and session booking",
+            "Written feedback after each session",
+            "Follow-up shared with your incubator"
+          ],
+          "cta": "Find a mentor"
+        }
+      ]
+    },
+    "journey": {
+      "badge": "The incubation path",
+      "title": "7 steps, in order, nothing forgotten",
+      "description": "Each step builds on the previous one and ends with a concrete deliverable.",
+      "result": "At the end: a structured, tested project, ready to be presented.",
+      "cta": "Start now",
+      "steps": [
+        {
+          "name": "Disruption",
+          "desc": "Clarify your value proposition and what sets you apart."
+        },
+        {
+          "name": "Regulatory",
+          "desc": "Identify the standards, certifications and obligations to meet."
+        },
+        {
+          "name": "Running Lean",
+          "desc": "Build the Lean Canvas and list the critical hypotheses."
+        },
+        {
+          "name": "MVP-Personas",
+          "desc": "Link your target customers to the MVP features."
+        },
+        {
+          "name": "Risks",
+          "desc": "Assess the risks and prepare the responses."
+        },
+        {
+          "name": "Metrics",
+          "desc": "Choose the indicators that measure your progress."
+        },
+        {
+          "name": "Tactical plan",
+          "desc": "Set the roadmap, budget and team for 12 months."
+        }
+      ]
+    },
+    "more": {
+      "title": "And to go further",
+      "description": "Additional services, available when your project needs them.",
+      "items": [
+        {
+          "title": "Funding",
+          "desc": "Programmes, funds and tracking of your applications."
+        },
+        {
+          "title": "Startup Act",
+          "desc": "Label, compliance and ecosystem players."
+        },
+        {
+          "title": "Market Intelligence",
+          "desc": "Analysis of the Tunisian market for your sector."
+        },
+        {
+          "title": "Community",
+          "desc": "Forum, co-founders and startups of the programme."
+        }
+      ],
+      "formationsTitle": "Courses as a support",
+      "formationsDesc": "Design Thinking, Lean Canvas, Growth Hacking and other methods, to follow when a step of the path calls for it.",
+      "formationsCta": "See the courses"
+    }
   }
 }

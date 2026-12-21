@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 
 interface MfaVerificationProps {
   factorId: string;
@@ -54,7 +54,7 @@ const MfaVerification = ({ factorId, onSuccess, onCancel }: MfaVerificationProps
         <Card className="backdrop-blur-xl bg-background/95 border-border/50 shadow-2xl">
           <CardHeader className="text-center space-y-4">
             <motion.div className="flex justify-center" initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200 }}>
-              <img src={logoStartunup} alt="StarTunUp" className="h-16 w-auto" />
+              <Logo alt="StarTunUp" className="h-16 w-auto" />
             </motion.div>
             <div className="flex justify-center">
               <div className="p-3 rounded-full bg-primary/10">

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 import TrustBadge from "@/components/legal/TrustBadge";
 
 const Footer = () => {
@@ -14,7 +14,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="space-y-6">
             <Link to="/" className="inline-block">
-              <img src={logoStartunup} alt="StarTunUp Academy" className="h-16 w-auto" />
+              <Logo alt="StarTunUp Academy" className="h-16 w-auto" />
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               {t("footer.description")}
@@ -48,7 +48,7 @@ const Footer = () => {
             <h4 className="font-semibold text-foreground">{t("footer.contact")}</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
               <li className="flex items-start gap-3"><MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /><span>Tunis, Tunisie</span></li>
-              <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary flex-shrink-0" /><a href="mailto:startunupacademy1@gmail.com" className="hover:text-primary transition-colors">startunupacademy1@gmail.com</a></li>
+              <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary flex-shrink-0" /><a href="mailto:startunupacademy1@gmail.com" className="min-w-0 break-all hover:text-primary transition-colors">startunupacademy1@gmail.com</a></li>
             </ul>
           </div>
         </div>

@@ -1,18 +1,21 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import HeroSection from "@/components/HeroSection";
-import FormationsSection from "@/components/FormationsSection";
+import HomeHero from "@/components/home/HomeHero";
+import HomePillars from "@/components/home/HomePillars";
+import HomeJourney from "@/components/home/HomeJourney";
+import HomeMore from "@/components/home/HomeMore";
 import EcosystemPreview from "@/components/EcosystemPreview";
-import GreenBusinessSection from "@/components/GreenBusinessSection";
 
+/** Home: incubation path, tests and support first; courses come last, as a support. */
 const Index = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <HeroSection />
-        <FormationsSection />
-        <GreenBusinessSection />
+        <HomeHero />
+        <HomePillars />
+        <HomeJourney />
+        <HomeMore />
         <EcosystemPreview />
       </main>
       <Footer />

@@ -971,5 +971,123 @@
       "missingText": "Demandez ce rôle depuis la page de vos rôles ; un administrateur le validera avant l'ouverture de sa vue.",
       "founderView": "Ouvrir ma vue porteur de projet"
     }
+  },
+  "home": {
+    "hero": {
+      "badge": "Incubation · Tests · Accompagnement",
+      "title1": "De l'idée à la startup :",
+      "titleHighlight": "incubez, testez,",
+      "title2": "avancez accompagné",
+      "description": "Un parcours d'incubation en 7 étapes, des tests pour vérifier votre idée auprès de vrais clients, et des mentors de l'écosystème tunisien à vos côtés.",
+      "cta": "Démarrer mon projet",
+      "secondary": "Voir le parcours",
+      "exampleLabel": "Exemple illustratif",
+      "exampleProject": "AgriTN — irrigation connectée",
+      "exampleStep": "Étape 3 sur 7 · Running Lean",
+      "exampleHypotheses": "Hypothèses validées",
+      "exampleInterviews": "Entretiens clients",
+      "exampleMentor": "Prochaine session avec un mentor",
+      "exampleMentorValue": "Jeudi à 10 h",
+      "exampleNext": "Prochaine action : tester le prix auprès de 5 agriculteurs."
+    },
+    "pillars": {
+      "badge": "L'essentiel de la plateforme",
+      "title": "Trois services pour faire avancer votre projet",
+      "description": "Tout part de votre projet : vous le structurez, vous le confrontez au terrain, et vous n'avancez jamais seul.",
+      "items": [
+        {
+          "title": "Parcours d'incubation",
+          "desc": "Sept étapes guidées, de la proposition de valeur au plan d'action sur 12 mois.",
+          "points": [
+            "Un cockpit qui indique la prochaine étape",
+            "Des livrables produits à chaque étape",
+            "Un récapitulatif du projet à exporter en PDF"
+          ],
+          "cta": "Ouvrir mon cockpit"
+        },
+        {
+          "title": "Tests et validation",
+          "desc": "Vérifiez vos hypothèses avant d'investir du temps et de l'argent.",
+          "points": [
+            "Hypothèses, personas et fonctionnalités du MVP",
+            "Entretiens clients et tests de la première version",
+            "Indicateurs calculés à partir de vos résultats réels"
+          ],
+          "cta": "Tester mon idée"
+        },
+        {
+          "title": "Accompagnement",
+          "desc": "Des mentors et des structures d'appui qui suivent votre progression.",
+          "points": [
+            "Annuaire de mentors et réservation de sessions",
+            "Retours écrits après chaque session",
+            "Suivi partagé avec votre incubateur"
+          ],
+          "cta": "Trouver un mentor"
+        }
+      ]
+    },
+    "journey": {
+      "badge": "Le parcours d'incubation",
+      "title": "7 étapes, dans l'ordre, sans rien oublier",
+      "description": "Chaque étape s'appuie sur la précédente et se termine par un livrable concret.",
+      "result": "À l'arrivée : un projet structuré, testé et prêt à être présenté.",
+      "cta": "Commencer",
+      "steps": [
+        {
+          "name": "Disruption",
+          "desc": "Préciser votre proposition de valeur et ce qui vous distingue."
+        },
+        {
+          "name": "Réglementaire",
+          "desc": "Repérer les normes, certifications et obligations à respecter."
+        },
+        {
+          "name": "Running Lean",
+          "desc": "Construire le Lean Canvas et lister les hypothèses critiques."
+        },
+        {
+          "name": "MVP-Personas",
+          "desc": "Relier vos clients cibles aux fonctionnalités du MVP."
+        },
+        {
+          "name": "Risques",
+          "desc": "Évaluer les risques et préparer les réponses."
+        },
+        {
+          "name": "Métriques",
+          "desc": "Choisir les indicateurs qui mesurent vos progrès."
+        },
+        {
+          "name": "Plan tactique",
+          "desc": "Fixer la feuille de route, le budget et l'équipe sur 12 mois."
+        }
+      ]
+    },
+    "more": {
+      "title": "Et pour aller plus loin",
+      "description": "Des services complémentaires, disponibles quand votre projet en a besoin.",
+      "items": [
+        {
+          "title": "Financement",
+          "desc": "Programmes, fonds et suivi de vos candidatures."
+        },
+        {
+          "title": "Startup Act",
+          "desc": "Label, conformité et acteurs de l'écosystème."
+        },
+        {
+          "title": "Market Intelligence",
+          "desc": "Analyse du marché tunisien pour votre secteur."
+        },
+        {
+          "title": "Communauté",
+          "desc": "Forum, co-fondateurs et startups du programme."
+        }
+      ],
+      "formationsTitle": "Des formations en appui",
+      "formationsDesc": "Design Thinking, Lean Canvas, Growth Hacking et d'autres méthodes, à suivre quand une étape du parcours le demande.",
+      "formationsCta": "Voir les formations"
+    }
   }
 }

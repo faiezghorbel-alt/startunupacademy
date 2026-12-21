@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 
 /** About page. Every text is one the site already shows (home hero, footer); nothing is invented here. */
 const AboutPage = () => {
@@ -14,7 +14,7 @@ const AboutPage = () => {
       <Header />
       <main className="flex-1 container max-w-3xl py-12 md:py-16 pb-24 space-y-10">
         <header className="space-y-5">
-          <img src={logoStartunup} alt="StarTunUp Academy" className="h-16 w-auto" />
+          <Logo alt="StarTunUp Academy" className="h-16 w-auto" />
           <p className="text-sm font-medium text-primary">{t("hero.badge")}</p>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">{t("footer.about")} — StarTunUp Academy</h1>
           <p className="text-lg text-muted-foreground leading-relaxed">{t("footer.description")}</p>

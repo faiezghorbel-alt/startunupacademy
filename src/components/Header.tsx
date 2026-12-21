@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 import { useAuth } from "@/hooks/useAuth";
 import { useFounderStage } from "@/hooks/useFounderStage";
 import {
@@ -153,7 +153,7 @@ const Header = () => {
       <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
         <div className="container flex h-16 items-center justify-between gap-2">
           <Link to="/" className="flex shrink-0 items-center" aria-label="StarTunUp Academy">
-            <img src={logoStartunup} alt="StarTunUp Academy" className="h-10 w-auto" />
+            <Logo alt="StarTunUp Academy" className="h-10 w-auto" />
           </Link>
 
           {/* Desktop: 4 main entries */}

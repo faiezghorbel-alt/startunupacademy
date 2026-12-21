@@ -9,7 +9,7 @@
 - Follow the 60/30/10 design balance: neutral surfaces (light #F8FAFC, dark #0B1120; cards #FFFFFF/#111827 with subtle 1px borders), institutional midnight blue/deep indigo structure, and coral/Tunisian terracotta exclusively for primary CTAs and active states; implement colors with semantic tokens.
 - Use pole colors only for badges and accent lines: indigo for Academy, emerald for Green Business and validated states, amber/gold for Startup Act and legal, cyan/violet for AI and Market Intelligence; keep the main visual hierarchy consistent.
 - Use logical Tailwind direction utilities (ms/me/ps/pe/start/end), never ml/mr/left/right, and verify Arabic dir="rtl" through LanguageSync.tsx, so layouts support RTL.
-- Use only src/assets/logo_startunup_new.png for the logo; never import logo_startunup.png, so branding remains consistent.
+- Show the logo only through src/components/Logo.tsx (light/dark art in src/assets/logo), so every screen follows the theme.
 - Style primary CTAs and active progress with the `cta` token (Button `variant="default"`, Progress); keep shadcn `accent` as the neutral hover/focus surface and use `gold` for decorative highlights, so coral stays within the 10% action budget.
 - Style pole badges and side lines with the `pole-*` tokens (Badge variants `academy`/`green`/`legal`/`ai`, `.pole-line-*`) and chart/gauge states with `status-*` tokens, so they stay AA-contrast in both themes.
 - Give every item of JOURNEY_NAV and ACADEMY_NAV (one merged Académie menu) a `kind` of A, P or O and show it only with KindBadge / KindLegend (src/components/navigation/KindBadge.tsx; enforced by src/test/navConfig.test.ts), so the nature of a content reads the same everywhere.

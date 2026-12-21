@@ -31,7 +31,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import AdminProjectsList from "@/components/admin/AdminProjectsList";
 import AdminOverviewDashboard from "@/components/admin/AdminOverviewDashboard";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 import StrategicAccessManager from "@/components/admin/StrategicAccessManager";
 import AccountsManager from "@/components/admin/AccountsManager";
 import FundingProgramsManager from "@/components/admin/FundingProgramsManager";
@@ -276,7 +276,7 @@ const AdminDashboard = () => {
         <div className="container flex items-center justify-between h-16">
           <div className="flex items-center gap-4">
             <Link to="/" className="flex items-center gap-2">
-              <img src={logoStartunup} alt="StarTunUp Academy" className="h-8 w-auto" />
+              <Logo alt="StarTunUp Academy" className="h-8 w-auto" />
             </Link>
             <div className="h-6 w-px bg-border" />
             <div className="flex items-center gap-2 text-amber-500">

@@ -68,3 +68,8 @@
 - Not checked: with real saved records (sessions, feedback, team) — checked signed in with sample data; guards and admin screen checked on the real database.
 - Not done: /partenaires kept (it opens the directory on its partners filter); schema validation only added to the session request and the team sheet, other forms keep their own checks; Lean Canvas Lab drafts stay on the device; the three Lean Canvas contents were not merged; unsourced figures (FractionalExecutives, EcosystemPreview) left; self-declared course completion still opens the Strategic Pole; mentor_notes remain readable by the founder through the session row; about 600 `any` and 135 files with left/right classes remain.
 
+
+## Logo and home page (21/12)
+- Completed: light and dark logo created by the agent, Logo component in the 9 screens, lighter icons and favicon, index.html and manifest, home page centred on incubation, tests and mentoring (fr/en/ar); checked in light and dark at 1280, 1024 and 375 px in French.
+- Not done: no public/sw.js to bump (offline file is generated at each publication); share image left to the automatic preview until the site has a public address.
+- Not checked: home page in Arabic and English, badge PDF export, icons on an installed device.

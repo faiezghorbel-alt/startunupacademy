@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import logoStartunup from "@/assets/logo_startunup_new.png";
+import Logo from "@/components/Logo";
 import { z } from "zod";
 
 const emailSchema = z.string().trim().email({ message: "Email invalide" }).max(255);
@@ -186,7 +186,7 @@ const AdminAuthPage = () => {
               transition={{ type: "spring", stiffness: 200 }}
             >
               <div className="relative">
-                <img src={logoStartunup} alt="StarTunUp Academy" className="h-16 w-auto" />
+                <Logo alt="StarTunUp Academy" className="h-16 w-auto" />
                 <div className="absolute -top-2 -right-2 w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
                   <Shield className="h-4 w-4 text-white" />
                 </div>
