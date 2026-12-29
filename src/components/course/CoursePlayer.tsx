@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Clock, Download, RefreshCcw, Trophy } from "lucide-react";
 import Header from "@/components/Header";
@@ -24,7 +24,7 @@ const MOMENTS = [
 ];
 const CHALLENGE = "defi";
 
-const CoursePlayer = ({ course }: { course: Course }) => {
+const CoursePlayer = ({ course, resources, related }: { course: Course; resources?: ReactNode; related?: { title: string; href: string } }) => {
   const [params, setParams] = useSearchParams();
   const { user } = useAuth();
   const workbook = useCourseWorkbook(course.slug);
@@ -96,6 +96,11 @@ const CoursePlayer = ({ course }: { course: Course }) => {
                   <Button size="lg" onClick={() => go(filled ? resume?.id ?? CHALLENGE : course.steps[0].id)}>
                     {filled ? "Reprendre" : "Commencer"} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
                   </Button>
+                  {related && (
+                    <Link to={related.href} className="ms-4 inline-flex items-center gap-2 py-3 text-sm text-white/90 underline underline-offset-4">
+                      {related.title} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                    </Link>
+                  )}
                 </div>
                 <img src={course.steps[0].image} alt="" className="hidden w-full max-w-md justify-self-end rounded-2xl shadow-2xl lg:block" />
               </div>
@@ -186,6 +191,12 @@ const CoursePlayer = ({ course }: { course: Course }) => {
                 </div>
                 <p className="mt-6 text-xs text-muted-foreground">{course.source}</p>
               </section>
+              {resources && (
+                <section aria-labelledby="course-tools">
+                  <h2 id="course-tools" className="mb-4 text-xl font-bold">Outils pour passer à l’action</h2>
+                  {resources}
+                </section>
+              )}
             </div>
           </>
         ) : (

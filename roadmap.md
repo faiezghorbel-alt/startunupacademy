@@ -83,3 +83,8 @@
 - Not done: success is not shown in the founder cockpit; workshop answers are not in the personal-data export (existing function left unchanged).
 - Known limits: the score is computed on the learner's device; Arabic typed text does not render in the PDF workbook.
 
+
+## Lean Canvas / Running Lean et Scaling Lean
+- Terminé : deux parcours de cinq étapes à partir des ouvrages fournis, ateliers itératifs et défi final unique de dix décisions chacun, outils existants préservés.
+- Vérifié : navigation, carnets distincts sauvegardés/rechargés et versions, PDF carnet/attestation, défis réussis avec enregistrement simulé sans créer de fausse certification ; mobile 375 px, 889 px, ordinateur 1280 px, clair/sombre ; 80 tests passent.
+- Limites conservées du modèle Effectuation : français seulement, score calculé sur l’appareil, arabe non pris en charge dans les PDF, carnets non intégrés à l’export des données personnelles et réussites non affichées dans le cockpit.

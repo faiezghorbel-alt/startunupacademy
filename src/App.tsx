@@ -22,6 +22,7 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminAuthPage = lazy(() => import("./pages/AdminAuthPage"));
 const DesignThinkingPage = lazy(() => import("./pages/DesignThinkingPage"));
 const LeanCanvasPage = lazy(() => import("./pages/LeanCanvasPage"));
+const ScalingLeanPage = lazy(() => import("./pages/ScalingLeanPage"));
 const GrowthHackingPage = lazy(() => import("./pages/GrowthHackingPage"));
 const BusinessModelPage = lazy(() => import("./pages/BusinessModelPage"));
 const StartupMarketingPage = lazy(() => import("./pages/StartupMarketingPage"));
@@ -98,6 +99,7 @@ const App = () => (
           <Route path="/formations" element={<FormationsPage />} />
           <Route path="/formation/design-thinking" element={<DesignThinkingPage />} />
           <Route path="/formation/lean-canvas" element={<LeanCanvasPage />} />
+          <Route path="/formation/scaling-lean" element={<ScalingLeanPage />} />
           <Route path="/formation/growth-hacking" element={<GrowthHackingPage />} />
           <Route path="/formation/business-model" element={<BusinessModelPage />} />
           <Route path="/formation/bm-comparison" element={<BMComparisonPage />} />

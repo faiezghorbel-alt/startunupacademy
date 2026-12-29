@@ -77,6 +77,7 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
     pole: "green",
     items: [
       { to: "/formation/growth-hacking", title: "Growth Hacking", desc: "Acquisition et rétention", kind: "A" },
+      { to: "/formation/scaling-lean", title: "Scaling Lean", desc: "Traction et expérimentation", kind: "A" },
       { to: "/formation/croissance", title: "Croissance & métriques", desc: "86 KPIs, heatmap", kind: "A" },
       { to: "/formation/startup-marketing", title: "Marketing des startups", desc: "Positionnement", kind: "A" },
       { to: "/financement", title: "Financement", desc: "Programmes et fonds", kind: "P" },
@@ -90,7 +91,7 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
 /** Académie menu, second part: catalogue and resources that belong to no single stage. */
 export const ACADEMY_NAV: NavItem[] = [
   { to: "/formations", title: "Formations, parcours & quiz", desc: "Catalogue complet", kind: "A" },
-  { to: "/formation/lean-canvas", title: "Lean Canvas", desc: "Formation", kind: "A" },
+  { to: "/formation/lean-canvas", title: "Lean Canvas / Running Lean", desc: "Modèle et validation", kind: "A" },
   { to: "/formation/ai-business", title: "IA & Business", desc: "Formation", kind: "A" },
   { to: "/startups", title: "Fondements & glossaire", desc: "Vocabulaire startup", kind: "A" },
   { to: "/knowledge", title: "Ressources téléchargeables", desc: "Base de connaissances", kind: "A" },

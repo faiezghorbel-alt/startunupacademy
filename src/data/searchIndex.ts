@@ -14,7 +14,8 @@ export interface SearchResult {
 // Slide-based imports
 import { fondementsSlidesData, businessGrowthSlidesData, metricsSlidesData } from './designThinkingSlidesData';
 import { studentStartupLabSlidesData } from './studentStartupLabSlidesData';
-import { LEAN_CANVAS_SLIDES } from './leanCanvasSlidesData';
+import { leanCanvasCourse } from './courses/leanCanvas';
+import { scalingLeanCourse } from './courses/scalingLean';
 import { growthHackingSlides } from './growthHackingSlidesData';
 import { MARKETING_SLIDES } from './startupMarketingSlidesData';
 import { platformStrategySlidesData } from './platformStrategySlidesData';
@@ -43,7 +44,8 @@ const slideSources: { slides: any[]; formation: string; href: string }[] = [
   { slides: businessGrowthSlidesData, formation: 'Design Thinking - Growth', href: '/formation/design-thinking' },
   { slides: metricsSlidesData, formation: 'Design Thinking - Metrics', href: '/formation/design-thinking' },
   { slides: studentStartupLabSlidesData, formation: 'Student Startup Lab', href: '/startups' },
-  { slides: LEAN_CANVAS_SLIDES, formation: 'Lean Canvas', href: '/formation/lean-canvas' },
+  { slides: leanCanvasCourse.steps.map((s) => ({ title: s.title, module: s.principle, content: [s.essential.idea, ...s.essential.points, s.story.name] })), formation: 'Lean Canvas / Running Lean', href: '/formation/lean-canvas' },
+  { slides: scalingLeanCourse.steps.map((s) => ({ title: s.title, module: s.principle, content: [s.essential.idea, ...s.essential.points, s.story.name] })), formation: 'Scaling Lean', href: '/formation/scaling-lean' },
   { slides: growthHackingSlides, formation: 'Growth Hacking', href: '/formation/growth-hacking' },
   { slides: MARKETING_SLIDES, formation: 'Marketing Startups', href: '/formation/startup-marketing' },
   { slides: platformStrategySlidesData, formation: 'Platform Strategy', href: '/formation/platform-strategy' },

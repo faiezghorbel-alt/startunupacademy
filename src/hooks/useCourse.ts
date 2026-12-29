@@ -16,7 +16,7 @@ type Pending = { userId: string; projectKey: string; data: WorkbookData };
 
 /** The learner's workshop answers, one workbook per course and active project. */
 export function useCourseWorkbook(slug: string) {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { active, loading: projectLoading } = useProjectContext();
   const queryClient = useQueryClient();
   const userId = user?.id ?? null;
@@ -46,7 +46,7 @@ export function useCourseWorkbook(slug: string) {
   const timer = useRef<number>();
   const data = draft?.scope === scope ? draft.data : query.data ?? emptyWorkbook();
   // Signed-in learners must not type before their saved answers arrive.
-  const ready = !userId || query.isSuccess;
+  const ready = !authLoading && (!userId || query.isSuccess);
 
   const flush = useCallback(async () => {
     window.clearTimeout(timer.current);
