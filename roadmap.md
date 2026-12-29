@@ -93,3 +93,8 @@
 - Terminé : parcours de sept étapes en 3 temps à partir de six ouvrages, calcul du seuil d’équilibre, défi final unique de quatorze décisions, anciens supports et bibliothèque de modèles conservés.
 - Vérifié : 375 et 889 px sans débordement, carnet sauvegardé/rechargé, défi réussi avec enregistrement simulé, carnet PDF téléchargé ; 83 tests passent.
 - Limites inchangées : français seulement, score calculé sur l’appareil, arabe non pris en charge dans les PDF.
+
+## Calculateur Scaling Lean par modèle, phase et écosystème
+- Terminé : 13 modèles, 9 écosystèmes, 3 phases avec métrique prioritaire, calculateurs dédiés, objectif personnel ; phase et secteur repris du projet actif ; visible aussi dans Croissance.
+- Vérifié : tous les modèles et métriques ouverts, 375 et 695 px sans débordement, calculs testés (88 tests).
+- Non vérifié : préremplissage avec un projet enregistré réel. Recommandations par écosystème rédigées par l’agent, à valider ; repères chiffrés non sourcés conservés pour les six anciens types.
