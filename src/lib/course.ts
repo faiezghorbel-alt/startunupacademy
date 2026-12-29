@@ -16,6 +16,12 @@ export interface WorkshopField {
   kind?: "text" | "number";
 }
 
+export interface Deepening {
+  method: string[];
+  example: string;
+  checks: string[];
+}
+
 export interface CourseStep {
   id: string;
   principle: string;
@@ -25,6 +31,8 @@ export interface CourseStep {
   image: string;
   essential: { idea: string; points: string[]; diagram: Diagram; mistake: string; remember: string };
   story: { name: string; context: string; moves: string[]; lesson: string; yourTurn: string };
+  /** Method, worked example and checks, attached from src/data/courses/deepening. */
+  deep?: Deepening;
   /** Formulas explained with a worked example, then offered as calculators in the workshop. */
   metrics?: MetricId[];
   workshop: {
@@ -51,7 +59,7 @@ export interface Course {
   title: string;
   tagline: string;
   /** Pole colour of the badges; Academy when absent. */
-  pole?: "academy" | "green";
+  pole?: "academy" | "green" | "legal" | "ai";
   source: string;
   /** Online references behind the course. */
   links?: { label: string; url: string }[];

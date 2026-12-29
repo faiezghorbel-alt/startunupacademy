@@ -1,0 +1,185 @@
+import type { Course } from "@/lib/course";
+import { ADAPTED_SOURCE, courseImage, q } from "./shared";
+
+export const bmComparisonCourse: Course = {
+  slug: "bm-comparison",
+  title: "BMC ou Lean Canvas",
+  tagline: "Deux outils, deux philosophies : savoir lequel sert votre situation et quand passer de l’un à l’autre.",
+  source: ADAPTED_SOURCE,
+  steps: [
+    {
+      id: "architecte",
+      principle: "L’architecte : BMC",
+      title: "Décrire et exécuter un modèle",
+      minutes: 30,
+      chapters: "Business Model Canvas",
+      image: courseImage("bmc-architecte"),
+      essential: {
+        idea: "Le Business Model Canvas décrit un modèle d’affaires complet en neuf blocs, surtout utile quand le marché est connu.",
+        points: [
+          "Destiné aux entreprises établies ou aux projets sur des marchés connus.",
+          "Accent sur la construction, l’exécution et l’optimisation.",
+          "Il met en avant partenaires, activités, ressources et relations clients.",
+          "Question centrale : comment bien mettre en œuvre ce plan ?",
+        ],
+        diagram: { type: "flow", nodes: ["Segments", "Proposition de valeur", "Canaux et relations", "Activités, ressources, partenaires", "Coûts et revenus"] },
+        mistake: "Détailler partenaires et ressources d’un produit dont personne n’a encore confirmé le besoin.",
+        remember: "Le BMC sert à organiser et optimiser ce qu’on comprend déjà.",
+      },
+      story: {
+        name: "Exemple fictif : une imprimerie qui se développe",
+        context: "L’imprimerie de Hédi existe depuis dix ans et ajoute la vente en ligne.",
+        moves: [
+          "Les clients et les produits sont connus.",
+          "Le BMC montre les nouvelles activités : commandes en ligne et livraison.",
+          "Les partenaires : transporteur et plateforme de paiement.",
+          "La structure des coûts est revue avant d’investir.",
+        ],
+        lesson: "Quand le marché est connu, on optimise l’exécution.",
+        yourTurn: "Qu’est-ce qui est déjà prouvé dans votre activité ?",
+      },
+      workshop: {
+        goal: "Listez ce que vous savez déjà.",
+        fields: [
+          { id: "proven", label: "Ce qui est prouvé", placeholder: "Clients, ventes, coûts observés" },
+          { id: "execution", label: "Activités, ressources et partenaires clés", placeholder: "Ce qu’il faut bien faire" },
+        ],
+      },
+    },
+    {
+      id: "explorateur",
+      principle: "L’explorateur : Lean Canvas",
+      title: "Découvrir sous forte incertitude",
+      minutes: 30,
+      chapters: "Lean Canvas",
+      image: courseImage("bmc-explorateur"),
+      essential: {
+        idea: "Le Lean Canvas sert aux startups et aux environnements très incertains : découvrir, tester, itérer vite.",
+        points: [
+          "Accent sur la validation des hypothèses et des risques.",
+          "Il commence par le problème, puis la solution.",
+          "Il ajoute les indicateurs clés et l’avantage injuste.",
+          "Il privilégie l’apprentissage plutôt que la description.",
+        ],
+        diagram: { type: "flow", nodes: ["Problème", "Segments", "Solution", "Indicateurs", "Avantage injuste"], loop: "Réviser après chaque test" },
+        mistake: "Traiter le Lean Canvas comme une description définitive.",
+        remember: "Chaque case est une hypothèse à tester.",
+      },
+      story: {
+        name: "Exemple fictif : une idée d’application agricole",
+        context: "Salma veut alerter les agriculteurs sur l’irrigation.",
+        moves: [
+          "Le problème est supposé, pas encore observé.",
+          "Elle écrit sur un Lean Canvas ses trois hypothèses de problème.",
+          "Elle interroge des agriculteurs avant de développer.",
+          "Le canevas change après les entretiens.",
+        ],
+        lesson: "Sous incertitude, on cherche d’abord à apprendre.",
+        yourTurn: "Quelle case de votre canevas est la plus fragile ?",
+      },
+      workshop: {
+        goal: "Écrivez vos hypothèses principales.",
+        fields: [
+          { id: "problems", label: "Les problèmes supposés", placeholder: "Trois maximum" },
+          { id: "riskiest", label: "L’hypothèse la plus risquée et son test", placeholder: "Nous croyons… ; nous vérifions en…" },
+        ],
+      },
+    },
+    {
+      id: "blocs",
+      principle: "4 changements, 5 communs",
+      title: "Comparer bloc par bloc",
+      minutes: 30,
+      chapters: "Analyse bloc par bloc",
+      image: courseImage("bmc-blocs"),
+      essential: {
+        idea: "Le Lean Canvas remplace quatre blocs du BMC et en conserve cinq, essentiels à toute maturité.",
+        points: [
+          "Partenaires clés → Problème.",
+          "Activités clés → Solution.",
+          "Ressources clés → Indicateurs clés.",
+          "Relations clients → Avantage injuste.",
+          "Communs : segments, proposition de valeur, canaux, structure de coûts, sources de revenus.",
+        ],
+        diagram: { type: "compare", left: { title: "BMC", items: ["Partenaires clés", "Activités clés", "Ressources clés", "Relations clients"] }, right: { title: "Lean Canvas", items: ["Problème", "Solution", "Indicateurs clés", "Avantage injuste"] } },
+        mistake: "Penser que les revenus et les coûts n’ont pas leur place en phase d’exploration.",
+        remember: "On échange la question « qui nous aide ? » contre « quel problème résolvons-nous ? ».",
+      },
+      story: {
+        name: "Exemple fictif : le même projet sur deux canevas",
+        context: "Salma remplit les deux pour comparer.",
+        moves: [
+          "Le BMC l’oblige à nommer des partenaires qu’elle n’a pas.",
+          "Le Lean Canvas l’oblige à écrire le problème et ses mesures.",
+          "Les cinq blocs communs sont recopiés tels quels.",
+          "Elle choisit le Lean Canvas pour cette phase.",
+        ],
+        lesson: "L’outil dirige votre attention : choisissez celui qui montre vos risques.",
+        yourTurn: "Quel bloc vous force à affronter une vraie question ?",
+      },
+      workshop: {
+        goal: "Comparez sur votre projet.",
+        fields: [
+          { id: "common", label: "Les cinq blocs communs", placeholder: "Une ligne chacun" },
+          { id: "different", label: "Les quatre blocs qui changent", placeholder: "Version BMC ou Lean, et pourquoi" },
+        ],
+      },
+    },
+    {
+      id: "choisir",
+      principle: "Guide de choix",
+      title: "Choisir selon le cycle de vie",
+      minutes: 30,
+      chapters: "Guide décisionnel et cycle de vie",
+      image: courseImage("bmc-choisir"),
+      essential: {
+        idea: "La bonne question : le problème que vous résolvez est-il bien défini et validé ?",
+        points: [
+          "Non : priorité à la validation du problème et de la solution, avec le Lean Canvas.",
+          "Oui : priorité à l’exécution et à la structure, avec le BMC.",
+          "Le passage se fait quand la recherche devient croissance.",
+          "Le risque change avec le temps : la certitude augmente, les questions changent.",
+        ],
+        diagram: { type: "flow", nodes: ["Validation du problème", "Test de la solution", "Mesure", "Stratégie", "Optimisation"] },
+        mistake: "Garder le même outil par habitude alors que la situation a changé.",
+        remember: "Lean Canvas pour chercher, BMC pour construire.",
+      },
+      story: {
+        name: "Exemple fictif : la bascule de Salma",
+        context: "Six mois plus tard, des agriculteurs paient chaque mois.",
+        moves: [
+          "Le problème et la solution sont confirmés.",
+          "Les nouvelles questions : distributeurs, installation, support.",
+          "Elle passe au BMC pour organiser la croissance.",
+          "Elle garde un Lean Canvas pour chaque nouveau segment.",
+        ],
+        lesson: "Les deux outils peuvent cohabiter sur des périmètres différents.",
+        yourTurn: "Qu’est-ce qui vous ferait passer d’un canevas à l’autre ?",
+      },
+      workshop: {
+        goal: "Décidez et justifiez.",
+        fields: [
+          { id: "validated", label: "Problème validé ? Avec quelles preuves ?", placeholder: "Oui / non, et pourquoi" },
+          { id: "tool", label: "Mon canevas pour les trois prochains mois", placeholder: "BMC ou Lean, et la raison" },
+          { id: "switch", label: "Mon signal de changement", placeholder: "Je passerai à l’autre quand…" },
+        ],
+      },
+    },
+  ],
+  scenarios: [
+    q("a1", "architecte", "Une entreprise établie prépare une nouvelle gamme pour ses clients actuels. Outil conseillé ?", ["BMC", "Aucun", "Lean Canvas obligatoirement"], 0, "Le marché est connu : on structure l’exécution."),
+    q("a2", "architecte", "Que met surtout en avant le BMC ?", ["Partenaires, activités, ressources et relations", "Le problème et l’avantage injuste", "Le design du logo"], 0, "Ce sont ses blocs d’exécution."),
+    q("e1", "explorateur", "Vous ne savez pas si le problème existe. Outil ?", ["Lean Canvas", "Business plan de cinq ans", "BMC détaillé"], 0, "La priorité est d’apprendre."),
+    q("e2", "explorateur", "Comment traiter les cases d’un Lean Canvas ?", ["Comme des faits acquis", "Comme des hypothèses à tester", "Comme une présentation commerciale"], 1, "Elles évoluent avec les preuves."),
+    q("b1", "blocs", "Que remplace le bloc « Problème » ?", ["Partenaires clés", "Sources de revenus", "Segments de clients"], 0, "Première des quatre transformations."),
+    q("b2", "blocs", "Quel bloc reste commun aux deux canevas ?", ["Avantage injuste", "Proposition de valeur", "Ressources clés"], 1, "Elle reste essentielle."),
+    q("b3", "blocs", "Quel bloc remplace « Ressources clés » ?", ["Indicateurs clés", "Solution", "Canaux"], 0, "Mesurer guide la validation."),
+    q("c1", "choisir", "Des clients paient chaque mois et il faut organiser la distribution. Que faire ?", ["Passer au BMC pour structurer", "Recommencer les entretiens de zéro", "Ne rien écrire"], 0, "On passe de chercher à construire."),
+    q("c2", "choisir", "Vous visez un nouveau segment inconnu avec un produit existant. Que faire ?", ["Un Lean Canvas pour ce segment", "Le BMC actuel suffit", "Baisser le prix"], 0, "La nouvelle incertitude se teste."),
+    q("c3", "choisir", "Quelle est la première question du guide de choix ?", ["Le problème est-il défini et validé ?", "Combien de salariés avez-vous ?", "Quelle est votre couleur de marque ?"], 0, "Elle oriente vers l’un ou l’autre."),
+  ],
+  further: [
+    { title: "La comparaison complète", chapter: "Supports d’origine", idea: "Le tableau bloc par bloc et le guide décisionnel interactif." },
+    { title: "Aller plus loin", chapter: "Académie", idea: "Le parcours Business Model et le parcours Lean Canvas détaillent chaque outil." },
+  ],
+};

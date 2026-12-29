@@ -106,3 +106,11 @@
 - Terminé : /formation/metriques-croissance, 7 étapes, formules avec exemple et calculateurs, listes data room et cap table (CSV), défi final de 14 décisions.
 - Vérifié : 375 et 695 px sans débordement, carnet et défi avec écritures simulées, PDF, téléchargements ; 97 tests.
 - Limites : français seulement ; exemples fictifs ; seuils de praticiens à valider ; Notion via import CSV, pas de connexion directe.
+
+## Académie : économie circulaire, modèle en 3 temps partout, enrichissement (29/12)
+- [x] Formation Économie circulaire : /formation/economie-circulaire, 7 étapes, 14 décisions.
+- [x] 11 anciennes formations au modèle en 3 temps, supports d'origine conservés (?vue=supports ; le diagnostic reste sur /c-chief).
+- [x] Toutes les formations enrichies (méthode pas à pas, exemple travaillé, points à vérifier).
+- [x] Diapositives en 3 temps (18 formations) avec téléchargement PDF.
+- Vérifié : 12 nouvelles pages et illustrations, diapositives à 695 et 375 px, PDF, supports d'origine, défi avec enregistrement simulé ; 151 tests.
+- Limites : français seulement ; diapositives PDF sans images ; contenus et exemples à relire ; « Croissance & métriques » (tableaux de 86 indicateurs) laissée telle quelle.

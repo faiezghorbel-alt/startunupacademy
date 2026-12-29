@@ -20,25 +20,18 @@ import OfflineIndicator from "./components/OfflineIndicator";
 // Pages load on demand, so their course and data files are only downloaded when the page opens.
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminAuthPage = lazy(() => import("./pages/AdminAuthPage"));
-const DesignThinkingPage = lazy(() => import("./pages/DesignThinkingPage"));
 const LeanCanvasPage = lazy(() => import("./pages/LeanCanvasPage"));
 const ScalingLeanPage = lazy(() => import("./pages/ScalingLeanPage"));
-const GrowthHackingPage = lazy(() => import("./pages/GrowthHackingPage"));
 const BusinessModelPage = lazy(() => import("./pages/BusinessModelPage"));
 const GreenBusinessPage = lazy(() => import("./pages/GreenBusinessPage"));
 const GrowthMetricsPage = lazy(() => import("./pages/GrowthMetricsPage"));
-const StartupMarketingPage = lazy(() => import("./pages/StartupMarketingPage"));
 const EcosystemPage = lazy(() => import("./pages/EcosystemPage"));
 const StartupsPage = lazy(() => import("./pages/StartupsPage"));
-const OperatingModelPage = lazy(() => import("./pages/OperatingModelPage"));
 const CChiefPage = lazy(() => import("./pages/CChiefPage"));
+const AcademyCoursePage = lazy(() => import("./pages/AcademyCoursePage"));
 const FormationsPage = lazy(() => import("./pages/FormationsPage"));
-const BMComparisonPage = lazy(() => import("./pages/BMComparisonPage"));
 const CroissancePage = lazy(() => import("./pages/CroissancePage"));
-const MentalModelsPage = lazy(() => import("./pages/MentalModelsPage"));
 const EffectuationPage = lazy(() => import("./pages/EffectuationPage"));
-const PlatformStrategyPage = lazy(() => import("./pages/PlatformStrategyPage"));
-const StartupMontagePage = lazy(() => import("./pages/StartupMontagePage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
 const CommunityPage = lazy(() => import("./pages/CommunityPage"));
 const ForumPage = lazy(() => import("./pages/ForumPage"));
@@ -50,12 +43,10 @@ const IncubationProject = lazy(() => import("./pages/IncubationProject"));
 const TestDetail = lazy(() => import("./pages/TestDetail"));
 const KnowledgeBase = lazy(() => import("./pages/KnowledgeBase"));
 const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
-const DisciplinedEntrepreneurshipPage = lazy(() => import("./pages/DisciplinedEntrepreneurshipPage"));
 const LeanCanvasLabPage = lazy(() => import("./pages/LeanCanvasLabPage"));
 const MarketIntelligencePage = lazy(() => import("./pages/MarketIntelligencePage"));
 const StrategicConsolePage = lazy(() => import("./pages/StrategicConsolePage"));
 const InvestPage = lazy(() => import("./pages/InvestPage"));
-const AIBusinessPage = lazy(() => import("./pages/AIBusinessPage"));
 const MarketplacePage = lazy(() => import("./pages/MarketplacePage"));
 const StartupDetailPage = lazy(() => import("./pages/StartupDetailPage"));
 const StartupPrivateSpace = lazy(() => import("./pages/StartupPrivateSpace"));
@@ -99,27 +90,29 @@ const App = () => (
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/auth" element={<AdminAuthPage />} />
           <Route path="/formations" element={<FormationsPage />} />
-          <Route path="/formation/design-thinking" element={<DesignThinkingPage />} />
+          <Route path="/formation/design-thinking" element={<AcademyCoursePage slug="design-thinking" />} />
           <Route path="/formation/lean-canvas" element={<LeanCanvasPage />} />
           <Route path="/formation/scaling-lean" element={<ScalingLeanPage />} />
-          <Route path="/formation/growth-hacking" element={<GrowthHackingPage />} />
+          <Route path="/formation/growth-hacking" element={<AcademyCoursePage slug="growth-hacking" />} />
           <Route path="/formation/business-model" element={<BusinessModelPage />} />
           <Route path="/formation/green-business" element={<GreenBusinessPage />} />
           <Route path="/formation/metriques-croissance" element={<GrowthMetricsPage />} />
-          <Route path="/formation/bm-comparison" element={<BMComparisonPage />} />
+          <Route path="/formation/bm-comparison" element={<AcademyCoursePage slug="bm-comparison" />} />
           <Route path="/formation/croissance" element={<CroissancePage />} />
-          <Route path="/formation/startup-marketing" element={<StartupMarketingPage />} />
-          <Route path="/formation/operating-model" element={<OperatingModelPage />} />
-          <Route path="/formation/mental-models" element={<MentalModelsPage />} />
-          <Route path="/formation/platform-strategy" element={<PlatformStrategyPage />} />
-          <Route path="/formation/startup-montage" element={<StartupMontagePage />} />
-          <Route path="/formation/disciplined-entrepreneurship" element={<DisciplinedEntrepreneurshipPage />} />
+          <Route path="/formation/startup-marketing" element={<AcademyCoursePage slug="startup-marketing" />} />
+          <Route path="/formation/operating-model" element={<AcademyCoursePage slug="operating-model" />} />
+          <Route path="/formation/mental-models" element={<AcademyCoursePage slug="mental-models" />} />
+          <Route path="/formation/platform-strategy" element={<AcademyCoursePage slug="platform-strategy" />} />
+          <Route path="/formation/startup-montage" element={<AcademyCoursePage slug="startup-montage" />} />
+          <Route path="/formation/disciplined-entrepreneurship" element={<AcademyCoursePage slug="disciplined-entrepreneurship" />} />
           <Route path="/ecosysteme" element={<EcosystemPage />} />
           <Route path="/startups" element={<StartupsPage />} />
           <Route path="/formation/effectuation" element={<EffectuationPage />} />
           <Route path="/fondements/effectuation" element={<Navigate to="/formation/effectuation" replace />} />
           <Route path="/c-chief" element={<CChiefPage />} />
-          <Route path="/formation/ai-business" element={<AIBusinessPage />} />
+          <Route path="/formation/c-chief" element={<AcademyCoursePage slug="c-chief" />} />
+          <Route path="/formation/economie-circulaire" element={<AcademyCoursePage slug="economie-circulaire" />} />
+          <Route path="/formation/ai-business" element={<AcademyCoursePage slug="ai-business" />} />
           <Route path="/recherche" element={<SearchPage />} />
           <Route path="/pole-strategique" element={<StrategicAccessGate><IncubationDashboard /></StrategicAccessGate>} />
           <Route path="/pole-strategique/new" element={<StrategicAccessGate><NewIncubationProject /></StrategicAccessGate>} />

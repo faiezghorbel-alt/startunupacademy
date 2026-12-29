@@ -1,6 +1,6 @@
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, Clock, Download, RefreshCcw, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Download, Presentation, RefreshCcw, Trophy } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FormationChatbot from "@/components/formation/FormationChatbot";
@@ -15,6 +15,8 @@ import { METRICS } from "@/lib/growthMetrics";
 import { buildFormationContext } from "@/utils/formationContextBuilder";
 import { Essential, Story, Workshop } from "./StepView";
 import FinalChallenge from "./FinalChallenge";
+import CourseSlides from "./CourseSlides";
+import { withDeepening } from "@/data/courses/deepening";
 import { downloadCertificatePdf, downloadWorkbookPdf } from "./coursePdf";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +27,8 @@ const MOMENTS = [
 ];
 const CHALLENGE = "defi";
 
-const CoursePlayer = ({ course, resources, related }: { course: Course; resources?: ReactNode; related?: { title: string; href: string } }) => {
+const CoursePlayer = ({ course: base, resources, related }: { course: Course; resources?: ReactNode; related?: { title: string; href: string } }) => {
+  const course = useMemo(() => withDeepening(base), [base]);
   const [params, setParams] = useSearchParams();
   const { user } = useAuth();
   const workbook = useCourseWorkbook(course.slug);
@@ -36,18 +39,24 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
   const step = course.steps[stepIndex];
   const challenge = view === CHALLENGE;
   const moment = MOMENTS.find((m) => m.id === params.get("temps"))?.id ?? "essentiel";
+  const deck = params.get("diapos");
+  const slideScope = course.steps.some((s) => s.id === deck) ? deck! : deck ? "tout" : null;
+  const showSlides = useCallback(
+    (scope: string, index = 0) => setParams({ diapos: scope, n: String(index) }, { replace: index > 0 }),
+    [setParams],
+  );
 
   const context = useMemo(
     () =>
       buildFormationContext(
-        course.steps.map((s) => ({ module: s.principle, title: s.title, content: [s.essential.idea, ...s.essential.points, ...(s.metrics ?? []).map((id) => `${METRICS[id].name} : ${METRICS[id].formula}`)] })),
+        course.steps.map((s) => ({ module: s.principle, title: s.title, content: [s.essential.idea, ...s.essential.points, ...(s.deep ? [...s.deep.method, s.deep.example] : []), ...(s.metrics ?? []).map((id) => `${METRICS[id].name} : ${METRICS[id].formula}`)] })),
       ),
     [course],
   );
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [view]);
+  }, [view, slideScope]);
 
   const go = (etape: string | null, temps?: string) => {
     setParams(etape ? { etape, ...(temps ? { temps } : {}) } : {});
@@ -81,7 +90,15 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 pb-16">
-        {!step && !challenge ? (
+        {slideScope ? (
+          <CourseSlides
+            course={course}
+            scope={slideScope}
+            index={Number(params.get("n") ?? 0)}
+            onChange={showSlides}
+            onClose={() => go(slideScope === "tout" ? null : slideScope)}
+          />
+        ) : !step && !challenge ? (
           <>
             <section className="gradient-hero py-12 lg:py-16">
               <div className="container grid items-center gap-8 lg:grid-cols-2">
@@ -98,6 +115,9 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
                   </ul>
                   <Button size="lg" onClick={() => go(filled ? resume?.id ?? CHALLENGE : course.steps[0].id)}>
                     {filled ? "Reprendre" : "Commencer"} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
+                  </Button>
+                  <Button size="lg" variant="secondary" className="ms-3" onClick={() => showSlides("tout")}>
+                    <Presentation className="me-2 h-4 w-4" /> Diapositives
                   </Button>
                   {related && (
                     <Link to={related.href} className="ms-4 inline-flex items-center gap-2 py-3 text-sm text-white/90 underline underline-offset-4">
@@ -260,6 +280,10 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
                   </div>
                   <img src={step.image} alt="" className="hidden aspect-[4/3] w-full rounded-xl object-cover sm:block" />
                 </header>
+
+                <Button variant="outline" size="sm" onClick={() => showSlides(step.id)}>
+                  <Presentation className="me-2 h-4 w-4" /> Diapositives de cette étape
+                </Button>
 
                 <Tabs value={moment} onValueChange={(temps) => go(step.id, temps)}>
                   <TabsList className="grid w-full grid-cols-3">

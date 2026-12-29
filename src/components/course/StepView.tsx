@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { AlertTriangle, History, Sparkles } from "lucide-react";
+import { AlertTriangle, Check, History, Sparkles } from "lucide-react";
 import CourseDiagram from "./CourseDiagram";
 import MetricFormulas from "./MetricFormulas";
 import MetricCalculator, { MetricSummary } from "./MetricCalculator";
@@ -26,6 +26,22 @@ export const Essential = ({ step }: { step: CourseStep }) => (
       ))}
     </ul>
     <CourseDiagram diagram={step.essential.diagram} />
+    {step.deep && (
+      <div className="grid gap-3 sm:grid-cols-2">
+        <section className="rounded-xl border bg-card p-4">
+          <h3 className="mb-2 font-semibold">La méthode pas à pas</h3>
+          <ol className="list-decimal space-y-1.5 ps-5 text-sm">
+            {step.deep.method.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </section>
+        <section className="rounded-xl border bg-card p-4">
+          <h3 className="mb-2 font-semibold">Exemple travaillé</h3>
+          <p className="text-sm leading-relaxed">{step.deep.example}</p>
+        </section>
+      </div>
+    )}
     {step.metrics && <MetricFormulas ids={step.metrics} />}
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-xl border border-status-warning/40 bg-status-warning/10 p-4 text-sm">
@@ -159,6 +175,19 @@ export const Workshop = ({ step, courseMetrics, workbook }: WorkshopProps) => {
             ? "Chaque vente ne laisse aucune marge : revoyez le prix ou le coût avant d'aller plus loin."
             : `Marge par vente : ${balance.margin.toLocaleString("fr-FR")} DT. Seuil d'équilibre : ${balance.units.toLocaleString("fr-FR")} ventes par mois.`}
         </p>
+      )}
+
+      {step.deep && (
+        <section className="rounded-xl bg-muted p-4 text-sm">
+          <h3 className="mb-2 font-semibold">Avant de passer à la suite</h3>
+          <ul className="space-y-1.5">
+            {step.deep.checks.map((check) => (
+              <li key={check} className="flex gap-2">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-status-success" /> {check}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {versions.length > 0 && (
