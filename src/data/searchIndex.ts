@@ -22,7 +22,7 @@ import { ENTREPRENEURIAT_DURABLE_SLIDES } from './entrepreneuriatDurableSlidesDa
 import { BMI_SLIDES } from './businessModelInnovationSlidesData';
 import { LEAN_STARTUP_SLIDES } from './leanStartupSlidesData';
 import { OMC_SLIDES } from './operatingModelCanvasSlidesData';
-import { effectuationSlidesData } from './effectuationSlidesData';
+import { effectuationCourse } from './courses/effectuation';
 import { BMC_SLIDES } from './bmcGuideSlidesData';
 import { greenBMSlides } from './greenBMSlides';
 import { montageModules } from './startupMontageSlidesData';
@@ -51,7 +51,7 @@ const slideSources: { slides: any[]; formation: string; href: string }[] = [
   { slides: BMI_SLIDES, formation: 'Business Model Innovation', href: '/formation/business-model' },
   { slides: LEAN_STARTUP_SLIDES, formation: 'Lean Startup', href: '/startups' },
   { slides: OMC_SLIDES, formation: 'Operating Model Canvas', href: '/formation/operating-model' },
-  { slides: effectuationSlidesData, formation: 'Effectuation', href: '/formation/effectuation' },
+  { slides: effectuationCourse.steps.map((s) => ({ title: s.title, module: s.principle, content: [s.essential.idea, ...s.essential.points, s.story.name] })), formation: 'Effectuation', href: '/formation/effectuation' },
   { slides: startupProgramSlidesData, formation: 'Startup Program Design', href: '/ecosysteme' },
 ];
 

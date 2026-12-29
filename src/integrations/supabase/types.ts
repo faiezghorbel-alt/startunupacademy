@@ -419,6 +419,37 @@ export type Database = {
         }
         Relationships: []
       }
+      course_workbooks: {
+        Row: {
+          course_slug: string
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          project_key: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_slug: string
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          project_key?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          course_slug?: string
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          project_key?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       data_access_log: {
         Row: {
           access_type: string

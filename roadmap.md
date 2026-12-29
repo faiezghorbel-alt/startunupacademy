@@ -76,3 +76,10 @@
 
 ## Accueil épuré et pied de page (29/12)
 - Terminé : accueil avec titres courts et 9 cartes d’accès, incubation/tests/accompagnement en premier ; pied de page compact avec espaces, contact et liens légaux ; vérifié fr/ar/en à 375, 833 et 1280 px, clair/sombre, liens Mentors et Académie, 69 tests réussis.
+
+## Academy course format (Effectuation pilot)
+- Completed: /formation/effectuation rebuilt from the 2025 book (5 steps: essential, real case, workshop; one 10-decision final challenge, 70 %), workbook saved in Lovable Cloud, PDF workbook and certificate, success opens the Strategic Pole.
+- Not done: other courses still use the old slide format; course texts are French only.
+- Not done: success is not shown in the founder cockpit; workshop answers are not in the personal-data export (existing function left unchanged).
+- Known limits: the score is computed on the learner's device; Arabic typed text does not render in the PDF workbook.
+

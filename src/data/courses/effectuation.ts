@@ -1,0 +1,363 @@
+// Original French synthesis of "Effectual Entrepreneurship" (S. Sarasvathy, G. Wheatley, 2025).
+// Summaries and exercises are rewritten for the Academy; the book's text is not reproduced.
+import type { Course } from "@/lib/course";
+import pilot from "@/assets/effectuation/steps/pilot.webp";
+import bird from "@/assets/effectuation/steps/bird.webp";
+import stones from "@/assets/effectuation/steps/stones.webp";
+import quilt from "@/assets/effectuation/steps/quilt.webp";
+import lemonade from "@/assets/effectuation/steps/lemonade.webp";
+
+export const effectuationCourse: Course = {
+  slug: "effectuation",
+  title: "Effectuation",
+  tagline: "Entreprendre avec ce que vous avez, sans attendre de tout prévoir.",
+  source: "D'après « Effectual Entrepreneurship », Saras Sarasvathy et Glen Wheatley (édition 2025, Routledge). Synthèse rédigée pour l'Académie : elle ne remplace pas le livre.",
+  steps: [
+    {
+      id: "pilote",
+      principle: "Le pilote dans l'avion",
+      title: "Agir plutôt que prédire",
+      minutes: 25,
+      chapters: "Chapitres 1 à 9",
+      image: pilot,
+      essential: {
+        idea: "L'avenir d'un projet ne se devine pas : il se construit avec ce que l'on contrôle.",
+        points: [
+          "Sarasvathy a observé 27 entrepreneurs experts, fondateurs d'entreprises de 200 millions à 6,5 milliards de dollars.",
+          "Risque : on connaît les probabilités. Incertitude : on ne les connaît pas. Un nouveau projet vit dans l'incertitude.",
+          "Les occasions se découvrent, mais elles se créent aussi, en agissant avec d'autres.",
+          "Chaque action élargit un peu ce que vous pouvez contrôler.",
+        ],
+        diagram: {
+          type: "compare",
+          left: { title: "Logique causale : prédire", items: ["Un but fixé d'avance", "Étude de marché puis plan", "Réunir les moyens du plan", "Éviter les surprises"] },
+          right: { title: "Logique effectuale : piloter", items: ["Les moyens déjà là", "Petite action avec de vraies personnes", "Les buts se précisent en route", "Se servir des surprises"] },
+        },
+        mistake: "Attendre l'idée parfaite et le financement avant de commencer. Les idées changent en avançant.",
+        remember: "Prévoyez quand c'est utile, en sachant que vous prévoyez. Agissez là où vous avez prise.",
+      },
+      story: {
+        name: "Curry in a Hurry (cas d'école du livre)",
+        context: "Une bonne cuisinière veut ouvrir un restaurant indien et dispose de peu d'argent.",
+        moves: [
+          "Voie causale : étudier le marché, choisir un segment, lever des fonds, puis ouvrir.",
+          "Voie effectuale : faire goûter des déjeuners aux collègues de ses amis.",
+          "Quelques-uns s'abonnent : elle cuisine chez elle et livre elle-même, avant tout loyer.",
+          "Selon ce qui intéresse vraiment les gens, le projet peut devenir traiteur, cours de cuisine ou vidéos.",
+        ],
+        lesson: "Une même personne peut bâtir des entreprises très différentes selon ceux qui lui répondent.",
+        yourTurn: "Quelle toute petite version de votre idée pourriez-vous faire goûter cette semaine ?",
+      },
+      workshop: {
+        goal: "Séparez ce que vous maîtrisez de ce que vous essayez de deviner.",
+        fields: [
+          { id: "idea", label: "Votre envie de départ, même floue", placeholder: "Ex. : valoriser les grignons d'olive de ma région" },
+          { id: "control", label: "Ce que vous contrôlez déjà", placeholder: "Ex. : deux soirs par semaine, un accès à un pressoir" },
+          { id: "predict", label: "Ce que vous essayez de deviner", placeholder: "Ex. : la taille du marché, le prix accepté" },
+          { id: "myth", label: "La croyance qui vous freine, et votre réponse", placeholder: "Ex. : « il faut beaucoup d'argent » → je peux d'abord vendre un essai" },
+        ],
+      },
+    },
+    {
+      id: "oiseau",
+      principle: "Un oiseau dans la main",
+      title: "Partir de ses moyens",
+      minutes: 30,
+      chapters: "Chapitres 10 et 11",
+      image: bird,
+      essential: {
+        idea: "Partez de qui vous êtes, de ce que vous savez et de qui vous connaissez.",
+        points: [
+          "La question devient : « Que puis-je créer avec mes moyens ? »",
+          "Les ressources dormantes comptent : temps libre, matériel peu utilisé, savoir-faire oublié.",
+          "Transformez vos moyens : ajouter ou retirer, recombiner, détourner l'usage, changer les priorités, inverser, déformer.",
+          "Une idée devient bonne quand quelqu'un accepte de s'y engager.",
+        ],
+        diagram: { type: "flow", nodes: ["Qui je suis", "Ce que je sais", "Qui je connais", "Ce que je peux faire", "Offre nouvelle"] },
+        mistake: "S'enthousiasmer pour dix idées à la fois et n'en essayer aucune.",
+        remember: "Vos moyens forment votre avantage : personne d'autre n'a la même combinaison.",
+      },
+      story: {
+        name: "World Central Kitchen, le chef José Andrés",
+        context: "Un chef reconnu veut aider après des catastrophes, sans être une organisation humanitaire établie.",
+        moves: [
+          "Qui il est : un cuisinier qui veut agir par la nourriture.",
+          "Ce qu'il sait : préparer vite de grandes quantités de repas.",
+          "Qui il connaît : d'autres chefs, des fournisseurs, des bénévoles.",
+          "Après le séisme d'Haïti (2010) naît World Central Kitchen ; à Porto Rico (2017), des cuisines locales sont mobilisées.",
+        ],
+        lesson: "Son mot d'ordre résume le principe : arrêter de planifier et commencer à cuisiner.",
+        yourTurn: "Quel savoir-faire banal pour vous serait précieux pour quelqu'un d'autre ?",
+      },
+      workshop: {
+        goal: "Dressez la carte de vos moyens, puis tirez-en trois idées.",
+        fields: [
+          { id: "whoIAm", label: "Qui je suis (valeurs, goûts, traits)", placeholder: "Ex. : patient, attaché à ma région, j'aime bricoler" },
+          { id: "whatIKnow", label: "Ce que je sais", placeholder: "Ex. : comptabilité, réparation, langues" },
+          { id: "whomIKnow", label: "Qui je connais", placeholder: "Ex. : une coopérative, un ancien professeur, un commerçant" },
+          { id: "slack", label: "Mes ressources dormantes", placeholder: "Ex. : un local vide, une camionnette le week-end" },
+          { id: "ideas", label: "Trois idées (ajoutez, retirez, recombinez, détournez)", placeholder: "1. …\n2. …\n3. …" },
+        ],
+      },
+    },
+    {
+      id: "perte",
+      principle: "La perte acceptable",
+      title: "Risquer petit, apprendre beaucoup",
+      minutes: 30,
+      chapters: "Chapitres 3 à 5, 12 et 13",
+      image: stones,
+      essential: {
+        idea: "Ne misez que ce que vous acceptez de perdre.",
+        points: [
+          "Au lieu d'estimer un gain incertain, fixez la perte que vous pouvez supporter.",
+          "Comptez l'argent, mais aussi le temps, la réputation et les occasions laissées de côté.",
+          "Pas besoin de « plonger » : on peut démarrer à côté d'un emploi ou d'études.",
+          "Amorçage : empruntez ou louez avant d'acheter, et faites payer tôt.",
+          "Un échec dont le coût est borné reste une leçon, pas une fin.",
+        ],
+        diagram: {
+          type: "compare",
+          left: { title: "La question causale", items: ["Combien cela peut-il rapporter ?", "Combien faut-il lever ?", "Le marché est-il assez grand ?"] },
+          right: { title: "La question effectuale", items: ["Que puis-je perdre sans me mettre en danger ?", "Qu'est-ce qui reste hors limites ?", "Quel pas puis-je faire à ce prix ?"] },
+        },
+        mistake: "Engager toutes ses économies sur un prévisionnel que personne ne peut vérifier.",
+        remember: "Quand la perte est supportable, vous pouvez recommencer.",
+      },
+      story: {
+        name: "Stacy's Pita Chips",
+        context: "Stacy Madison et Mark Andrus vendent des sandwichs roulés depuis un chariot à Boston.",
+        moves: [
+          "La file d'attente s'allonge : ils offrent des chips faites avec le pain pita restant.",
+          "Les clients réclament les chips.",
+          "L'entreprise se réoriente vers ce produit et grandit étape par étape.",
+          "Elle sera rachetée en 2006 par le groupe PepsiCo.",
+        ],
+        lesson: "Les premiers clients ont à la fois orienté et aidé à financer la suite.",
+        yourTurn: "Que pourriez-vous vendre ou tester avant d'investir ?",
+      },
+      workshop: {
+        goal: "Fixez votre plafond, puis choisissez une expérience qui tient dedans.",
+        affordableLoss: true,
+        fields: [
+          { id: "lossMoney", label: "Argent que je peux perdre (DT)", placeholder: "500", kind: "number" },
+          { id: "lossHours", label: "Heures par semaine", placeholder: "6", kind: "number" },
+          { id: "lossWeeks", label: "Pendant combien de semaines", placeholder: "8", kind: "number" },
+          { id: "offLimits", label: "Ce que je ne mettrai jamais en jeu", placeholder: "Ex. : le loyer, l'épargne des études" },
+          { id: "experiment", label: "Ma première expérience à ce prix", placeholder: "Ex. : vendre 20 échantillons au marché" },
+        ],
+      },
+    },
+    {
+      id: "patchwork",
+      principle: "Le patchwork fou",
+      title: "Co-créer avec des partenaires",
+      minutes: 30,
+      chapters: "Chapitres 14 et 15",
+      image: quilt,
+      essential: {
+        idea: "Ceux qui s'engagent façonnent le projet avec vous.",
+        points: [
+          "Un partenaire s'engage vraiment : du temps, un accès, une commande, un moyen.",
+          "Les partenaires se choisissent eux-mêmes en s'engageant.",
+          "Demander n'est pas vendre : on cherche à construire ensemble et l'on accepte d'être influencé.",
+          "Chaque engagement apporte des moyens nouveaux et précise le but.",
+        ],
+        diagram: { type: "flow", nodes: ["Rencontrer", "Demander", "Écouter", "Obtenir un engagement", "Nouveaux moyens"], loop: "et recommencer" },
+        mistake: "Vendre une vision figée et chercher des personnes qui entrent dans les cases du plan.",
+        remember: "Sans engagement, vous avez un partenaire potentiel, pas encore un partenaire.",
+      },
+      story: {
+        name: "Chobani, Hamdi Ulukaya",
+        context: "Arrivé aux États-Unis avec peu de moyens, il tombe sur l'annonce d'une usine de yaourt fermée.",
+        moves: [
+          "Il part de son héritage : la culture du fromage et du yaourt de sa famille.",
+          "Il reprend l'usine avec des prêts et des aides publiques.",
+          "Il construit l'entreprise avec ses employés, ses voisins et des réfugiés qu'il recrute.",
+          "Le partage des bénéfices renforce l'engagement de chacun.",
+        ],
+        lesson: "Une institution, des salariés ou un quartier peuvent tous devenir des partenaires.",
+        yourTurn: "Qui aurait, lui aussi, quelque chose à gagner si votre projet voyait le jour ?",
+      },
+      workshop: {
+        goal: "Préparez une demande précise et notez ce que l'on vous accorde.",
+        fields: [
+          { id: "partners", label: "Trois personnes ou organisations à rencontrer", placeholder: "1. …\n2. …\n3. …" },
+          { id: "ask", label: "Ma demande, petite et précise", placeholder: "Ex. : essayer le produit deux semaines dans votre boutique" },
+          { id: "offer", label: "Ce que je leur apporte", placeholder: "Ex. : un produit local sans stock à avancer" },
+          { id: "commitment", label: "Engagement obtenu, ou refus et ce qu'il m'apprend", placeholder: "Ex. : accord pour 10 unités, préfère un petit format" },
+        ],
+      },
+    },
+    {
+      id: "limonade",
+      principle: "La limonade",
+      title: "Se servir des surprises et boucler le cycle",
+      minutes: 30,
+      chapters: "Chapitres 16 et 17",
+      image: lemonade,
+      essential: {
+        idea: "Une surprise est une matière première, pas seulement un accident à réparer.",
+        points: [
+          "Elle vient d'une rencontre, d'un événement ou d'une information inattendue.",
+          "On peut s'adapter, chercher la ressource manquante ou forcer le passage. L'entrepreneur se demande aussi : que puis-je faire de cette situation nouvelle ?",
+          "La perte acceptable permet d'explorer une surprise sans tout compromettre.",
+          "Le cycle se répète : chaque engagement agrandit les moyens et resserre les buts.",
+        ],
+        diagram: { type: "flow", nodes: ["Moyens", "Que puis-je faire ?", "Rencontres", "Engagements", "Surprises"], loop: "nouveau tour avec plus de moyens" },
+        mistake: "Traiter toute surprise comme un obstacle… ou, à l'inverse, suivre chacune d'elles.",
+        remember: "Gardez la surprise qui attire des engagements et reste dans votre perte acceptable.",
+      },
+      story: {
+        name: "ICEHOTEL, Yngve Bergqvist",
+        context: "En Laponie suédoise, il organise du rafting l'été et cherche une activité pour l'hiver.",
+        moves: [
+          "Avec un sculpteur japonais rencontré en voyage, il monte un atelier de sculpture sur glace.",
+          "La pluie détruit les sculptures le matin de l'atelier.",
+          "Il propose de laisser faire et de créer autre chose ; le groupe construit des igloos et y dort.",
+          "L'hôtel de glace est né, puis une agence de voyages japonaise s'y associe.",
+        ],
+        lesson: "Le marché n'existait pas : il est apparu à force d'engagements successifs.",
+        yourTurn: "Quel « raté » récent pourrait contenir une offre ?",
+      },
+      workshop: {
+        goal: "Transformez une surprise et fixez le prochain tour.",
+        fields: [
+          { id: "surprise", label: "Une surprise récente (refus, demande, panne, rencontre)", placeholder: "Ex. : la boutique veut surtout un coffret cadeau" },
+          { id: "options", label: "Trois façons d'en faire quelque chose", placeholder: "1. …\n2. …\n3. …" },
+          { id: "next", label: "Ma prochaine action et sa date", placeholder: "Ex. : montrer 3 coffrets à la boutique jeudi" },
+        ],
+      },
+    },
+  ],
+  scenarios: [
+    {
+      id: "s1",
+      stepId: "pilote",
+      situation: "Vous avez une idée de service à domicile. Aucune donnée n'existe sur ce marché dans votre ville. Que faites-vous d'abord ?",
+      options: [
+        "J'attends de trouver une étude de marché fiable.",
+        "Je propose le service à quelques personnes accessibles et j'observe qui s'engage.",
+        "Je bâtis un prévisionnel sur trois ans pour convaincre une banque.",
+      ],
+      correct: 1,
+      feedback: "Dans l'incertitude, une petite action avec de vraies personnes apprend davantage qu'une prévision.",
+    },
+    {
+      id: "s2",
+      stepId: "pilote",
+      situation: "Un proche vous dit : « La bonne occasion, il faut la trouver avant les autres. » Quelle réponse reflète l'effectuation ?",
+      options: [
+        "Il a raison : toutes les occasions existent déjà, il suffit de les repérer.",
+        "Il faut donc garder l'idée secrète le plus longtemps possible.",
+        "Certaines se découvrent, mais d'autres se créent en agissant avec des partenaires.",
+      ],
+      correct: 2,
+      feedback: "L'entrepreneur est aux commandes : il peut créer l'occasion avec ceux qui le rejoignent.",
+    },
+    {
+      id: "s3",
+      stepId: "oiseau",
+      situation: "Vous cherchez votre projet. Par où commencer ?",
+      options: [
+        "Par l'inventaire de qui je suis, de ce que je sais et de qui je connais.",
+        "Par le secteur qui lève le plus de fonds cette année.",
+        "Par la liste des ressources qu'il me manque.",
+      ],
+      correct: 0,
+      feedback: "Le principe de l'oiseau dans la main part des moyens disponibles, là où vous avez un avantage.",
+    },
+    {
+      id: "s4",
+      stepId: "oiseau",
+      situation: "Votre application d'exercices scolaires n'intéresse pas les élèves, mais un enseignant aimerait s'en servir pour repérer les difficultés. Quelle transformation envisagez-vous ?",
+      options: [
+        "Aucune : je garde la cible prévue et j'augmente la publicité.",
+        "Je détourne l'outil vers un nouvel usage et je le teste avec cet enseignant.",
+        "J'arrête tout, l'idée était mauvaise.",
+      ],
+      correct: 1,
+      feedback: "Donner un nouvel usage à ce qui existe est l'une des transformations observées chez les experts.",
+    },
+    {
+      id: "s5",
+      stepId: "perte",
+      situation: "Un tableur promet un gros bénéfice si vous investissez toutes vos économies dans un stock. Comment décidez-vous ?",
+      options: [
+        "J'investis : le bénéfice attendu est élevé.",
+        "Je renonce à entreprendre.",
+        "Je fixe ce que je peux perdre et je teste avec une petite série.",
+      ],
+      correct: 2,
+      feedback: "On décide sur la perte supportable, que l'on connaît, plutôt que sur un gain que l'on suppose.",
+    },
+    {
+      id: "s6",
+      stepId: "perte",
+      situation: "Il vous faut une machine coûteuse pour servir vos trois premiers clients. Quel réflexe d'amorçage adoptez-vous ?",
+      options: [
+        "Je cherche à l'emprunter ou à la louer, et je demande un acompte aux clients.",
+        "Je l'achète neuve pour paraître sérieux.",
+        "Je refuse les clients tant que je n'ai pas levé de fonds.",
+      ],
+      correct: 0,
+      feedback: "Faire plus avec moins préserve votre trésorerie et votre contrôle.",
+    },
+    {
+      id: "s7",
+      stepId: "patchwork",
+      situation: "Un commerçant trouve votre idée « géniale ». Est-il votre partenaire ?",
+      options: [
+        "Oui, son enthousiasme suffit.",
+        "Pas encore : je lui fais une demande précise qui l'engage.",
+        "Non, seuls les investisseurs sont des partenaires.",
+      ],
+      correct: 1,
+      feedback: "C'est l'engagement concret (commande, temps, accès) qui fait le partenaire.",
+    },
+    {
+      id: "s8",
+      stepId: "patchwork",
+      situation: "Une coopérative veut bien vous suivre, à condition de modifier le produit. Que faites-vous ?",
+      options: [
+        "Je refuse : ma vision ne se discute pas.",
+        "J'accepte tout sans regarder ce que cela me coûte.",
+        "J'examine ce que son engagement apporte et je co-construis dans les limites de ma perte acceptable.",
+      ],
+      correct: 2,
+      feedback: "Demander, c'est aussi accepter d'être influencé, sans dépasser ce que l'on peut risquer.",
+    },
+    {
+      id: "s9",
+      stepId: "limonade",
+      situation: "Votre fournisseur principal ferme la veille d'un salon. Quelle réaction est la plus effectuale ?",
+      options: [
+        "Je me demande ce que cette situation rend possible : autre matière, autre offre, autre partenaire.",
+        "J'annule tout et j'attends le retour à la normale.",
+        "Je dépense sans limite pour obtenir exactement le produit prévu.",
+      ],
+      correct: 0,
+      feedback: "La surprise devient une entrée du projet, explorée sans dépasser la perte acceptable.",
+    },
+    {
+      id: "s10",
+      stepId: "limonade",
+      situation: "Après deux engagements, vous disposez d'un local prêté et d'un premier client. Et maintenant ?",
+      options: [
+        "Je fige définitivement le plan initial.",
+        "Je relance le cycle : avec ces nouveaux moyens, que puis-je faire et qui inviter ?",
+        "Je repars de zéro avec une autre idée.",
+      ],
+      correct: 1,
+      feedback: "L'effectuation est un cycle : chaque engagement ajoute des moyens et précise le but.",
+    },
+  ],
+  further: [
+    { title: "Propriété et contrôle", chapter: "Chapitre 18", idea: "Contrôler n'est pas posséder : répartissez risques, décisions et parts de façon équitable, avec un esprit partagé." },
+    { title: "Plan et modèle d'affaires", chapter: "Chapitre 19", idea: "Un plan sert à agir et à communiquer. S'il n'aide pas à avancer, il faut le revoir." },
+    { title: "Culture entrepreneuriale", chapter: "Chapitre 20", idea: "Les grandes organisations doivent desserrer le poids de la prévision pour innover." },
+    { title: "Identité de marque", chapter: "Chapitre 21", idea: "Avant la marque, il y a votre identité : elle se construit par les actes de chaque jour." },
+    { title: "Technologie", chapter: "Chapitre 22", idea: "Une technologie est un moyen. En faire le but peut enfermer le projet." },
+    { title: "Impact social", chapter: "Chapitre 23", idea: "Lucratif ou non est un choix de conception ; les mêmes principes servent les causes sociales." },
+  ],
+};
