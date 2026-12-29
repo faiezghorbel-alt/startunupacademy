@@ -46,6 +46,10 @@ describe("selected Cloud read protections", () => {
     expect(await anonymousRead("marketplace_comment_votes")).toEqual([]);
   });
 
+  it("requires sign-in before reading mentor availability", async () => {
+    expect(await anonymousRead("mentor_availability")).toEqual([]);
+  });
+
   it("does not expose mentor reviews to anonymous visitors", async () => {
     expect(await anonymousRead("mentor_reviews")).toEqual([]);
   });
