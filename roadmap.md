@@ -73,3 +73,6 @@
 - Completed: light and dark logo created by the agent, Logo component in the 9 screens, lighter icons and favicon, index.html and manifest, home page centred on incubation, tests and mentoring (fr/en/ar); checked in light and dark at 1280, 1024 and 375 px in French.
 - Not done: no public/sw.js to bump (offline file is generated at each publication); share image left to the automatic preview until the site has a public address.
 - Not checked: home page in Arabic and English, badge PDF export, icons on an installed device.
+
+## Accueil épuré et pied de page (29/12)
+- Terminé : accueil avec titres courts et 9 cartes d’accès, incubation/tests/accompagnement en premier ; pied de page compact avec espaces, contact et liens légaux ; vérifié fr/ar/en à 375, 833 et 1280 px, clair/sombre, liens Mentors et Académie, 69 tests réussis.

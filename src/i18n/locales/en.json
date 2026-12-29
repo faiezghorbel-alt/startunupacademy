@@ -121,7 +121,13 @@
     "keySummaryStartupMontage": "From idea to launch in 6 modules|Effectuation and entrepreneurial logic|Design Thinking for startups|Lean Startup and rapid validation|Business Model Canvas and Lean Canvas|Growth Hacking and growth metrics"
   },
   "footer": {
-    "description": "Ignite Your Startup Journey. Training platform for entrepreneurs and startups. Develop your sustainable innovation skills.",
+    "consent": "My consent",
+    "cookies": "Cookies",
+    "terms": "Terms of use",
+    "location": "Tunis, Tunisia",
+    "discover": "Discover",
+    "platform": "The platform",
+    "description": "Incubate. Test. Move forward together.",
     "formation": "Training",
     "resources": "Resources",
     "ecosystem": "Ecosystem",
@@ -931,6 +937,20 @@
     }
   },
   "home": {
+    "portal": {
+      "title": "Your idea. Your next step.",
+      "mainSpaces": "Essential spaces",
+      "incubation": "Incubation",
+      "tests": "Testing & validation",
+      "support": "Mentoring",
+      "explore": "Explore the spaces",
+      "funding": "Funding",
+      "startupAct": "Startup Act",
+      "intelligence": "Market Intelligence",
+      "ecosystem": "Tunisian ecosystem",
+      "community": "Community",
+      "academy": "Academy"
+    },
     "hero": {
       "badge": "Incubation · Testing · Support",
       "title1": "From idea to startup:",

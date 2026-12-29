@@ -1,81 +1,55 @@
 import { Link } from "react-router-dom";
-import { Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Logo from "@/components/Logo";
-import TrustBadge from "@/components/legal/TrustBadge";
+import { COCKPIT_PATH } from "@/components/navigation/navConfig";
 
 const Footer = () => {
   const { t } = useTranslation();
-
+  const groups = [
+    { title: t("footer.platform"), links: [
+      { to: COCKPIT_PATH, label: t("home.portal.incubation") },
+      { to: "/pole-strategique", label: t("home.portal.tests") },
+      { to: "/mentors", label: t("home.portal.support") },
+      { to: "/formations", label: t("home.portal.academy") },
+    ] },
+    { title: t("footer.discover"), links: [
+      { to: "/annuaire", label: t("home.portal.ecosystem") },
+      { to: "/financement", label: t("home.portal.funding") },
+      { to: "/communaute", label: t("home.portal.community") },
+      { to: "/a-propos", label: t("footer.about") },
+    ] },
+  ];
   return (
-    <footer className="border-t border-border bg-muted/20">
-      <div className="container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand */}
-          <div className="space-y-6">
-            <Link to="/" className="inline-block">
-              <Logo alt="StarTunUp Academy" className="h-16 w-auto" />
-            </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {t("footer.description")}
-            </p>
+    <footer className="border-t border-border bg-secondary/40 pb-20 md:pb-0">
+      <div className="container">
+        <div className="grid gap-9 py-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] lg:gap-12 lg:py-12">
+          <div className="min-w-0">
+            <Link to="/" className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Logo className="h-12 max-w-full" /></Link>
+            <p className="mt-4 max-w-56 text-sm leading-relaxed text-muted-foreground">{t("footer.description")}</p>
           </div>
-
-          {/* Formation */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">{t("footer.formation")}</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link to="/formation/design-thinking" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary/50" />Design Thinking</Link></li>
-              <li><Link to="/formation/lean-canvas" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary/50" />Lean Canvas</Link></li>
-              <li><Link to="/formation/growth-hacking" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary/50" />Growth Hacking</Link></li>
-              <li><Link to="/formation/business-model" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary/50" />Business Model</Link></li>
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">{t("footer.resources")}</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link to="/ecosysteme" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />{t("footer.ecosystem")}</Link></li>
-              <li><Link to="/startups" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />{t("footer.startups")}</Link></li>
-              <li><Link to="/marketplace" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />Marketplace</Link></li>
-              <li><Link to="/a-propos" className="hover:text-primary transition-colors inline-flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold/50" />{t("footer.about")}</Link></li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">{t("footer.contact")}</h4>
-            <ul className="space-y-4 text-sm text-muted-foreground">
-              <li className="flex items-start gap-3"><MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /><span>Tunis, Tunisie</span></li>
-              <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary flex-shrink-0" /><a href="mailto:startunupacademy1@gmail.com" className="min-w-0 break-all hover:text-primary transition-colors">startunupacademy1@gmail.com</a></li>
-            </ul>
+          {groups.map(group => <nav key={group.title} aria-label={group.title}>
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground">{group.title}</h2>
+            <ul>{group.links.map(link => <li key={link.to}><Link to={link.to} className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:underline">{link.label}</Link></li>)}</ul>
+          </nav>)}
+          <div className="min-w-0">
+            <h2 className="mb-5 text-xs font-semibold uppercase tracking-wider text-foreground">{t("footer.contact")}</h2>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="h-4 w-4 shrink-0 text-primary" />{t("footer.location")}</div>
+            <a href="mailto:startunupacademy1@gmail.com" className="mt-4 flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/40"><Mail className="h-4 w-4 shrink-0 text-primary" /><span className="min-w-0 break-all">startunupacademy1@gmail.com</span><ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:-rotate-90" /></a>
           </div>
         </div>
-
-        <div className="mt-16 pt-8 border-t border-border flex flex-col gap-4">
-          <div className="flex justify-center">
-            <TrustBadge />
-          </div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">{t("footer.rights")}</p>
-            <div className="flex items-center flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <Link to="/legal/terms" className="hover:text-primary transition-colors">CGU</Link>
-              <Link to="/legal/privacy" className="hover:text-primary transition-colors">Confidentialité</Link>
-              <Link to="/legal/cookies" className="hover:text-primary transition-colors">Cookies</Link>
-              <Link to="/profil/consentement" className="hover:text-primary transition-colors">Mon consentement</Link>
-            </div>
-          </div>
-          <div className="text-center pt-4 border-t border-border/50">
-            <p className="text-xs text-muted-foreground">
-              {t("footer.designedBy")} <span className="font-semibold text-primary">Faiez GHORBEL</span>
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">{t("footer.expertTitle")}</p>
-          </div>
+        <div className="flex flex-col justify-between gap-3 border-t border-border py-5 text-xs text-muted-foreground lg:flex-row lg:items-center">
+          <p>{t("footer.rights")}</p>
+          <nav aria-label={t("footer.legal")} className="flex flex-wrap gap-x-5">
+            <Link className="inline-flex min-h-9 items-center hover:text-primary" to="/legal/terms">{t("footer.terms")}</Link>
+            <Link className="inline-flex min-h-9 items-center hover:text-primary" to="/legal/privacy">{t("footer.privacy")}</Link>
+            <Link className="inline-flex min-h-9 items-center hover:text-primary" to="/legal/cookies">{t("footer.cookies")}</Link>
+            <Link className="inline-flex min-h-9 items-center hover:text-primary" to="/profil/consentement">{t("footer.consent")}</Link>
+          </nav>
         </div>
+        <p className="border-t border-border/60 py-4 text-xs text-muted-foreground">{t("footer.designedBy")} <span className="font-medium text-foreground">Faiez GHORBEL</span><span className="mt-1 block text-[11px]">{t("footer.expertTitle")}</span></p>
       </div>
     </footer>
   );
 };
-
 export default Footer;

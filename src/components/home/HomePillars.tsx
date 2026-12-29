@@ -1,62 +1,38 @@
-import { ArrowRight, Check, FlaskConical, HeartHandshake, Route, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Check, FlaskConical, HeartHandshake, Route } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/lib/utils";
 import { COCKPIT_PATH } from "@/components/navigation/navConfig";
+import { cn } from "@/lib/utils";
 
-type PillarText = { title: string; desc: string; points: string[]; cta: string };
-
-const PILLARS: { icon: LucideIcon; to: string; line: string; tone: string }[] = [
-  { icon: Route, to: COCKPIT_PATH, line: "pole-line-academy", tone: "bg-pole-academy/10 text-pole-academy" },
-  { icon: FlaskConical, to: "/pole-strategique", line: "pole-line-ai", tone: "bg-pole-ai/10 text-pole-ai" },
-  { icon: HeartHandshake, to: "/mentors", line: "pole-line-green", tone: "bg-pole-green/10 text-pole-green" },
+const PILLARS = [
+  { key: "incubation", to: COCKPIT_PATH, icon: Route, line: "pole-line-academy" },
+  { key: "tests", to: "/pole-strategique", icon: FlaskConical, line: "pole-line-ai" },
+  { key: "support", to: "/mentors", icon: HeartHandshake, line: "pole-line-green" },
 ];
 
-/** The three core services of the platform: incubation path, tests, support. */
 const HomePillars = () => {
   const { t } = useTranslation();
-  const items = t("home.pillars.items", { returnObjects: true }) as PillarText[];
-
   return (
-    <section className="bg-background py-16 lg:py-20">
-      <div className="container">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="mb-4 inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-            {t("home.pillars.badge")}
-          </span>
-          <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">{t("home.pillars.title")}</h2>
-          <p className="text-muted-foreground">{t("home.pillars.description")}</p>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-3">
-          {PILLARS.map((pillar, i) => {
-            const text = items[i];
-            return (
-              <article key={pillar.to} className={cn("flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card", pillar.line)}>
-                <div className={cn("mb-5 flex h-12 w-12 items-center justify-center rounded-xl", pillar.tone)}>
-                  <pillar.icon className="h-6 w-6" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">{text.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{text.desc}</p>
-                <ul className="mt-5 flex-1 space-y-2.5">
-                  {text.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-sm text-foreground">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-pole-green" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <Link to={pillar.to} className="group mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
-                  {text.cta}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
-                </Link>
-              </article>
-            );
-          })}
-        </div>
+    <section className="container pb-10" aria-label={t("home.portal.mainSpaces")}>
+      <div className="grid gap-4 md:grid-cols-3">
+        {PILLARS.map(({ key, to, icon: Icon, line }, i) => (
+          <Link to={to} key={key} className={cn("group relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-[290px]", line)}>
+            <div className="relative flex h-36 items-center justify-center rounded-2xl bg-secondary/60" aria-hidden="true">
+              <div className="absolute h-28 w-28 rounded-full border border-primary/10" />
+              <div className="absolute h-20 w-20 rounded-full border border-primary/15" />
+              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-card text-primary shadow-card transition-transform duration-300 group-hover:scale-110"><Icon className="h-8 w-8" strokeWidth={1.4} /></div>
+              {i === 0 && <><span className="absolute start-5 top-5 flex h-7 w-7 items-center justify-center rounded-full bg-card text-primary shadow-sm"><Check className="h-3.5 w-3.5" /></span><span className="absolute bottom-5 end-5 h-2 w-12 rounded-full bg-primary/20" /></>}
+              {i === 1 && <><span className="absolute start-6 bottom-5 h-5 w-1.5 rounded-full bg-primary/20" /><span className="absolute start-9 bottom-5 h-8 w-1.5 rounded-full bg-primary/30" /><span className="absolute start-12 bottom-5 h-11 w-1.5 rounded-full bg-primary/40" /></>}
+              {i === 2 && <><span className="absolute start-5 top-6 h-4 w-8 rounded-full border border-primary/20 bg-card" /><span className="absolute bottom-6 end-5 h-4 w-8 rounded-full border border-primary/20 bg-card" /></>}
+            </div>
+            <div className="mt-6 flex items-center justify-between gap-3">
+              <h2 className="text-xl font-semibold tracking-tight text-foreground">{t(`home.portal.${key}`)}</h2>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-primary transition-colors group-hover:bg-secondary"><ArrowUpRight className="h-5 w-5 rtl:-rotate-90" /></span>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );
 };
-
 export default HomePillars;
