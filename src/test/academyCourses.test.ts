@@ -18,7 +18,6 @@ import { platformStrategyCourse } from "@/data/courses/platformStrategy";
 import { scalingLeanCourse } from "@/data/courses/scalingLean";
 import { startupMarketingCourse } from "@/data/courses/startupMarketing";
 import { startupMontageCourse } from "@/data/courses/startupMontage";
-import { buildSlides } from "@/lib/courseSlides";
 
 const COURSES = [
   aiBusinessCourse, bmComparisonCourse, businessModelCourse, cChiefCourse, circularEconomyCourse, designThinkingCourse,
@@ -41,14 +40,5 @@ describe.each(COURSES.map((course) => [course.slug, course] as const))("course %
     expect(new Set(course.scenarios.map((s) => s.stepId))).toEqual(new Set(course.steps.map((s) => s.id)));
     for (const s of course.scenarios) expect(s.options[s.correct], s.id).toBeTruthy();
     expect(new Set(course.scenarios.map((s) => s.id)).size).toBe(course.scenarios.length);
-  });
-
-  it("has slides for the three moments of every step", () => {
-    const slides = buildSlides(course);
-    for (const step of course.steps) {
-      const moments = new Set(slides.filter((s) => s.stepId === step.id).map((s) => s.moment).filter(Boolean));
-      expect([...moments].sort()).toEqual(["atelier", "cas", "essentiel"]);
-    }
-    expect(buildSlides(course, course.steps[0].id).every((s) => s.stepId === course.steps[0].id)).toBe(true);
   });
 });

@@ -114,3 +114,7 @@
 - [x] Diapositives en 3 temps (18 formations) avec téléchargement PDF.
 - Vérifié : 12 nouvelles pages et illustrations, diapositives à 695 et 375 px, PDF, supports d'origine, défi avec enregistrement simulé ; 151 tests.
 - Limites : français seulement ; diapositives PDF sans images ; contenus et exemples à relire ; « Croissance & métriques » (tableaux de 86 indicateurs) laissée telle quelle.
+
+## Présentations des formations et espace Green / Mapping (29/12)
+- [ ] Une présentation indépendante et détaillée par formation (18), tirée des livres ou du support d'origine, source sous le titre, PDF.
+- [ ] Mettre à jour l'espace Green et le Mapping de /ecosysteme (précision demandée au propriétaire).

@@ -15,7 +15,8 @@ import { METRICS } from "@/lib/growthMetrics";
 import { buildFormationContext } from "@/utils/formationContextBuilder";
 import { Essential, Story, Workshop } from "./StepView";
 import FinalChallenge from "./FinalChallenge";
-import CourseSlides from "./CourseSlides";
+import DeckViewer from "./DeckViewer";
+import { DECK_SOURCES } from "@/data/decks/sources";
 import { withDeepening } from "@/data/courses/deepening";
 import { downloadCertificatePdf, downloadWorkbookPdf } from "./coursePdf";
 import { cn } from "@/lib/utils";
@@ -39,10 +40,9 @@ const CoursePlayer = ({ course: base, resources, related }: { course: Course; re
   const step = course.steps[stepIndex];
   const challenge = view === CHALLENGE;
   const moment = MOMENTS.find((m) => m.id === params.get("temps"))?.id ?? "essentiel";
-  const deck = params.get("diapos");
-  const slideScope = course.steps.some((s) => s.id === deck) ? deck! : deck ? "tout" : null;
+  const slideScope = params.get("diapos");
   const showSlides = useCallback(
-    (scope: string, index = 0) => setParams({ diapos: scope, n: String(index) }, { replace: index > 0 }),
+    (index: number) => setParams({ diapos: "tout", n: String(index) }, { replace: index > 0 }),
     [setParams],
   );
 
@@ -91,12 +91,12 @@ const CoursePlayer = ({ course: base, resources, related }: { course: Course; re
       <Header />
       <main className="flex-1 pb-16">
         {slideScope ? (
-          <CourseSlides
-            course={course}
-            scope={slideScope}
+          <DeckViewer
+            slug={course.slug}
+            pole={course.pole ?? "academy"}
             index={Number(params.get("n") ?? 0)}
             onChange={showSlides}
-            onClose={() => go(slideScope === "tout" ? null : slideScope)}
+            onClose={() => go(null)}
           />
         ) : !step && !challenge ? (
           <>
@@ -107,6 +107,7 @@ const CoursePlayer = ({ course: base, resources, related }: { course: Course; re
                     <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> Toutes les formations
                   </Link>
                   <h1 className="text-4xl font-bold md:text-5xl">{course.title}</h1>
+                  <p className="mt-3 max-w-xl text-sm text-white/75">Source : {DECK_SOURCES[course.slug]}</p>
                   <p className="mt-4 max-w-xl text-lg text-white/85">{course.tagline}</p>
                   <ul className="my-6 flex flex-wrap gap-2 text-sm">
                     {[`${course.steps.length} étapes`, `Environ ${duration}`, "1 seule évaluation, à la fin"].map((t) => (
@@ -116,7 +117,7 @@ const CoursePlayer = ({ course: base, resources, related }: { course: Course; re
                   <Button size="lg" onClick={() => go(filled ? resume?.id ?? CHALLENGE : course.steps[0].id)}>
                     {filled ? "Reprendre" : "Commencer"} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
                   </Button>
-                  <Button size="lg" variant="secondary" className="ms-3" onClick={() => showSlides("tout")}>
+                  <Button size="lg" variant="secondary" className="ms-3" onClick={() => showSlides(0)}>
                     <Presentation className="me-2 h-4 w-4" /> Diapositives
                   </Button>
                   {related && (
@@ -280,10 +281,6 @@ const CoursePlayer = ({ course: base, resources, related }: { course: Course; re
                   </div>
                   <img src={step.image} alt="" className="hidden aspect-[4/3] w-full rounded-xl object-cover sm:block" />
                 </header>
-
-                <Button variant="outline" size="sm" onClick={() => showSlides(step.id)}>
-                  <Presentation className="me-2 h-4 w-4" /> Diapositives de cette étape
-                </Button>
 
                 <Tabs value={moment} onValueChange={(temps) => go(step.id, temps)}>
                   <TabsList className="grid w-full grid-cols-3">
