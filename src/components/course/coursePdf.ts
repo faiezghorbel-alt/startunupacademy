@@ -1,4 +1,5 @@
 import type { Answers, Course } from "@/lib/course";
+import { METRICS, computeFromAnswers, formatValue } from "@/lib/growthMetrics";
 
 export async function downloadWorkbookPdf(course: Course, answers: Answers) {
   const { default: jsPDF } = await import("jspdf");
@@ -25,6 +26,11 @@ export async function downloadWorkbookPdf(course: Course, answers: Answers) {
     step.workshop.fields.forEach((field) => {
       write(field.label, 10, true, 0);
       write(answers[field.id]?.trim() || "-", 10, false, 3);
+    });
+    step.metrics?.forEach((id) => {
+      const { value } = computeFromAnswers(id, answers);
+      // The built-in PDF font has no narrow space, used by French number formatting.
+      if (value !== null) write(`${METRICS[id].name} : ${formatValue(value, METRICS[id].unit)}`.replace(/[\u202f\u00a0]/g, " "), 10);
     });
   });
   doc.save(`carnet-${course.slug}.pdf`);

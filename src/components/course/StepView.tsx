@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { AlertTriangle, History, Sparkles } from "lucide-react";
 import CourseDiagram from "./CourseDiagram";
+import MetricFormulas from "./MetricFormulas";
+import MetricCalculator, { MetricSummary } from "./MetricCalculator";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import ProjectContextBadge from "@/components/shared/ProjectContextBadge";
 import type { useCourseWorkbook } from "@/hooks/useCourse";
 import { affordableLoss, breakEven, stepProgress, type CourseStep } from "@/lib/course";
+import { METRICS, computeFromAnswers, formatValue, type MetricId } from "@/lib/growthMetrics";
 
 export const Essential = ({ step }: { step: CourseStep }) => (
   <div className="space-y-5">
@@ -23,6 +26,7 @@ export const Essential = ({ step }: { step: CourseStep }) => (
       ))}
     </ul>
     <CourseDiagram diagram={step.essential.diagram} />
+    {step.metrics && <MetricFormulas ids={step.metrics} />}
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-xl border border-status-warning/40 bg-status-warning/10 p-4 text-sm">
         <p className="mb-1 flex items-center gap-2 font-semibold">
@@ -68,20 +72,27 @@ export const Story = ({ step }: { step: CourseStep }) => (
 
 interface WorkshopProps {
   step: CourseStep;
+  /** Every metric of the course, for the step that gathers the results. */
+  courseMetrics: MetricId[];
   workbook: ReturnType<typeof useCourseWorkbook>;
 }
 
 const SAVE_LABEL = { idle: "", saving: "Enregistrement…", saved: "Enregistré", error: "Non enregistré" };
 
-export const Workshop = ({ step, workbook }: WorkshopProps) => {
+export const Workshop = ({ step, courseMetrics, workbook }: WorkshopProps) => {
   const { data, ready, loadFailed, signedIn, saveState } = workbook;
   const answers = data.current;
   const progress = stepProgress(step, answers);
   const loss = step.workshop.affordableLoss ? affordableLoss(answers) : null;
   const balance = step.workshop.breakEven ? breakEven(answers) : null;
+  const results = (values: Record<string, string>) =>
+    (step.metrics ?? []).flatMap((id) => {
+      const { value } = computeFromAnswers(id, values);
+      return value === null ? [] : [{ id, text: `${METRICS[id].name} : ${formatValue(value, METRICS[id].unit)}` }];
+    });
   const versions = data.rounds
     .map((round, i) => ({ ...round, number: i + 1 }))
-    .filter((round) => step.workshop.fields.some((f) => round.answers[f.id]?.trim()))
+    .filter((round) => step.workshop.fields.some((f) => round.answers[f.id]?.trim()) || results(round.answers).length > 0)
     .reverse();
 
   return (
@@ -105,6 +116,11 @@ export const Workshop = ({ step, workbook }: WorkshopProps) => {
       )}
       {saveState === "error" && (
         <Button variant="outline" size="sm" onClick={workbook.retry}>Réessayer l'enregistrement</Button>
+      )}
+
+      {step.workshop.summary && <MetricSummary ids={courseMetrics} answers={answers} />}
+      {step.metrics && (
+        <MetricCalculator ids={step.metrics} answers={answers} disabled={!ready} onChange={workbook.setAnswer} />
       )}
 
       <div className="grid gap-4 sm:grid-cols-6">
@@ -163,6 +179,9 @@ export const Workshop = ({ step, workbook }: WorkshopProps) => {
                   </p>
                 ) : null,
               )}
+              {results(round.answers).map((r) => (
+                <p key={r.id} className="mt-1">{r.text}</p>
+              ))}
             </div>
           ))}
         </details>

@@ -1,5 +1,6 @@
 // Shared model of an Academy course: short steps (essential, real case, workshop)
 // and one single assessment at the end. A new course only needs a data file.
+import type { MetricId } from "./growthMetrics";
 
 export const PASS_SCORE = 70;
 export const MAX_ROUNDS = 10;
@@ -24,7 +25,16 @@ export interface CourseStep {
   image: string;
   essential: { idea: string; points: string[]; diagram: Diagram; mistake: string; remember: string };
   story: { name: string; context: string; moves: string[]; lesson: string; yourTurn: string };
-  workshop: { goal: string; fields: WorkshopField[]; affordableLoss?: boolean; breakEven?: boolean };
+  /** Formulas explained with a worked example, then offered as calculators in the workshop. */
+  metrics?: MetricId[];
+  workshop: {
+    goal: string;
+    fields: WorkshopField[];
+    affordableLoss?: boolean;
+    breakEven?: boolean;
+    /** Gathers every result the learner has calculated in the course. */
+    summary?: boolean;
+  };
 }
 
 export interface Scenario {
@@ -43,6 +53,8 @@ export interface Course {
   /** Pole colour of the badges; Academy when absent. */
   pole?: "academy" | "green";
   source: string;
+  /** Online references behind the course. */
+  links?: { label: string; url: string }[];
   steps: CourseStep[];
   scenarios: Scenario[];
   further: { title: string; chapter: string; idea: string }[];

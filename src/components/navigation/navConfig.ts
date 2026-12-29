@@ -79,6 +79,7 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
     items: [
       { to: "/formation/growth-hacking", title: "Growth Hacking", desc: "Acquisition et rétention", kind: "A" },
       { to: "/formation/scaling-lean", title: "Scaling Lean", desc: "Traction et expérimentation", kind: "A" },
+      { to: "/formation/metriques-croissance", title: "Métriques & Croissance", desc: "Formules, cap table, écosystèmes", kind: "A" },
       { to: "/formation/croissance", title: "Croissance & métriques", desc: "86 KPIs, heatmap", kind: "A" },
       { to: "/formation/startup-marketing", title: "Marketing des startups", desc: "Positionnement", kind: "A" },
       { to: "/financement", title: "Financement", desc: "Programmes et fonds", kind: "P" },

@@ -101,3 +101,8 @@
 
 ## Écosystème du calculateur et formation Green Business
 - Terminé : calculateur Scaling Lean avec communauté / région / pays (métriques et calculateurs propres), secteur en choix séparé ; formation Green Business (/formation/green-business, 7 étapes, 14 décisions).
+
+## Formation Métriques & Croissance
+- Terminé : /formation/metriques-croissance, 7 étapes, formules avec exemple et calculateurs, listes data room et cap table (CSV), défi final de 14 décisions.
+- Vérifié : 375 et 695 px sans débordement, carnet et défi avec écritures simulées, PDF, téléchargements ; 97 tests.
+- Limites : français seulement ; exemples fictifs ; seuils de praticiens à valider ; Notion via import CSV, pas de connexion directe.

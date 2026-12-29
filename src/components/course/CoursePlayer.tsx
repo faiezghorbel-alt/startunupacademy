@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCourseCompletion, useCourseWorkbook } from "@/hooks/useCourse";
 import { useAuth } from "@/hooks/useAuth";
 import { stepProgress, type Course } from "@/lib/course";
+import { METRICS } from "@/lib/growthMetrics";
 import { buildFormationContext } from "@/utils/formationContextBuilder";
 import { Essential, Story, Workshop } from "./StepView";
 import FinalChallenge from "./FinalChallenge";
@@ -39,7 +40,7 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
   const context = useMemo(
     () =>
       buildFormationContext(
-        course.steps.map((s) => ({ module: s.principle, title: s.title, content: [s.essential.idea, ...s.essential.points] })),
+        course.steps.map((s) => ({ module: s.principle, title: s.title, content: [s.essential.idea, ...s.essential.points, ...(s.metrics ?? []).map((id) => `${METRICS[id].name} : ${METRICS[id].formula}`)] })),
       ),
     [course],
   );
@@ -55,6 +56,8 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
   const totals = course.steps.map((s) => stepProgress(s, workbook.data.current));
   const filled = totals.reduce((n, t) => n + t.done, 0);
   const fields = totals.reduce((n, t) => n + t.total, 0);
+  // Calculator figures count as work to keep and download, not as workshop fields to complete.
+  const hasWork = filled > 0 || Object.entries(workbook.data.current).some(([key, v]) => key.startsWith("calc.") && v.trim());
   const minutes = course.steps.reduce((n, s) => n + s.minutes, 0);
   const rounded = Math.round(minutes / 30) * 30;
   const duration = `${Math.floor(rounded / 60)} h${rounded % 60 ? " 30" : ""}`;
@@ -155,10 +158,10 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
               </section>
 
               <section className="flex flex-wrap gap-3">
-                <Button variant="outline" disabled={!filled} onClick={() => downloadWorkbookPdf(course, workbook.data.current)}>
+                <Button variant="outline" disabled={!hasWork} onClick={() => downloadWorkbookPdf(course, workbook.data.current)}>
                   <Download className="me-2 h-4 w-4" /> Télécharger mon carnet
                 </Button>
-                <Button variant="outline" disabled={!filled || !workbook.ready} onClick={workbook.freeze}>
+                <Button variant="outline" disabled={!hasWork || !workbook.ready} onClick={workbook.freeze}>
                   <RefreshCcw className="me-2 h-4 w-4" /> Nouveau tour : garder cette version
                 </Button>
                 {passed && user && (
@@ -190,6 +193,20 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
                   ))}
                 </div>
                 <p className="mt-6 text-xs text-muted-foreground">{course.source}</p>
+                {course.links && (
+                  <details className="mt-3 rounded-xl border bg-card p-4 text-sm">
+                    <summary className="cursor-pointer font-semibold">Références en ligne ({course.links.length})</summary>
+                    <ul className="mt-2 space-y-1">
+                      {course.links.map((link) => (
+                        <li key={link.url}>
+                          <a href={link.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </section>
               {resources && (
                 <section aria-labelledby="course-tools">
@@ -252,7 +269,7 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
                   </TabsList>
                   <TabsContent value="essentiel" className="pt-4"><Essential step={step} /></TabsContent>
                   <TabsContent value="cas" className="pt-4"><Story step={step} /></TabsContent>
-                  <TabsContent value="atelier" className="pt-4"><Workshop step={step} workbook={workbook} /></TabsContent>
+                  <TabsContent value="atelier" className="pt-4"><Workshop step={step} workbook={workbook} courseMetrics={course.steps.flatMap((s) => s.metrics ?? [])} /></TabsContent>
                 </Tabs>
 
                 <div className="flex justify-between gap-3 border-t pt-5">
