@@ -121,7 +121,7 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
                       key={s.id}
                       type="button"
                       onClick={() => go(s.id)}
-                      className="group overflow-hidden rounded-2xl border bg-card text-start transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group flex flex-col items-stretch justify-start overflow-hidden rounded-2xl border bg-card text-start transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <img src={s.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                       <span className="block space-y-2 p-4">
@@ -205,7 +205,7 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
               <Button variant="ghost" size="sm" onClick={() => go(null)}>
                 <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" /> {course.title}
               </Button>
-              <ol className="flex items-center gap-2">
+              <ol className="flex flex-wrap items-center gap-2">
                 {[...course.steps.map((s) => s.id), CHALLENGE].map((id, i) => (
                   <li key={id}>
                     <button

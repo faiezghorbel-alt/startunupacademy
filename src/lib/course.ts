@@ -24,7 +24,7 @@ export interface CourseStep {
   image: string;
   essential: { idea: string; points: string[]; diagram: Diagram; mistake: string; remember: string };
   story: { name: string; context: string; moves: string[]; lesson: string; yourTurn: string };
-  workshop: { goal: string; fields: WorkshopField[]; affordableLoss?: boolean };
+  workshop: { goal: string; fields: WorkshopField[]; affordableLoss?: boolean; breakEven?: boolean };
 }
 
 export interface Scenario {
@@ -109,4 +109,22 @@ export function affordableLoss(answers: Answers) {
   const hours = read("lossHours");
   const weeks = read("lossWeeks");
   return { money, totalHours: hours * weeks, weeks, complete: money > 0 && hours > 0 && weeks > 0 };
+}
+
+/**
+ * Monthly break-even of the learner's profit formula: the sales needed each month
+ * so that the margin per sale covers the fixed costs. Null while a figure is missing.
+ */
+export function breakEven(answers: Answers) {
+  const read = (key: string) => {
+    const raw = (answers[key] ?? "").replace(/\s/g, "").replace(",", ".");
+    const n = Number(raw);
+    return raw && Number.isFinite(n) && n >= 0 ? n : null;
+  };
+  const price = read("price");
+  const unitCost = read("unitCost");
+  const fixedCosts = read("fixedCosts");
+  if (price === null || unitCost === null || fixedCosts === null) return null;
+  const margin = Number((price - unitCost).toFixed(6));
+  return { margin, units: margin > 0 ? Math.ceil(Number((fixedCosts / margin).toFixed(6))) : null };
 }

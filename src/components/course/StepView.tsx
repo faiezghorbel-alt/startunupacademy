@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import ProjectContextBadge from "@/components/shared/ProjectContextBadge";
 import type { useCourseWorkbook } from "@/hooks/useCourse";
-import { affordableLoss, stepProgress, type CourseStep } from "@/lib/course";
+import { affordableLoss, breakEven, stepProgress, type CourseStep } from "@/lib/course";
 
 export const Essential = ({ step }: { step: CourseStep }) => (
   <div className="space-y-5">
@@ -78,6 +78,7 @@ export const Workshop = ({ step, workbook }: WorkshopProps) => {
   const answers = data.current;
   const progress = stepProgress(step, answers);
   const loss = step.workshop.affordableLoss ? affordableLoss(answers) : null;
+  const balance = step.workshop.breakEven ? breakEven(answers) : null;
   const versions = data.rounds
     .map((round, i) => ({ ...round, number: i + 1 }))
     .filter((round) => step.workshop.fields.some((f) => round.answers[f.id]?.trim()))
@@ -133,6 +134,14 @@ export const Workshop = ({ step, workbook }: WorkshopProps) => {
         <p className="rounded-xl border border-pole-academy/30 bg-pole-academy/10 p-4 font-semibold">
           Votre plafond : {loss.money.toLocaleString("fr-FR")} DT et {loss.totalHours.toLocaleString("fr-FR")} heures sur{" "}
           {loss.weeks} semaines. Au-delà, on s'arrête ou on change.
+        </p>
+      )}
+
+      {balance && (
+        <p className="rounded-xl border border-pole-academy/30 bg-pole-academy/10 p-4 font-semibold" role="status">
+          {balance.units === null
+            ? "Chaque vente ne laisse aucune marge : revoyez le prix ou le coût avant d'aller plus loin."
+            : `Marge par vente : ${balance.margin.toLocaleString("fr-FR")} DT. Seuil d'équilibre : ${balance.units.toLocaleString("fr-FR")} ventes par mois.`}
         </p>
       )}
 

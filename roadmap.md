@@ -88,3 +88,8 @@
 - Terminé : deux parcours de cinq étapes à partir des ouvrages fournis, ateliers itératifs et défi final unique de dix décisions chacun, outils existants préservés.
 - Vérifié : navigation, carnets distincts sauvegardés/rechargés et versions, PDF carnet/attestation, défis réussis avec enregistrement simulé sans créer de fausse certification ; mobile 375 px, 889 px, ordinateur 1280 px, clair/sombre ; 80 tests passent.
 - Limites conservées du modèle Effectuation : français seulement, score calculé sur l’appareil, arabe non pris en charge dans les PDF, carnets non intégrés à l’export des données personnelles et réussites non affichées dans le cockpit.
+
+## Formation Business Model
+- Terminé : parcours de sept étapes en 3 temps à partir de six ouvrages, calcul du seuil d’équilibre, défi final unique de quatorze décisions, anciens supports et bibliothèque de modèles conservés.
+- Vérifié : 375 et 889 px sans débordement, carnet sauvegardé/rechargé, défi réussi avec enregistrement simulé, carnet PDF téléchargé ; 83 tests passent.
+- Limites inchangées : français seulement, score calculé sur l’appareil, arabe non pris en charge dans les PDF.

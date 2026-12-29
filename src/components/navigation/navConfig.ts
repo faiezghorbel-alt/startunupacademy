@@ -52,7 +52,7 @@ export const JOURNEY_NAV: JourneyNavStage[] = [
       { to: "/communaute/lean-canvas-lab", title: "Lean Canvas Lab", desc: "Atelier interactif", kind: "O" },
       { to: "/startups", title: "Mom Test", desc: "Entretiens clients", kind: "A" },
       { to: "/pole-strategique", title: "MVP Validator & tests V1", desc: "Pôle Stratégique", kind: "O" },
-      { to: "/formation/business-model", title: "Business Model", desc: "Patterns et canevas", kind: "A" },
+      { to: "/formation/business-model", title: "Business Model", desc: "Parcours, modèles et canevas", kind: "A" },
       { to: "/formation/bm-comparison", title: "BMC vs Lean", desc: "Choisir son canevas", kind: "A" },
       { to: "/market-intelligence", title: "Market Intelligence", desc: "Analyse marché Tunisie", kind: "O" },
     ],
