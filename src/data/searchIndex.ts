@@ -17,6 +17,7 @@ import { studentStartupLabSlidesData } from './studentStartupLabSlidesData';
 import { leanCanvasCourse } from './courses/leanCanvas';
 import { scalingLeanCourse } from './courses/scalingLean';
 import { businessModelCourse } from './courses/businessModel';
+import { greenBusinessCourse } from './courses/greenBusiness';
 import { growthHackingSlides } from './growthHackingSlidesData';
 import { MARKETING_SLIDES } from './startupMarketingSlidesData';
 import { platformStrategySlidesData } from './platformStrategySlidesData';
@@ -46,6 +47,7 @@ const slideSources: { slides: any[]; formation: string; href: string }[] = [
   { slides: metricsSlidesData, formation: 'Design Thinking - Metrics', href: '/formation/design-thinking' },
   { slides: studentStartupLabSlidesData, formation: 'Student Startup Lab', href: '/startups' },
   { slides: leanCanvasCourse.steps.map((s) => ({ title: s.title, module: s.principle, content: [s.essential.idea, ...s.essential.points, s.story.name] })), formation: 'Lean Canvas / Running Lean', href: '/formation/lean-canvas' },
+  { slides: greenBusinessCourse.steps.map((s) => ({ title: s.title, module: s.principle, content: [s.essential.idea, ...s.essential.points, s.story.name] })), formation: 'Green Business', href: '/formation/green-business' },
   { slides: businessModelCourse.steps.map((s) => ({ title: s.title, module: s.principle, content: [s.essential.idea, ...s.essential.points, s.story.name] })), formation: 'Business Model', href: '/formation/business-model' },
   { slides: scalingLeanCourse.steps.map((s) => ({ title: s.title, module: s.principle, content: [s.essential.idea, ...s.essential.points, s.story.name] })), formation: 'Scaling Lean', href: '/formation/scaling-lean' },
   { slides: growthHackingSlides, formation: 'Growth Hacking', href: '/formation/growth-hacking' },
@@ -84,7 +86,7 @@ const formations: SearchResult[] = [
   { id: 'f-ef', title: 'Effectuation', description: 'Saras Sarasvathy - Entrepreneuriat', category: 'formation', categoryLabel: 'Formation', href: '/formation/effectuation', keywords: ['effectuation', 'sarasvathy', 'bird in hand'] },
   { id: 'f-mt', title: 'Montage des Startups', description: 'De l\'idée au lancement', category: 'formation', categoryLabel: 'Formation', href: '/formation/startup-montage', keywords: ['montage', 'startup', 'lancement'] },
   { id: 'f-lo', title: 'Operating Model des Licornes', description: 'Marketing des licornes françaises', category: 'formation', categoryLabel: 'Formation', href: '/formation/operating-model', keywords: ['licorne', 'marketing', 'alan', 'payfit', 'contentsquare'] },
-  { id: 'f-gbm', title: 'Entrepreneuriat Vert', description: 'Innovation durable et business models verts', category: 'formation', categoryLabel: 'Formation', href: '/formation/business-model', keywords: ['vert', 'durable', 'green', 'environnement', 'ecologie'] },
+  { id: 'f-gbm', title: 'Green Business', description: 'Entrepreneuriat vert : communauté, région, pays, circularité et impact', category: 'formation', categoryLabel: 'Formation', href: '/formation/green-business', keywords: ['vert', 'durable', 'green', 'environnement', 'ecologie', 'circulaire', 'greenwashing'] },
   { id: 'f-bmc', title: 'Guide BMC Pratique', description: 'Business Model Canvas - Sophie Racquez', category: 'formation', categoryLabel: 'Formation', href: '/formation/business-model', keywords: ['bmc', 'business model canvas', 'racquez'] },
   { id: 'f-sp', title: 'Startup Program Design', description: 'Concevoir des accélérateurs et incubateurs', category: 'formation', categoryLabel: 'Formation', href: '/ecosysteme', keywords: ['accélérateur', 'incubateur', 'programme', 'startup'] },
 ];
@@ -181,7 +183,7 @@ export function getSearchIndex(): SearchResult[] {
       categoryLabel: 'Slide',
       module: slide.module,
       formation: 'Entrepreneuriat Vert',
-      href: '/formation/business-model',
+      href: '/formation/green-business',
       keywords: [
         slide.title?.toLowerCase(),
         slide.module?.toLowerCase(),

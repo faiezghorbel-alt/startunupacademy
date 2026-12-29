@@ -98,3 +98,6 @@
 - Terminé : 13 modèles, 9 écosystèmes, 3 phases avec métrique prioritaire, calculateurs dédiés, objectif personnel ; phase et secteur repris du projet actif ; visible aussi dans Croissance.
 - Vérifié : tous les modèles et métriques ouverts, 375 et 695 px sans débordement, calculs testés (88 tests).
 - Non vérifié : préremplissage avec un projet enregistré réel. Recommandations par écosystème rédigées par l’agent, à valider ; repères chiffrés non sourcés conservés pour les six anciens types.
+
+## Écosystème du calculateur et formation Green Business
+- Terminé : calculateur Scaling Lean avec communauté / région / pays (métriques et calculateurs propres), secteur en choix séparé ; formation Green Business (/formation/green-business, 7 étapes, 14 décisions).

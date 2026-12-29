@@ -1,5 +1,5 @@
 // Rules of the Scaling Lean calculator: metrics, business model patterns, founder
-// phases and ecosystems. Pure functions only, tested in src/test/patternMetrics.test.ts.
+// phases, sectors and ecosystems. Pure functions only, tested in src/test/patternMetrics.test.ts.
 
 export type Phase = "probleme" | "produit" | "echelle";
 
@@ -264,6 +264,97 @@ export const METRICS: Metric[] = [
     compute: (v) => ratio(v.paidMargin, v.aidCost, 100),
     note: "Sous 100 %, les clients payants ne financent pas toute la mission.",
   },
+  // Ecosystem metrics: community, region, country.
+  {
+    id: "community-engagement", name: "Engagement de la communauté", formula: "Membres actifs dans le mois ÷ membres", unit: "%", better: "higher",
+    inputs: [i("members", "Membres de la communauté", "300"), i("activeMembers", "Membres actifs ce mois-ci", "90")],
+    compute: (v) => ratio(v.activeMembers, v.members, 100),
+    note: "Définissez ce qu’est un membre actif : venir, répondre, contribuer ou acheter.",
+  },
+  {
+    id: "community-conversion", name: "Membres devenus clients", formula: "Membres clients ÷ membres", unit: "%", better: "higher",
+    inputs: [i("members", "Membres de la communauté", "300"), i("memberClients", "Membres qui ont payé", "45")],
+    compute: (v) => ratio(v.memberClients, v.members, 100),
+    note: "Une communauté qui applaudit sans payer n’a pas encore validé votre offre.",
+  },
+  {
+    id: "referral", name: "Clients venus par recommandation", formula: "Nouveaux clients recommandés ÷ nouveaux clients", unit: "%", better: "higher",
+    inputs: [i("newCustomers", "Nouveaux clients du mois", "30"), i("referred", "Parmi eux, venus par un membre ou un client", "12")],
+    compute: (v) => ratio(v.referred, v.newCustomers, 100),
+    note: "Demandez à chaque nouveau client qui lui a parlé de vous.",
+  },
+  {
+    id: "community-contribution", name: "Contribution des membres", formula: "Membres contributeurs ÷ membres actifs", unit: "%", better: "higher",
+    inputs: [i("activeMembers", "Membres actifs ce mois-ci", "90"), i("contributors", "Membres qui ont proposé, testé ou aidé", "18")],
+    compute: (v) => ratio(v.contributors, v.activeMembers, 100),
+    note: "La co-conception montre que la communauté s’approprie le projet.",
+  },
+  {
+    id: "community-value", name: "Valeur rendue à la communauté", formula: "Sommes reversées localement ÷ revenu", unit: "%", better: "higher",
+    inputs: [i("returned", "Reversé aux membres ou à la communauté (parts, achats, actions)", "4500", "DT"), i("totalRevenue", "Revenu total", "30000", "DT")],
+    compute: (v) => ratio(v.returned, v.totalRevenue, 100),
+    note: "Rendez ce chiffre visible : il entretient la confiance.",
+  },
+  {
+    id: "market-size", name: "Marché accessible dans la zone", formula: "Clients potentiels × dépense annuelle par client", unit: "DT", better: "higher",
+    inputs: [i("potential", "Clients potentiels dans la zone visée", "4000"), i("yearSpend", "Dépense annuelle par client", "600", "DT")],
+    compute: (v) => v.potential * v.yearSpend,
+    note: "Citez d’où vient le nombre de clients potentiels (recensement, registre, enquête).",
+  },
+  {
+    id: "zone-reach", name: "Pénétration de la zone", formula: "Clients actifs ÷ clients potentiels", unit: "%", better: "higher",
+    inputs: [i("zoneClients", "Clients actifs dans la zone", "120"), i("potential", "Clients potentiels dans la zone visée", "4000")],
+    compute: (v) => ratio(v.zoneClients, v.potential, 100),
+    note: "Saturez une zone avant d’en ouvrir une autre : le bouche-à-oreille y coûte moins cher.",
+  },
+  {
+    id: "zone-coverage", name: "Délégations couvertes", formula: "Délégations servies ÷ délégations visées", unit: "%", better: "higher",
+    inputs: [i("targetZones", "Délégations visées", "12"), i("servedZones", "Délégations avec au moins un client", "5")],
+    compute: (v) => ratio(v.servedZones, v.targetZones, 100),
+    note: "Une couverture large et faible coûte souvent plus cher qu’une présence dense.",
+  },
+  {
+    id: "local-sourcing", name: "Achats locaux", formula: "Achats dans la région ÷ achats totaux", unit: "%", better: "higher",
+    inputs: [i("totalPurchases", "Achats du mois", "12000", "DT"), i("localPurchases", "Dont auprès de fournisseurs de la région", "7800", "DT")],
+    compute: (v) => ratio(v.localPurchases, v.totalPurchases, 100),
+    note: "Précisez la limite de la région retenue, et gardez-la d’une période à l’autre.",
+  },
+  {
+    id: "local-jobs", name: "Emplois locaux pour 100 000 DT", formula: "Emplois créés ÷ investissement × 100 000", unit: "nombre", better: "higher",
+    inputs: [i("jobs", "Emplois créés dans la région (équivalent temps plein)", "6"), i("investment", "Investissement total", "150000", "DT")],
+    compute: (v) => ratio(v.jobs, v.investment, 100000),
+    note: "Comptez les emplois réellement pourvus, pas les emplois espérés.",
+  },
+  {
+    id: "serve-cost", name: "Coût de desserte par client", formula: "Déplacements et livraisons ÷ clients servis", unit: "DT", better: "lower",
+    inputs: [i("logistics", "Déplacements et livraisons du mois", "1800", "DT"), i("served", "Clients servis dans le mois", "120")],
+    compute: (v) => ratio(v.logistics, v.served),
+    note: "Calculez-le zone par zone : l’intérieur et le littoral n’ont pas le même coût.",
+  },
+  {
+    id: "market-share", name: "Part du marché accessible", formula: "Revenu annuel ÷ marché accessible", unit: "%", better: "higher",
+    inputs: [i("yearRevenue", "Votre revenu annuel", "120000", "DT"), i("market", "Marché accessible annuel", "2400000", "DT")],
+    compute: (v) => ratio(v.yearRevenue, v.market, 100),
+    note: "Calculez d’abord le marché accessible, avec sa source.",
+  },
+  {
+    id: "governorates", name: "Couverture nationale", formula: "Gouvernorats avec des clients ÷ gouvernorats visés", unit: "%", better: "higher",
+    inputs: [i("targetGovernorates", "Gouvernorats visés (24 au plus)", "24"), i("servedGovernorates", "Gouvernorats avec au moins un client", "7")],
+    compute: (v) => ratio(v.servedGovernorates, v.targetGovernorates, 100),
+    note: "Regardez aussi la part des régions intérieures, pas seulement le nombre.",
+  },
+  {
+    id: "zone-concentration", name: "Poids du premier gouvernorat", formula: "Revenu du 1er gouvernorat ÷ revenu total", unit: "%", better: "lower",
+    inputs: [i("topZoneRevenue", "Revenu du premier gouvernorat", "18000", "DT"), i("totalRevenue", "Revenu total", "30000", "DT")],
+    compute: (v) => ratio(v.topZoneRevenue, v.totalRevenue, 100),
+    note: "Une activité très concentrée dépend des aléas d’une seule zone.",
+  },
+  {
+    id: "export-share", name: "Part à l’export", formula: "Revenu à l’export ÷ revenu total", unit: "%", better: "higher",
+    inputs: [i("exportRevenue", "Revenu venu de l’étranger", "6000", "DT"), i("totalRevenue", "Revenu total", "30000", "DT")],
+    compute: (v) => ratio(v.exportRevenue, v.totalRevenue, 100),
+    note: "Suivez chaque pays à part : règles, paiement et délais diffèrent.",
+  },
 ];
 
 export interface Pattern {
@@ -302,7 +393,7 @@ export const PATTERNS: Pattern[] = [
   p("impact", "Impact social et solidaire", "Un modèle viable au service d’une mission.", "Inclusion, tarifs solidaires", ["sroi", "cross-subsidy", "cross-subsidy"], ["unit-economics"]),
 ];
 
-export interface Ecosystem {
+export interface Sector {
   id: string;
   name: string;
   /** Matches the sector saved on a project. */
@@ -312,7 +403,7 @@ export interface Ecosystem {
 }
 
 /** Teaching suggestions, not market statistics. */
-export const ECOSYSTEMS: Ecosystem[] = [
+export const SECTORS: Sector[] = [
   { id: "saas-b2b", name: "Logiciel et services B2B", match: /saas|deeptech|^ai$|^tech$|^iot$/i, patterns: ["saas", "usage", "freemium", "ecosystem", "licensing"], watch: "Les cycles de vente B2B sont longs : suivez aussi le temps entre premier contact et paiement." },
   { id: "fintech", name: "Fintech", match: /fintech/i, patterns: ["usage", "saas", "marketplace", "ecosystem", "licensing"], watch: "Vérifiez les agréments nécessaires avant tout test avec de l’argent réel." },
   { id: "commerce", name: "Commerce et marketplaces", match: /commerce|marketplace/i, patterns: ["marketplace", "ecommerce", "franchise", "advertising"], watch: "Mesurez les retours, les commandes refusées et le coût de la livraison." },
@@ -324,15 +415,49 @@ export const ECOSYSTEMS: Ecosystem[] = [
   { id: "social", name: "Économie sociale et solidaire", match: /social|impact/i, patterns: ["impact", "circular", "marketplace", "freemium"], watch: "Suivez ensemble la viabilité économique et le résultat social." },
 ];
 
-export const ecosystemForSector = (sector?: string | null) =>
-  sector ? ECOSYSTEMS.find((e) => e.match.test(sector.trim()))?.id ?? null : null;
+export const sectorKeyFor = (sector?: string | null) =>
+  sector ? SECTORS.find((e) => e.match.test(sector.trim()))?.id ?? null : null;
 
-/** Patterns of the ecosystem first, in its order; the others keep the general order. */
-export function patternsForEcosystem(ecosystemId: string | null) {
-  const frequent = ECOSYSTEMS.find((e) => e.id === ecosystemId)?.patterns ?? [];
+/** Patterns frequent in the sector first, in its order; the others keep the general order. */
+export function patternsForSector(sectorId: string | null) {
+  const frequent = SECTORS.find((e) => e.id === sectorId)?.patterns ?? [];
   const rank = (id: string) => (frequent.includes(id) ? frequent.indexOf(id) : frequent.length);
   return [...PATTERNS].sort((a, b) => rank(a.id) - rank(b.id));
 }
+
+export type EcosystemId = "communaute" | "region" | "pays";
+
+export interface Ecosystem {
+  id: EcosystemId;
+  name: string;
+  question: string;
+  /** The single ecosystem metric to watch first in each phase. */
+  focus: Record<Phase, string>;
+  metrics: string[];
+  watch: string;
+}
+
+/** The founder's ecosystem: the community, region or country the project grows in. */
+export const ECOSYSTEMS: Ecosystem[] = [
+  {
+    id: "communaute", name: "Communauté", question: "Un groupe qui partage un besoin ou un lieu",
+    focus: { probleme: "community-engagement", produit: "community-conversion", echelle: "referral" },
+    metrics: ["community-engagement", "community-conversion", "referral", "community-contribution", "community-value"],
+    watch: "Coopérative, quartier, étudiants, diaspora ou métier : nommez la communauté et les personnes relais.",
+  },
+  {
+    id: "region", name: "Région", question: "Un gouvernorat ou une région",
+    focus: { probleme: "market-size", produit: "zone-reach", echelle: "zone-coverage" },
+    metrics: ["market-size", "zone-reach", "zone-coverage", "local-sourcing", "local-jobs", "serve-cost"],
+    watch: "Repérez les acteurs de la région (pépinière, université, collectivité) et les contraintes de transport.",
+  },
+  {
+    id: "pays", name: "Pays", question: "Le marché national et l’export",
+    focus: { probleme: "market-size", produit: "market-share", echelle: "governorates" },
+    metrics: ["market-size", "market-share", "governorates", "zone-concentration", "export-share"],
+    watch: "Vérifiez la réglementation nationale, et les règles de chaque pays avant d’exporter.",
+  },
+];
 
 /** Reads the typed figures; returns the labels still missing or invalid. */
 export function readInputs(metric: Metric, raw: Record<string, string>) {

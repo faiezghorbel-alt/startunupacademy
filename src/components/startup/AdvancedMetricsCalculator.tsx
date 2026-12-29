@@ -11,14 +11,17 @@ import {
   ECOSYSTEMS,
   METRICS,
   PHASES,
-  ecosystemForSector,
+  SECTORS,
   formatMetric,
   meetsTarget,
-  patternsForEcosystem,
+  patternsForSector,
   phaseForProductStage,
   readInputs,
+  sectorKeyFor,
+  type EcosystemId,
   type Phase,
 } from "@/lib/patternMetrics";
+import { TUNISIA_GOVERNORATES } from "@/data/tunisiaGovernorates";
 import { cn } from "@/lib/utils";
 
 /** Indicative ranges kept from the first calculator, for its original types only. */
@@ -41,20 +44,30 @@ const choice = (selected: boolean) =>
 export const AdvancedMetricsCalculator = () => {
   const { active } = useProjectContext();
   const [pickedPhase, setPhase] = useState<Phase | null>(null);
-  const [pickedEcosystem, setEcosystem] = useState<string | null>(null);
+  const [pickedSector, setSector] = useState<string | null>(null);
+  const [pickedEcosystem, setEcosystem] = useState<EcosystemId | null>(null);
   const [pickedPattern, setPattern] = useState<string | null>(null);
   const [pickedMetric, setMetric] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [targets, setTargets] = useState<Record<string, string>>({});
 
-  // Until the founder chooses, the phase and ecosystem follow the active project.
+  // Until the founder chooses, the phase, sector and ecosystem follow the active project.
   const phase = pickedPhase ?? phaseForProductStage(active?.productStage) ?? "probleme";
-  const ecosystemId = pickedEcosystem ?? ecosystemForSector(active?.sector) ?? "all";
-  const ecosystem = ECOSYSTEMS.find((e) => e.id === ecosystemId);
-  const patterns = patternsForEcosystem(ecosystem?.id ?? null);
+  const governorate = TUNISIA_GOVERNORATES.find((g) => g.name === active?.governorate);
+  const ecosystemId = pickedEcosystem ?? (governorate ? "region" : "communaute");
+  const ecosystem = ECOSYSTEMS.find((e) => e.id === ecosystemId)!;
+  const sectorId = pickedSector ?? sectorKeyFor(active?.sector) ?? "all";
+  const sector = SECTORS.find((e) => e.id === sectorId);
+  const patterns = patternsForSector(sector?.id ?? null);
   const pattern = patterns.find((x) => x.id === pickedPattern) ?? patterns[0];
   const focus = metricById(pattern.focus[phase]);
-  const metric = pickedMetric && pattern.metrics.includes(pickedMetric) ? metricById(pickedMetric) : focus;
+  const ecosystemFocus = metricById(ecosystem.focus[phase]);
+  const available = [...pattern.metrics, ...ecosystem.metrics];
+  const metric = pickedMetric && available.includes(pickedMetric) ? metricById(pickedMetric) : focus;
+  const metricGroups = [
+    { title: "Mon modèle", label: "Métriques du modèle", ids: pattern.metrics },
+    { title: `Mon écosystème : ${ecosystem.name}`, label: "Métriques de l’écosystème", ids: ecosystem.metrics },
+  ];
 
   const { values: numbers, missing } = readInputs(metric, values);
   const complete = missing.length === 0;
@@ -69,7 +82,7 @@ export const AdvancedMetricsCalculator = () => {
       <div className="space-y-2">
         <h2 className="text-2xl font-bold md:text-3xl">Métriques × Business Model</h2>
         <p className="text-muted-foreground">
-          Choisissez votre phase, votre écosystème et votre modèle : le calculateur vous indique la métrique à suivre en priorité.
+          Choisissez votre phase, votre écosystème (communauté, région ou pays) et votre modèle : le calculateur vous indique les métriques à suivre en priorité.
         </p>
         <ProjectContextBadge compact />
       </div>
@@ -96,27 +109,52 @@ export const AdvancedMetricsCalculator = () => {
               </button>
             ))}
           </div>
+          <div className="grid gap-3 sm:grid-cols-3" role="group" aria-label="Écosystème">
+            {ECOSYSTEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={ecosystem.id === item.id}
+                className={choice(ecosystem.id === item.id)}
+                onClick={() => {
+                  setEcosystem(item.id);
+                  setMetric(null);
+                }}
+              >
+                <span className="block font-semibold">{item.name}</span>
+                <span className="block text-xs text-muted-foreground">{item.question}</span>
+              </button>
+            ))}
+          </div>
+          <p className="rounded-xl bg-muted p-3 text-sm">
+            {ecosystem.watch}
+            {ecosystem.id === "region" && governorate && (
+              <span className="mt-1 block font-medium">
+                Votre projet : {governorate.name} (région {governorate.region}).
+              </span>
+            )}
+          </p>
           <div className="space-y-2">
-            <Label htmlFor="ecosystem">Écosystème</Label>
+            <Label htmlFor="sector">Secteur d’activité</Label>
             <Select
-              value={ecosystemId}
+              value={sectorId}
               onValueChange={(value) => {
-                setEcosystem(value);
+                setSector(value);
                 setPattern(null);
                 setMetric(null);
               }}
             >
-              <SelectTrigger id="ecosystem">
+              <SelectTrigger id="sector">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous les écosystèmes</SelectItem>
-                {ECOSYSTEMS.map((e) => (
+                <SelectItem value="all">Tous les secteurs</SelectItem>
+                {SECTORS.map((e) => (
                   <SelectItem key={e.id} value={e.id}>{e.name}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            {ecosystem && <p className="rounded-xl bg-muted p-3 text-sm">{ecosystem.watch}</p>}
+            {sector && <p className="text-sm text-muted-foreground">{sector.watch}</p>}
           </div>
         </CardContent>
       </Card>
@@ -140,7 +178,7 @@ export const AdvancedMetricsCalculator = () => {
               >
                 <span className="block font-semibold">{item.name}</span>
                 <span className="block text-xs text-muted-foreground">{item.description}</span>
-                {ecosystem?.patterns.includes(item.id) && (
+                {sector?.patterns.includes(item.id) && (
                   <Badge variant="academy" className="mt-2">Conseillé ici</Badge>
                 )}
               </button>
@@ -152,26 +190,36 @@ export const AdvancedMetricsCalculator = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">3. Ma métrique</CardTitle>
+          <CardTitle className="text-lg">3. Mes métriques</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="rounded-xl border border-pole-academy/30 bg-pole-academy/10 p-3 text-sm" role="status">
-            <Target className="me-2 inline h-4 w-4" />
-            En phase {PHASES.find((x) => x.id === phase)!.label}, suivez d’abord : <strong>{focus.name}</strong>
-          </p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Métriques du modèle">
-            {pattern.metrics.map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={metric.id === id}
-                className={cn(choice(metric.id === id), "px-3 py-2 text-sm")}
-                onClick={() => setMetric(id)}
-              >
-                {metricById(id).name}
-              </button>
-            ))}
+          <div className="space-y-1 rounded-xl border border-pole-academy/30 bg-pole-academy/10 p-3 text-sm" role="status">
+            <p>
+              <Target className="me-2 inline h-4 w-4" />
+              En phase {PHASES.find((x) => x.id === phase)!.label}, suivez d’abord : <strong>{focus.name}</strong>
+            </p>
+            <p className="ps-6">
+              Dans votre écosystème ({ecosystem.name}) : <strong>{ecosystemFocus.name}</strong>
+            </p>
           </div>
+          {metricGroups.map((group) => (
+            <div key={group.label} className="space-y-2">
+              <p className="text-sm font-medium">{group.title}</p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label={group.label}>
+                {group.ids.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={metric.id === id}
+                    className={cn(choice(metric.id === id), "px-3 py-2 text-sm")}
+                    onClick={() => setMetric(id)}
+                  >
+                    {metricById(id).name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
 
           <div className="rounded-xl bg-muted p-3">
             <p className="text-sm font-medium">{metric.formula}</p>

@@ -40,6 +40,8 @@ export interface Course {
   slug: string;
   title: string;
   tagline: string;
+  /** Pole colour of the badges; Academy when absent. */
+  pole?: "academy" | "green";
   source: string;
   steps: CourseStep[];
   scenarios: Scenario[];

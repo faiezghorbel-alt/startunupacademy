@@ -126,7 +126,7 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
                       <img src={s.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                       <span className="block space-y-2 p-4">
                         <span className="flex items-center justify-between gap-2">
-                          <Badge variant="academy">Étape {i + 1}</Badge>
+                          <Badge variant={course.pole ?? "academy"}>Étape {i + 1}</Badge>
                           <span className="flex items-center gap-1 text-xs text-muted-foreground">
                             {totals[i].done === totals[i].total ? (
                               <><Check className="h-3.5 w-3.5 text-status-success" /> Atelier rempli</>
@@ -235,7 +235,7 @@ const CoursePlayer = ({ course, resources, related }: { course: Course; resource
               <>
                 <header className="grid items-center gap-5 sm:grid-cols-[1fr_14rem]">
                   <div>
-                    <Badge variant="academy">{step.principle}</Badge>
+                    <Badge variant={course.pole ?? "academy"}>{step.principle}</Badge>
                     <h1 className="mt-3 text-3xl font-bold">{step.title}</h1>
                     <p className="mt-1 text-sm text-muted-foreground">
                       Étape {stepIndex + 1} sur {course.steps.length} · {step.minutes} min · {step.chapters}

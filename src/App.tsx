@@ -25,6 +25,7 @@ const LeanCanvasPage = lazy(() => import("./pages/LeanCanvasPage"));
 const ScalingLeanPage = lazy(() => import("./pages/ScalingLeanPage"));
 const GrowthHackingPage = lazy(() => import("./pages/GrowthHackingPage"));
 const BusinessModelPage = lazy(() => import("./pages/BusinessModelPage"));
+const GreenBusinessPage = lazy(() => import("./pages/GreenBusinessPage"));
 const StartupMarketingPage = lazy(() => import("./pages/StartupMarketingPage"));
 const EcosystemPage = lazy(() => import("./pages/EcosystemPage"));
 const StartupsPage = lazy(() => import("./pages/StartupsPage"));
@@ -102,6 +103,7 @@ const App = () => (
           <Route path="/formation/scaling-lean" element={<ScalingLeanPage />} />
           <Route path="/formation/growth-hacking" element={<GrowthHackingPage />} />
           <Route path="/formation/business-model" element={<BusinessModelPage />} />
+          <Route path="/formation/green-business" element={<GreenBusinessPage />} />
           <Route path="/formation/bm-comparison" element={<BMComparisonPage />} />
           <Route path="/formation/croissance" element={<CroissancePage />} />
           <Route path="/formation/startup-marketing" element={<StartupMarketingPage />} />
