@@ -6,8 +6,10 @@ import {
   MessagesSquare, Network, PanelsTopLeft, Pause, Play, Rocket, Scale, Store, UserPlus, Users, Lightbulb, TrendingUp, GraduationCap,
   type LucideIcon,
 } from "lucide-react";
-import { STATIONS, segmentPath } from "@/lib/homeJourney";
+import { STATIONS } from "@/lib/homeJourney";
 import { cn } from "@/lib/utils";
+import JourneyVideo from "./JourneyVideo";
+import { JOURNEY_MEDIA } from "./journeyMedia";
 
 const ICONS: Record<string, LucideIcon> = {
   cofounders: UserPlus, team: Users, cockpit: LayoutDashboard, canvas: PanelsTopLeft, market: LineChart,
@@ -51,7 +53,7 @@ const HomeFlightPath = () => {
 
   return (
     <section
-      className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-card"
+      className="overflow-hidden rounded-[2rem] border border-primary/15 bg-card shadow-elevated"
       aria-label={t("home.path.journey")}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -97,7 +99,7 @@ const HomeFlightPath = () => {
       </ol>
 
       <div className="grid border-t border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="relative isolate overflow-hidden bg-primary px-6 pb-6 pt-7 text-primary-foreground sm:px-8 sm:pt-8 dark:bg-secondary dark:text-secondary-foreground">
+        <div className="home-blue-stage relative isolate overflow-hidden px-6 pb-6 pt-7 text-primary-foreground sm:px-8 sm:pt-8 dark:text-secondary-foreground">
           <span className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 rounded-full border border-current opacity-10" aria-hidden="true" />
           <span className="pointer-events-none absolute -end-8 -top-8 h-48 w-48 rounded-full border border-current opacity-10" aria-hidden="true" />
           <div className="relative flex items-center gap-2 text-xs font-medium tracking-widest">
@@ -115,20 +117,8 @@ const HomeFlightPath = () => {
             </div>
           </div>
 
-          <div className="relative mt-2 h-32 sm:h-40" aria-hidden="true">
-            <svg viewBox="0 0 1000 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full rtl:-scale-x-100">
-              {STATIONS.slice(1).map((to, i) => (
-                <path key={to.id} d={segmentPath(STATIONS[i], to)} fill="none" vectorEffect="non-scaling-stroke" strokeWidth={i < active ? 3 : 1.5} strokeDasharray={i < active ? undefined : "3 7"} strokeLinecap="round" className={cn("transition-all duration-700", i < active ? "stroke-current opacity-90" : "stroke-current opacity-30")} />
-              ))}
-            </svg>
-            {STATIONS.map((s, i) => (
-              <span key={s.id} className={cn("absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[10px] transition-all rtl:translate-x-1/2", i === active ? "border-cta bg-cta text-cta-foreground ring-8 ring-cta/10" : "border-current bg-primary text-primary-foreground dark:bg-secondary dark:text-secondary-foreground")} style={{ insetInlineStart: `${s.x}%`, top: `${s.y}%` }}>{i + 1}</span>
-            ))}
-            <span className="pointer-events-none absolute -translate-x-1/2 transition-all duration-700 ease-in-out motion-reduce:transition-none rtl:translate-x-1/2" style={{ insetInlineStart: `${station.x}%`, top: `calc(${station.y}% - 3rem)` }}>
-              <Rocket className="h-7 w-7 rtl:-scale-x-100" strokeWidth={1.5} />
-            </span>
-          </div>
-          <p className="relative text-sm leading-relaxed">{t(`home.path.stages.${station.id}.outcome`)}</p>
+          <JourneyVideo key={station.id} {...JOURNEY_MEDIA[station.id]} title={t(`home.path.stages.${station.id}.name`)} onPlay={() => setPaused(true)} />
+          <p className="relative mt-4 text-sm leading-relaxed">{t(`home.path.stages.${station.id}.outcome`)}</p>
         </div>
 
         <div ref={panel} className="scroll-mb-20 p-5 sm:p-8" data-testid="journey-panel">

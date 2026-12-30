@@ -132,3 +132,10 @@
 - [x] Cinq étapes illustrées, trajectoire animée, trois actions directes et formation secondaire par étape ; mentorat et espaces transversaux conservés.
 - [x] Choix d’étape mémorisé dans le lien ; découverte automatique relançable, pause et réduction des animations.
 - Vérifié : cinq étapes et liens, rechargement, 375/695/1280 px, arabe RTL, clair/sombre ; 162 tests réussis.
+
+## Accueil bleu et vidéos par étape (30/12)
+- [x] Présentation bleu nuit moderne, surfaces claires et boutons corail, accès existants conservés.
+- [x] Cinq scènes réalistes illustrées de 8 s en 720p : Idée, Modèle, Tests, Lancement, Croissance ; coût approuvé (11,13 crédits).
+- [x] Vidéos allégées (724 Ko à 1,3 Mo), aperçus, lecture uniquement au clic, sans audio ; changement d’étape retire le lecteur précédent.
+- Vérifié : lecture réelle des cinq vidéos à 1280, 375 et 695 px ; sombre, arabe RTL, aucun téléchargement vidéo avant clic ; 163 tests passent.
+- Scènes et personnes fictives créées par IA ; publication non effectuée.

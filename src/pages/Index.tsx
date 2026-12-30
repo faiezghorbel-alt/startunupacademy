@@ -25,10 +25,10 @@ const Index = () => {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="container flex-1 space-y-5 py-5 lg:space-y-6 lg:py-10">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="home-blue-intro relative isolate flex flex-col gap-5 overflow-hidden rounded-[2rem] border border-primary/10 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground"><span className="h-px w-8 bg-primary" aria-hidden="true" />{t("home.path.eyebrow")}</p>
-            <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{t("home.path.title")}</h1>
+            <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl lg:text-5xl">{t("home.path.title")}</h1>
             <p className="mt-3 text-sm text-muted-foreground sm:text-base">{t("home.path.subtitle")}</p>
           </div>
           <div className="flex flex-wrap gap-2">

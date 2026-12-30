@@ -202,6 +202,21 @@
 }
 
 @layer utilities {
+  .home-blue-intro {
+    background: radial-gradient(ellipse at 95% 0%, hsl(var(--primary) / 0.12), transparent 65%),
+      linear-gradient(120deg, hsl(var(--card)), hsl(var(--secondary)));
+  }
+
+  .home-blue-stage {
+    background: radial-gradient(ellipse at 100% 0%, hsl(var(--primary-foreground) / 0.12), transparent 65%),
+      var(--gradient-primary);
+  }
+
+  .dark .home-blue-stage {
+    background: radial-gradient(ellipse at 100% 0%, hsl(var(--primary) / 0.22), transparent 70%),
+      var(--gradient-hero);
+  }
+
   .gradient-hero {
     background: var(--gradient-hero);
   }
