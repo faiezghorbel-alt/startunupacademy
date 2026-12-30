@@ -24,9 +24,13 @@ const Index = () => {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="container flex-1 space-y-4 py-4 lg:space-y-5 lg:py-7">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-4xl">{t("home.path.title")}</h1>
+      <main className="container flex-1 space-y-5 py-5 lg:space-y-6 lg:py-10">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground"><span className="h-px w-8 bg-primary" aria-hidden="true" />{t("home.path.eyebrow")}</p>
+            <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">{t("home.path.title")}</h1>
+            <p className="mt-3 text-sm text-muted-foreground sm:text-base">{t("home.path.subtitle")}</p>
+          </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild size="lg" className="rounded-full px-6">
               <Link to={COCKPIT_PATH}>
@@ -34,7 +38,7 @@ const Index = () => {
                 <ArrowRight className="rtl:rotate-180" />
               </Link>
             </Button>
-            <Button variant="outline" size="lg" className="rounded-full px-5" onClick={() => setVideoOpen(true)}>
+            <Button variant="outline" size="lg" className="rounded-full border-transparent bg-transparent px-5" onClick={() => setVideoOpen(true)}>
               <Play /> {t("home.path.video")}
             </Button>
           </div>

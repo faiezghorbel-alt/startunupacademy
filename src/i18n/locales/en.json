@@ -952,7 +952,11 @@
       "academy": "Academy"
     },
     "path": {
-      "title": "From idea to fundraising.",
+      "title": "Your idea. A startup.",
+      "eyebrow": "StarTunUp · From first step to growth",
+      "subtitle": "Choose your stage. Go straight to action.",
+      "direct": "Your next steps",
+      "discovery": "Explore the journey",
       "question": "Where are you now?",
       "video": "Watch the intro",
       "pause": "Pause the animation",

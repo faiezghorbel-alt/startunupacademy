@@ -994,7 +994,11 @@
       "academy": "Académie"
     },
     "path": {
-      "title": "De l'idée à la levée de fonds.",
+      "title": "Votre idée. Une startup.",
+      "eyebrow": "StarTunUp · Du premier pas à la croissance",
+      "subtitle": "Choisissez votre étape. Passez directement à l’action.",
+      "direct": "Vos prochains pas",
+      "discovery": "Découvrir le parcours",
       "question": "Où en êtes-vous ?",
       "video": "Voir l'intro",
       "pause": "Mettre l'animation en pause",

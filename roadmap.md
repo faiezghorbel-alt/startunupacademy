@@ -127,3 +127,8 @@
 - Choix de sécurité : codes visibles par l'administrateur connecté seulement (affichage sans connexion écarté).
 - Limite : le verrou ferme l'écran du cours ; les contenus restent dans les fichiers de l'application.
 - Vérifié : codes faux, d'un autre cours, révoqués, mémorisés ; liste admin (création et désactivation simulées) ; 390, 695, 1280 px, arabe, sombre.
+
+## Accueil renouvelé — parcours visuel (30/12)
+- [x] Cinq étapes illustrées, trajectoire animée, trois actions directes et formation secondaire par étape ; mentorat et espaces transversaux conservés.
+- [x] Choix d’étape mémorisé dans le lien ; découverte automatique relançable, pause et réduction des animations.
+- Vérifié : cinq étapes et liens, rechargement, 375/695/1280 px, arabe RTL, clair/sombre ; 162 tests réussis.
