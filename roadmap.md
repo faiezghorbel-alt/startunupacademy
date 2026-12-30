@@ -116,5 +116,7 @@
 - Limites : français seulement ; diapositives PDF sans images ; contenus et exemples à relire ; « Croissance & métriques » (tableaux de 86 indicateurs) laissée telle quelle.
 
 ## Présentations des formations et espace Green / Mapping (29/12)
-- [ ] Une présentation indépendante et détaillée par formation (18), tirée des livres ou du support d'origine, source sous le titre, PDF.
-- [ ] Mettre à jour l'espace Green et le Mapping de /ecosysteme (précision demandée au propriétaire).
+- [x] 18 présentations indépendantes (620 diapositives), sources sous le titre, PDF, navigation par chapitre.
+- [x] Green et Mapping : fiches actualisées avec sources datées, recherche/filtres, pagination, carte partagée des 24 gouvernorats et export de la sélection.
+- Vérifié : cartes, filtres combinés, Bako à Ben Arous, ANAVA, rechargement, zoom, PDF, téléphone et RTL ; 157 tests passent.
+- Limite : seules les fiches avec sources datées sont actualisées ; les autres restent présentes et signalées « à vérifier ». La carte compte des fiches, pas un recensement exhaustif.

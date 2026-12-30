@@ -35,4 +35,4 @@
 - Keep mentor work in MentorSpace and read sessions from mentor_sessions (mentoring_sessions is retired), so both sides see the same session.
 - Never save a stand-in AI report, verdict or score on failure, so indicators come from saved inputs.
 - Compute deliverables and the summary export in src/lib/founderWorkspace.ts, so screen and export agree.
-- Academy courses are data (src/data/courses + deepening/, rules in src/lib) shown by CoursePlayer with generated slides and one final assessment; converted courses keep their old page at ?vue=supports, so no new screen or lost content.
+- Academy courses are data (src/data/courses + deepening/, rules in src/lib) shown by CoursePlayer with one final assessment; independent presentations live in src/data/decks and load on demand; converted courses keep their old page at ?vue=supports, so no new screen or lost content.
