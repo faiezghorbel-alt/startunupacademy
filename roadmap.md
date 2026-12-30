@@ -120,3 +120,10 @@
 - [x] Green et Mapping : fiches actualisées avec sources datées, recherche/filtres, pagination, carte partagée des 24 gouvernorats et export de la sélection.
 - Vérifié : cartes, filtres combinés, Bako à Ben Arous, ANAVA, rechargement, zoom, PDF, téléphone et RTL ; 157 tests passent.
 - Limite : seules les fiches avec sources datées sont actualisées ; les autres restent présentes et signalées « à vérifier ». La carte compte des fiches, pas un recensement exhaustif.
+
+## Codes d'accès aux cours et nouvel accueil (30/12)
+- [x] 20 cours protégés, un code par cours (choix confirmé), 3 formes de codes ; rubrique admin « Codes d'accès aux cours ».
+- [x] Accueil en parcours à 5 étapes (fr/ar/en) ; vidéo d'intro ouverte à la demande.
+- Choix de sécurité : codes visibles par l'administrateur connecté seulement (affichage sans connexion écarté).
+- Limite : le verrou ferme l'écran du cours ; les contenus restent dans les fichiers de l'application.
+- Vérifié : codes faux, d'un autre cours, révoqués, mémorisés ; liste admin (création et désactivation simulées) ; 390, 695, 1280 px, arabe, sombre.

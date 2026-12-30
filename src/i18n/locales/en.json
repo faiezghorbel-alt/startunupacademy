@@ -316,7 +316,7 @@
     "trainingSpace": "Training Space",
     "heroTitle": "Master the Art of",
     "heroHighlight": "Entrepreneurship",
-    "heroDesc": "StarTunUp Academy and external courses led by experts, with free access. The Strategic Hub is open to any signed-in user who has completed at least one course, or who has been authorised by the administrator.",
+    "heroDesc": "StarTunUp Academy and external courses led by experts. Each StarTunUp course opens with the code your trainer gives you. The Strategic Hub is open to any signed-in user who has completed at least one course, or who has been authorised by the administrator.",
     "coursesCount": "Courses",
     "hoursCount": "Hours",
     "toolsCount": "Tools",
@@ -327,7 +327,6 @@
     "evaluationTab": "Evaluation",
     "eliteFormation": "Elite Course",
     "restricted": "Restricted",
-    "freeAccess": "Free access",
     "startunupFormations": "StarTunUp Academy Courses",
     "startunupDesc": "Programs designed by the StarTunUp Academy team.",
     "externalTitle": "External Courses",
@@ -362,7 +361,8 @@
     "cChiefDesc": "Periodic table of C-Suite roles. Executive diagnostic.",
     "aiBusiness": "AI Business",
     "aiBusinessDesc": "Artificial intelligence applied to business. Strategies, tools and case studies.",
-    "effectuationDesc": "Saras Sarasvathy: starting a venture from the means you already have."
+    "effectuationDesc": "Saras Sarasvathy: starting a venture from the means you already have.",
+    "codeAccess": "Access with a code"
   },
   "startupMontage": {
     "eliteFormation": "Elite Course",
@@ -951,121 +951,70 @@
       "community": "Community",
       "academy": "Academy"
     },
-    "hero": {
-      "badge": "Incubation · Testing · Support",
-      "title1": "From idea to startup:",
-      "titleHighlight": "incubate, test,",
-      "title2": "and move forward with support",
-      "description": "A 7-step incubation path, tests to check your idea with real customers, and mentors from the Tunisian ecosystem by your side.",
-      "cta": "Start my project",
-      "secondary": "See the path",
-      "exampleLabel": "Illustrative example",
-      "exampleProject": "AgriTN — connected irrigation",
-      "exampleStep": "Step 3 of 7 · Running Lean",
-      "exampleHypotheses": "Validated hypotheses",
-      "exampleInterviews": "Customer interviews",
-      "exampleMentor": "Next session with a mentor",
-      "exampleMentorValue": "Thursday at 10 am",
-      "exampleNext": "Next action: test the price with 5 farmers."
-    },
-    "pillars": {
-      "badge": "The core of the platform",
-      "title": "Three services to move your project forward",
-      "description": "Everything starts from your project: you structure it, confront it with the field, and never move alone.",
-      "items": [
-        {
-          "title": "Incubation path",
-          "desc": "Seven guided steps, from the value proposition to a 12-month action plan.",
-          "points": [
-            "A cockpit that shows the next step",
-            "Deliverables produced at each step",
-            "A project summary you can export as a PDF"
-          ],
-          "cta": "Open my cockpit"
+    "path": {
+      "title": "From idea to fundraising.",
+      "question": "Where are you now?",
+      "video": "Watch the intro",
+      "pause": "Pause the animation",
+      "play": "Resume the animation",
+      "journey": "Your founder journey",
+      "support": "A mentor at every step",
+      "supportCta": "Find a mentor",
+      "course": "Supporting course",
+      "stages": {
+        "idea": {
+          "name": "Idea",
+          "title": "Find the right problem and the right team",
+          "outcome": "You leave with a clear problem and a team"
         },
-        {
-          "title": "Tests and validation",
-          "desc": "Check your hypotheses before investing time and money.",
-          "points": [
-            "Hypotheses, personas and MVP features",
-            "Customer interviews and first-version tests",
-            "Indicators computed from your real results"
-          ],
-          "cta": "Test my idea"
+        "model": {
+          "name": "Model",
+          "title": "Design a model that holds",
+          "outcome": "You leave with your Lean Canvas and your market"
         },
-        {
-          "title": "Support",
-          "desc": "Mentors and support organisations that follow your progress.",
-          "points": [
-            "Mentor directory and session booking",
-            "Written feedback after each session",
-            "Follow-up shared with your incubator"
-          ],
-          "cta": "Find a mentor"
+        "test": {
+          "name": "Tests",
+          "title": "Check with real customers",
+          "outcome": "You leave with hypotheses confirmed or corrected"
+        },
+        "launch": {
+          "name": "Launch",
+          "title": "Set up the company and aim for the label",
+          "outcome": "You leave with a compliant startup"
+        },
+        "growth": {
+          "name": "Growth",
+          "title": "Fund and measure traction",
+          "outcome": "You leave with an investor-ready file"
         }
-      ]
-    },
-    "journey": {
-      "badge": "The incubation path",
-      "title": "7 steps, in order, nothing forgotten",
-      "description": "Each step builds on the previous one and ends with a concrete deliverable.",
-      "result": "At the end: a structured, tested project, ready to be presented.",
-      "cta": "Start now",
-      "steps": [
-        {
-          "name": "Disruption",
-          "desc": "Clarify your value proposition and what sets you apart."
-        },
-        {
-          "name": "Regulatory",
-          "desc": "Identify the standards, certifications and obligations to meet."
-        },
-        {
-          "name": "Running Lean",
-          "desc": "Build the Lean Canvas and list the critical hypotheses."
-        },
-        {
-          "name": "MVP-Personas",
-          "desc": "Link your target customers to the MVP features."
-        },
-        {
-          "name": "Risks",
-          "desc": "Assess the risks and prepare the responses."
-        },
-        {
-          "name": "Metrics",
-          "desc": "Choose the indicators that measure your progress."
-        },
-        {
-          "name": "Tactical plan",
-          "desc": "Set the roadmap, budget and team for 12 months."
-        }
-      ]
-    },
-    "more": {
-      "title": "And to go further",
-      "description": "Additional services, available when your project needs them.",
-      "items": [
-        {
-          "title": "Funding",
-          "desc": "Programmes, funds and tracking of your applications."
-        },
-        {
-          "title": "Startup Act",
-          "desc": "Label, compliance and ecosystem players."
-        },
-        {
-          "title": "Market Intelligence",
-          "desc": "Analysis of the Tunisian market for your sector."
-        },
-        {
-          "title": "Community",
-          "desc": "Forum, co-founders and startups of the programme."
-        }
-      ],
-      "formationsTitle": "Courses as a support",
-      "formationsDesc": "Design Thinking, Lean Canvas, Growth Hacking and other methods, to follow when a step of the path calls for it.",
-      "formationsCta": "See the courses"
+      },
+      "actions": {
+        "cofounders": "Find a co-founder",
+        "team": "Assess the team",
+        "cockpit": "Open my cockpit",
+        "canvas": "Build my Lean Canvas",
+        "market": "Analyse the market",
+        "partners": "Find an incubator",
+        "mvp": "Test my MVP",
+        "feedback": "Ask for feedback",
+        "events": "Pitch at events",
+        "startupAct": "Prepare the Startup Act",
+        "compliance": "Check my compliance",
+        "funding": "Find funding",
+        "dealroom": "Prepare the Deal Room",
+        "marketplace": "Showcase my startup"
+      }
     }
+  },
+  "courseGate": {
+    "intro": "This course is for enrolled learners. Enter the code your trainer gave you.",
+    "label": "Access code",
+    "unlock": "Open the course",
+    "invalid": "This code does not match this course.",
+    "expired": "This code has expired. Ask your trainer for a new one.",
+    "used": "This code has reached its number of uses.",
+    "revoked": "Your previous code is no longer valid. Enter the new one.",
+    "offline": "The code could not be checked. Check your connection and try again.",
+    "back": "Back to courses"
   }
 }

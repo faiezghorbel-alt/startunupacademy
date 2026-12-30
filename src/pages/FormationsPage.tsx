@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, Lightbulb, Target, TrendingUp, Briefcase, BarChart3, Settings, Crown, Scale, Clock, Layers, Sparkles, GraduationCap, ArrowRight, Users, ClipboardCheck, UserPlus, Rocket, BrainCircuit, Unlock } from "lucide-react";
+import { ArrowLeft, BookOpen, Lightbulb, Target, TrendingUp, Briefcase, BarChart3, Settings, Crown, Scale, Clock, Layers, Sparkles, GraduationCap, ArrowRight, Users, ClipboardCheck, UserPlus, Rocket, BrainCircuit, KeyRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -124,8 +124,8 @@ const FormationsPage = () => {
                               <Badge className="bg-white/20 text-white border-white/20 backdrop-blur-sm"><Sparkles className="h-3 w-3 mr-1.5" /> {t("formationsPage.eliteFormation")}</Badge>
                               <Badge className="bg-white/20 text-white border-white/20 backdrop-blur-sm">{t("common.new")}</Badge>
                               <Badge className="backdrop-blur-sm border-white/20 bg-emerald-500/20 text-emerald-200">
-                                <Unlock className="h-3 w-3 me-1" />
-                                {t("formationsPage.freeAccess")}
+                                <KeyRound className="h-3 w-3 me-1" />
+                                {t("formationsPage.codeAccess")}
                               </Badge>
                             </div>
                             <div className="text-5xl mb-4">{formation.icon}</div>

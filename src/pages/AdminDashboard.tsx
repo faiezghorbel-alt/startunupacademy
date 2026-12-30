@@ -51,6 +51,7 @@ function AdminDealRoomTab() {
 import LegalVerificationPanel from "@/components/admin/LegalVerificationPanel";
 import RegionalEquityDashboard from "@/components/admin/RegionalEquityDashboard";
 import RoleRequestsManager from "@/components/admin/RoleRequestsManager";
+import CourseCodesManager from "@/components/admin/CourseCodesManager";
 import PartnersAdminManager from "@/components/admin/PartnersAdminManager";
 import PlatformBIDashboard from "@/components/admin/PlatformBIDashboard";
 import { LineChart as LineChartIcon, Layers, BadgeCheck } from "lucide-react";
@@ -86,6 +87,7 @@ const ADMIN_NAV = [
     label: "Conformité & Comptes",
     items: [
       { id: "legal", label: "Vérification Startup Act", icon: ShieldCheck },
+      { id: "codes", label: "Codes d'accès aux cours", icon: Key },
       { id: "accounts", label: "Comptes", icon: Crown },
       { id: "users", label: "Utilisateurs & rôles", icon: UserCheck },
       { id: "role-requests", label: "Rôles à valider", icon: BadgeCheck },
@@ -407,6 +409,10 @@ const AdminDashboard = () => {
 
             <TabsContent value="role-requests">
               <RoleRequestsManager />
+            </TabsContent>
+
+            <TabsContent value="codes">
+              <CourseCodesManager />
             </TabsContent>
 
             <TabsContent value="accounts">

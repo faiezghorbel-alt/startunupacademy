@@ -327,7 +327,7 @@
     "trainingSpace": "Espace Formation",
     "heroTitle": "Maîtrisez l'Art de",
     "heroHighlight": "l'Entrepreneuriat",
-    "heroDesc": "Formations StarTunUp Academy et formations externes animées par des experts, en accès libre. Le Pôle Stratégique est ouvert à tout utilisateur connecté ayant terminé au moins une formation, ou autorisé par l'administrateur.",
+    "heroDesc": "Formations StarTunUp Academy et formations externes animées par des experts. Chaque formation StarTunUp s'ouvre avec le code remis par le formateur. Le Pôle Stratégique est ouvert à tout utilisateur connecté ayant terminé au moins une formation, ou autorisé par l'administrateur.",
     "coursesCount": "Formations",
     "hoursCount": "Heures",
     "toolsCount": "Outils",
@@ -338,7 +338,6 @@
     "evaluationTab": "Évaluation",
     "eliteFormation": "Formation Élite",
     "restricted": "Accès restreint",
-    "freeAccess": "Accès libre",
     "startunupFormations": "Formations StarTunUp Academy",
     "startunupDesc": "Programmes conçus par l'équipe StarTunUp Academy.",
     "externalTitle": "Formations Externes",
@@ -373,7 +372,8 @@
     "cChiefDesc": "Tableau périodique des rôles C-Suite. Diagnostic exécutif.",
     "aiBusiness": "AI Business",
     "aiBusinessDesc": "Intelligence artificielle appliquée au business. Stratégies, outils et cas pratiques.",
-    "effectuationDesc": "Saras Sarasvathy : entreprendre en partant de ses moyens."
+    "effectuationDesc": "Saras Sarasvathy : entreprendre en partant de ses moyens.",
+    "codeAccess": "Accès par code"
   },
   "startupMontage": {
     "eliteFormation": "Formation Élite",
@@ -993,121 +993,70 @@
       "community": "Communauté",
       "academy": "Académie"
     },
-    "hero": {
-      "badge": "Incubation · Tests · Accompagnement",
-      "title1": "De l'idée à la startup :",
-      "titleHighlight": "incubez, testez,",
-      "title2": "avancez accompagné",
-      "description": "Un parcours d'incubation en 7 étapes, des tests pour vérifier votre idée auprès de vrais clients, et des mentors de l'écosystème tunisien à vos côtés.",
-      "cta": "Démarrer mon projet",
-      "secondary": "Voir le parcours",
-      "exampleLabel": "Exemple illustratif",
-      "exampleProject": "AgriTN — irrigation connectée",
-      "exampleStep": "Étape 3 sur 7 · Running Lean",
-      "exampleHypotheses": "Hypothèses validées",
-      "exampleInterviews": "Entretiens clients",
-      "exampleMentor": "Prochaine session avec un mentor",
-      "exampleMentorValue": "Jeudi à 10 h",
-      "exampleNext": "Prochaine action : tester le prix auprès de 5 agriculteurs."
-    },
-    "pillars": {
-      "badge": "L'essentiel de la plateforme",
-      "title": "Trois services pour faire avancer votre projet",
-      "description": "Tout part de votre projet : vous le structurez, vous le confrontez au terrain, et vous n'avancez jamais seul.",
-      "items": [
-        {
-          "title": "Parcours d'incubation",
-          "desc": "Sept étapes guidées, de la proposition de valeur au plan d'action sur 12 mois.",
-          "points": [
-            "Un cockpit qui indique la prochaine étape",
-            "Des livrables produits à chaque étape",
-            "Un récapitulatif du projet à exporter en PDF"
-          ],
-          "cta": "Ouvrir mon cockpit"
+    "path": {
+      "title": "De l'idée à la levée de fonds.",
+      "question": "Où en êtes-vous ?",
+      "video": "Voir l'intro",
+      "pause": "Mettre l'animation en pause",
+      "play": "Relancer l'animation",
+      "journey": "Votre parcours entrepreneurial",
+      "support": "Un mentor à chaque étape",
+      "supportCta": "Trouver un mentor",
+      "course": "Formation en appui",
+      "stages": {
+        "idea": {
+          "name": "Idée",
+          "title": "Trouver le bon problème et la bonne équipe",
+          "outcome": "À la sortie : un problème clair et une équipe"
         },
-        {
-          "title": "Tests et validation",
-          "desc": "Vérifiez vos hypothèses avant d'investir du temps et de l'argent.",
-          "points": [
-            "Hypothèses, personas et fonctionnalités du MVP",
-            "Entretiens clients et tests de la première version",
-            "Indicateurs calculés à partir de vos résultats réels"
-          ],
-          "cta": "Tester mon idée"
+        "model": {
+          "name": "Modèle",
+          "title": "Dessiner un modèle qui tient",
+          "outcome": "À la sortie : votre Lean Canvas et votre marché"
         },
-        {
-          "title": "Accompagnement",
-          "desc": "Des mentors et des structures d'appui qui suivent votre progression.",
-          "points": [
-            "Annuaire de mentors et réservation de sessions",
-            "Retours écrits après chaque session",
-            "Suivi partagé avec votre incubateur"
-          ],
-          "cta": "Trouver un mentor"
+        "test": {
+          "name": "Tests",
+          "title": "Vérifier auprès de vrais clients",
+          "outcome": "À la sortie : des hypothèses validées ou corrigées"
+        },
+        "launch": {
+          "name": "Lancement",
+          "title": "Créer la société et viser le label",
+          "outcome": "À la sortie : une startup en règle"
+        },
+        "growth": {
+          "name": "Croissance",
+          "title": "Financer et mesurer la traction",
+          "outcome": "À la sortie : un dossier prêt pour les investisseurs"
         }
-      ]
-    },
-    "journey": {
-      "badge": "Le parcours d'incubation",
-      "title": "7 étapes, dans l'ordre, sans rien oublier",
-      "description": "Chaque étape s'appuie sur la précédente et se termine par un livrable concret.",
-      "result": "À l'arrivée : un projet structuré, testé et prêt à être présenté.",
-      "cta": "Commencer",
-      "steps": [
-        {
-          "name": "Disruption",
-          "desc": "Préciser votre proposition de valeur et ce qui vous distingue."
-        },
-        {
-          "name": "Réglementaire",
-          "desc": "Repérer les normes, certifications et obligations à respecter."
-        },
-        {
-          "name": "Running Lean",
-          "desc": "Construire le Lean Canvas et lister les hypothèses critiques."
-        },
-        {
-          "name": "MVP-Personas",
-          "desc": "Relier vos clients cibles aux fonctionnalités du MVP."
-        },
-        {
-          "name": "Risques",
-          "desc": "Évaluer les risques et préparer les réponses."
-        },
-        {
-          "name": "Métriques",
-          "desc": "Choisir les indicateurs qui mesurent vos progrès."
-        },
-        {
-          "name": "Plan tactique",
-          "desc": "Fixer la feuille de route, le budget et l'équipe sur 12 mois."
-        }
-      ]
-    },
-    "more": {
-      "title": "Et pour aller plus loin",
-      "description": "Des services complémentaires, disponibles quand votre projet en a besoin.",
-      "items": [
-        {
-          "title": "Financement",
-          "desc": "Programmes, fonds et suivi de vos candidatures."
-        },
-        {
-          "title": "Startup Act",
-          "desc": "Label, conformité et acteurs de l'écosystème."
-        },
-        {
-          "title": "Market Intelligence",
-          "desc": "Analyse du marché tunisien pour votre secteur."
-        },
-        {
-          "title": "Communauté",
-          "desc": "Forum, co-fondateurs et startups du programme."
-        }
-      ],
-      "formationsTitle": "Des formations en appui",
-      "formationsDesc": "Design Thinking, Lean Canvas, Growth Hacking et d'autres méthodes, à suivre quand une étape du parcours le demande.",
-      "formationsCta": "Voir les formations"
+      },
+      "actions": {
+        "cofounders": "Trouver un cofondateur",
+        "team": "Diagnostiquer l'équipe",
+        "cockpit": "Ouvrir mon cockpit",
+        "canvas": "Créer mon Lean Canvas",
+        "market": "Analyser le marché",
+        "partners": "Trouver une pépinière",
+        "mvp": "Tester mon MVP",
+        "feedback": "Demander des retours",
+        "events": "Présenter aux événements",
+        "startupAct": "Préparer le Startup Act",
+        "compliance": "Vérifier ma conformité",
+        "funding": "Trouver un financement",
+        "dealroom": "Préparer la Deal Room",
+        "marketplace": "Rendre ma startup visible"
+      }
     }
+  },
+  "courseGate": {
+    "intro": "Cette formation est réservée aux apprenants inscrits. Saisissez le code reçu de votre formateur.",
+    "label": "Code d'accès",
+    "unlock": "Ouvrir la formation",
+    "invalid": "Ce code ne correspond pas à cette formation.",
+    "expired": "Ce code a expiré. Demandez-en un nouveau à votre formateur.",
+    "used": "Ce code a atteint son nombre d'utilisations.",
+    "revoked": "Votre ancien code n'est plus valable. Saisissez le nouveau.",
+    "offline": "Vérification impossible. Contrôlez votre connexion et réessayez.",
+    "back": "Retour aux formations"
   }
 }

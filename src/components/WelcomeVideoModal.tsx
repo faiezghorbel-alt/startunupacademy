@@ -1,40 +1,18 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Volume2, VolumeX, Play, Pause } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useLocation } from "react-router-dom";
-
-const WELCOME_VIDEO_KEY = "startunup_welcome_video_seen";
 
 interface WelcomeVideoModalProps {
-  onClose?: () => void;
+  onClose: () => void;
 }
 
+/** Intro video, opened from the home page on request only, so it never delays a visitor. */
 const WelcomeVideoModal = ({ onClose }: WelcomeVideoModalProps) => {
-  const [isOpen, setIsOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const location = useLocation();
-
-  useEffect(() => {
-    // Show only on homepage
-    if (location.pathname !== "/") {
-      setIsOpen(false);
-      return;
-    }
-
-    const hasSeenVideo = localStorage.getItem(WELCOME_VIDEO_KEY);
-    if (!hasSeenVideo) {
-      setIsOpen(true);
-    }
-  }, [location.pathname]);
-
-  const handleClose = () => {
-    localStorage.setItem(WELCOME_VIDEO_KEY, "true");
-    setIsOpen(false);
-    onClose?.();
-  };
+  const handleClose = onClose;
 
   const handleSkip = () => {
     handleClose();
@@ -65,11 +43,8 @@ const WelcomeVideoModal = ({ onClose }: WelcomeVideoModalProps) => {
     }, 1500);
   };
 
-  if (!isOpen) return null;
-
   return (
     <AnimatePresence>
-      {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -88,7 +63,8 @@ const WelcomeVideoModal = ({ onClose }: WelcomeVideoModalProps) => {
               variant="ghost"
               size="icon"
               onClick={handleSkip}
-              className="absolute -top-12 right-0 text-white hover:bg-white/20 z-10"
+              aria-label="Fermer la vidéo"
+              className="absolute -top-12 end-0 text-white hover:bg-white/20 z-10"
             >
               <X className="h-6 w-6" />
             </Button>
@@ -177,7 +153,6 @@ const WelcomeVideoModal = ({ onClose }: WelcomeVideoModalProps) => {
             </motion.div>
           </motion.div>
         </motion.div>
-      )}
     </AnimatePresence>
   );
 };

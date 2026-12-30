@@ -5,8 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
-import WelcomeVideoModal from "./components/WelcomeVideoModal";
 import StrategicAccessGate from "./components/strategic/StrategicAccessGate";
+import CourseCodeGate from "./components/course/CourseCodeGate";
 
 import CookieConsentBanner from "./components/legal/CookieConsentBanner";
 import BottomNav from "./components/BottomNav";
@@ -81,7 +81,6 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <LanguageSync />
-        <WelcomeVideoModal />
         <CookieConsentBanner />
         <Suspense fallback={<RouteSkeleton />}>
         <Routes>
@@ -90,29 +89,32 @@ const App = () => (
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/auth" element={<AdminAuthPage />} />
           <Route path="/formations" element={<FormationsPage />} />
-          <Route path="/formation/design-thinking" element={<AcademyCoursePage slug="design-thinking" />} />
-          <Route path="/formation/lean-canvas" element={<LeanCanvasPage />} />
-          <Route path="/formation/scaling-lean" element={<ScalingLeanPage />} />
-          <Route path="/formation/growth-hacking" element={<AcademyCoursePage slug="growth-hacking" />} />
-          <Route path="/formation/business-model" element={<BusinessModelPage />} />
-          <Route path="/formation/green-business" element={<GreenBusinessPage />} />
-          <Route path="/formation/metriques-croissance" element={<GrowthMetricsPage />} />
-          <Route path="/formation/bm-comparison" element={<AcademyCoursePage slug="bm-comparison" />} />
-          <Route path="/formation/croissance" element={<CroissancePage />} />
-          <Route path="/formation/startup-marketing" element={<AcademyCoursePage slug="startup-marketing" />} />
-          <Route path="/formation/operating-model" element={<AcademyCoursePage slug="operating-model" />} />
-          <Route path="/formation/mental-models" element={<AcademyCoursePage slug="mental-models" />} />
-          <Route path="/formation/platform-strategy" element={<AcademyCoursePage slug="platform-strategy" />} />
-          <Route path="/formation/startup-montage" element={<AcademyCoursePage slug="startup-montage" />} />
-          <Route path="/formation/disciplined-entrepreneurship" element={<AcademyCoursePage slug="disciplined-entrepreneurship" />} />
+          {/* Every course needs an access code (src/lib/courseAccess.ts). */}
+          <Route element={<CourseCodeGate />}>
+            <Route path="/formation/design-thinking" element={<AcademyCoursePage slug="design-thinking" />} />
+            <Route path="/formation/lean-canvas" element={<LeanCanvasPage />} />
+            <Route path="/formation/scaling-lean" element={<ScalingLeanPage />} />
+            <Route path="/formation/growth-hacking" element={<AcademyCoursePage slug="growth-hacking" />} />
+            <Route path="/formation/business-model" element={<BusinessModelPage />} />
+            <Route path="/formation/green-business" element={<GreenBusinessPage />} />
+            <Route path="/formation/metriques-croissance" element={<GrowthMetricsPage />} />
+            <Route path="/formation/bm-comparison" element={<AcademyCoursePage slug="bm-comparison" />} />
+            <Route path="/formation/croissance" element={<CroissancePage />} />
+            <Route path="/formation/startup-marketing" element={<AcademyCoursePage slug="startup-marketing" />} />
+            <Route path="/formation/operating-model" element={<AcademyCoursePage slug="operating-model" />} />
+            <Route path="/formation/mental-models" element={<AcademyCoursePage slug="mental-models" />} />
+            <Route path="/formation/platform-strategy" element={<AcademyCoursePage slug="platform-strategy" />} />
+            <Route path="/formation/startup-montage" element={<AcademyCoursePage slug="startup-montage" />} />
+            <Route path="/formation/disciplined-entrepreneurship" element={<AcademyCoursePage slug="disciplined-entrepreneurship" />} />
+            <Route path="/startups" element={<StartupsPage />} />
+            <Route path="/formation/effectuation" element={<EffectuationPage />} />
+            <Route path="/formation/c-chief" element={<AcademyCoursePage slug="c-chief" />} />
+            <Route path="/formation/economie-circulaire" element={<AcademyCoursePage slug="economie-circulaire" />} />
+            <Route path="/formation/ai-business" element={<AcademyCoursePage slug="ai-business" />} />
+          </Route>
           <Route path="/ecosysteme" element={<EcosystemPage />} />
-          <Route path="/startups" element={<StartupsPage />} />
-          <Route path="/formation/effectuation" element={<EffectuationPage />} />
           <Route path="/fondements/effectuation" element={<Navigate to="/formation/effectuation" replace />} />
           <Route path="/c-chief" element={<CChiefPage />} />
-          <Route path="/formation/c-chief" element={<AcademyCoursePage slug="c-chief" />} />
-          <Route path="/formation/economie-circulaire" element={<AcademyCoursePage slug="economie-circulaire" />} />
-          <Route path="/formation/ai-business" element={<AcademyCoursePage slug="ai-business" />} />
           <Route path="/recherche" element={<SearchPage />} />
           <Route path="/pole-strategique" element={<StrategicAccessGate><IncubationDashboard /></StrategicAccessGate>} />
           <Route path="/pole-strategique/new" element={<StrategicAccessGate><NewIncubationProject /></StrategicAccessGate>} />

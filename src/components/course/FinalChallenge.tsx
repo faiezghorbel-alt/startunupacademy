@@ -30,7 +30,7 @@ const FinalChallenge = ({ course, completion, onReview }: Props) => {
         <Lock className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
         <h2 className="text-xl font-bold">Connectez-vous pour passer le défi final</h2>
         <p className="mx-auto mb-5 mt-2 max-w-md text-muted-foreground">
-          La formation reste libre. Un compte permet d'enregistrer votre réussite.
+          Un compte permet d'enregistrer votre réussite.
         </p>
         <Button asChild><Link to="/auth">Se connecter</Link></Button>
       </div>
